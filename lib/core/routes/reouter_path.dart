@@ -1,4 +1,14 @@
 class RouterPath {
   static const String splash = '/';
   static const String onboardingScreen = '/OnboardingScreen';
+  static const String loginScreen = '/login';
+  static const String registerScreen = '/register';
+  static const String privacyPolicyScreen = '/privacy-policy';
+  static const String termsConditionsScreen = '/terms-conditions';
+  static const String forgotPasswordScreen = '/forgot-password';
+  static const String otpVerificationScreen = '/OtpVerificationScreen';
+  static const String newPasswordScreen = '/NewPasswordScreen';
+  static const String passwordChangedSuccessScreen =
+      '/PasswordChangedSuccessScreen';
+  static const String homeScreen = '/home';
 }

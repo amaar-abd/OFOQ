@@ -55,6 +55,16 @@ class AuthRemoteDataSource {
     );
   }
 
+
+Future<void> resendSignUpOTP({
+  required String email,
+}) async {
+  await client.auth.resend(
+    type: OtpType.signup,
+    email: email,
+  );
+}
+
   Future<void> updatePassword({required String newPassword}) async {
     await client.auth.updateUser(UserAttributes(password: newPassword));
   }

@@ -10,12 +10,17 @@ class AppDimensions {
   static double get spaceL => 16.h;
   static double get spaceXL => 24.h;
   static double get spaceXXL => 32.h;
+  static double get spaceXXXL => 40.h;
 
   // Horizontal Padding
   static double get pageHorizontal => 28.w;
 
   // Buttons
   static double get buttonHeight => 56.h;
+
+  // Text Fields
+  static double get fieldHorizontalPadding => 16.w;
+  static double get fieldVerticalPadding => 16.h;
 
   // Border Radius
   static double get radiusS => 8.r;

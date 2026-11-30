@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:ofoq/core/errors/app_exception.dart';
 import 'package:ofoq/core/errors/supabase_exception_mapper.dart';
 import 'package:ofoq/features/authentication/data/datasources/auth_remote_data_source.dart';
@@ -9,13 +10,18 @@ class AuthRepositoryImpl implements AuthRepository {
 
   AuthRepositoryImpl(this.remoteDataSource);
 
-  
   Future<T> _execute<T>(Future<T> Function() action) async {
     try {
       return await action();
     } on AppException {
       rethrow;
-    } catch (error) {
+    } catch (error, stackTrace) {
+      debugPrint('========== AUTH ERROR ==========');
+      debugPrint('Error Type: ${error.runtimeType}');
+      debugPrint('Error Details: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      debugPrint('================================');
+
       throw SupabaseExceptionMapper.map(error);
     }
   }
@@ -78,6 +84,13 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> updatePassword({required String newPassword}) {
     return _execute(() async {
       await remoteDataSource.updatePassword(newPassword: newPassword);
+    });
+  }
+
+  @override
+  Future<void> resendSignUpOTP({required String email}) async {
+    await _execute(() async {
+      await remoteDataSource.resendSignUpOTP(email: email);
     });
   }
 

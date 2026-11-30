@@ -20,6 +20,12 @@ abstract class AuthRepository {
     required String email,
     required String token,
   });
+  
+
+
+Future<void> resendSignUpOTP({
+  required String email,
+});
 
   Future<void> updatePassword({
     required String newPassword,

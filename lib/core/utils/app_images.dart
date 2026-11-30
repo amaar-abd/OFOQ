@@ -20,4 +20,21 @@ class Assets {
   /// assets/images/onboarding_3.png
   static const String assetsImagesOnboarding3 =
       "assets/images/onboarding_3.png";
+
+  /// Assets for assetsIconsIconBriefcase
+  /// assets/icons/icon_briefcase.png
+  static const String assetsIconsIconBriefcase =
+      "assets/icons/icon_briefcase.png";
+
+  /// Assets for assetsIconsIconLock
+  /// assets/icons/icon_lock.png
+  static const String assetsIconsIconLock = "assets/icons/icon_lock.png";
+
+  /// Assets for assetsIconsIconMail
+  /// assets/icons/icon_mail.png
+  static const String assetsIconsIconMail = "assets/icons/icon_mail.png";
+
+  /// Assets for assetsIconsIconPlane
+  /// assets/icons/icon_plane.png
+  static const String assetsIconsIconPlane = "assets/icons/icon_plane.png";
 }

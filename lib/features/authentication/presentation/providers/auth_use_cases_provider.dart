@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ofoq/features/authentication/domain/usecases/request_password_reset_use_case.dart';
+import 'package:ofoq/features/authentication/domain/usecases/resend_otp_use_case.dart';
 import 'package:ofoq/features/authentication/domain/usecases/sign_in_use_case.dart';
 import 'package:ofoq/features/authentication/domain/usecases/sign_out_use_case.dart';
 import 'package:ofoq/features/authentication/domain/usecases/sing_up_use_case.dart';
@@ -31,4 +32,9 @@ final updatePasswordUseCaseProvider = Provider<UpdatePasswordUseCase>((ref) {
 
 final signOutUseCaseProvider = Provider<SignOutUseCase>((ref) {
   return SignOutUseCase(ref.watch(authRepositoryProvider));
+});
+
+final resendOTPUseCaseProvider = Provider<ResendOTPUseCase>((ref) {
+  final repository = ref.watch(authRepositoryProvider);
+  return ResendOTPUseCase(repository);
 });

@@ -3,6 +3,11 @@ import 'package:ofoq/core/errors/app_exception.dart';
 import 'package:ofoq/features/authentication/presentation/providers/auth_use_cases_provider.dart';
 import 'package:ofoq/features/authentication/presentation/states/authentication_state.dart';
 
+final authenticationNotifierProvider =
+    NotifierProvider<AuthenticationNotifier, AuthenticationState>(
+      AuthenticationNotifier.new,
+    );
+
 class AuthenticationNotifier extends Notifier<AuthenticationState> {
   @override
   AuthenticationState build() {
@@ -43,19 +48,21 @@ class AuthenticationNotifier extends Notifier<AuthenticationState> {
     }
   }
 
-  Future<void> requestPasswordReset({required String email}) async {
+  Future<bool> requestPasswordReset({required String email}) async {
     state = state.copyWith(isLoading: true, clearError: true);
 
     try {
       await ref.read(requestPasswordResetUseCaseProvider).execute(email: email);
 
       state = state.copyWith(isLoading: false);
+      return true;
     } on AppException catch (error) {
       state = state.copyWith(isLoading: false, error: error);
+      return false;
     }
   }
 
-  Future<void> verifyPasswordResetOTP({
+  Future<bool> verifyPasswordResetOTP({
     required String email,
     required String token,
   }) async {
@@ -67,18 +74,34 @@ class AuthenticationNotifier extends Notifier<AuthenticationState> {
           .execute(email: email, token: token);
 
       state = state.copyWith(isLoading: false);
+      return true;
     } on AppException catch (error) {
       state = state.copyWith(isLoading: false, error: error);
+      return false;
     }
   }
 
-  Future<void> updatePassword({required String newPassword}) async {
+  Future<bool> updatePassword({required String newPassword}) async {
     state = state.copyWith(isLoading: true, clearError: true);
 
     try {
       await ref
           .read(updatePasswordUseCaseProvider)
           .execute(newPassword: newPassword);
+
+      state = state.copyWith(isLoading: false);
+      return true;
+    } on AppException catch (error) {
+      state = state.copyWith(isLoading: false, error: error);
+      return false;
+    }
+  }
+
+  Future<void> resendOTP({required String email}) async {
+    state = state.copyWith(isLoading: true, clearError: true);
+
+    try {
+      await ref.read(resendOTPUseCaseProvider)(email: email);
 
       state = state.copyWith(isLoading: false);
     } on AppException catch (error) {
