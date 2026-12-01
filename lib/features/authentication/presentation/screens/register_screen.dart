@@ -2,8 +2,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/errors/error_message_handler.dart';
+import 'package:ofoq/core/routes/reouter_path.dart';
 import 'package:ofoq/core/utils/app_images.dart';
 import 'package:ofoq/core/widgets/app_button.dart';
 import 'package:ofoq/core/widgets/app_snack_bar.dart';
@@ -85,6 +87,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           message: 'auth.register_success'.tr(),
           type: SnackBarType.success,
         );
+        widget.onRegister?.call();
       }
 
       if (next.error != null && previous?.error != next.error) {

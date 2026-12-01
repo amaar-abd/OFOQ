@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ofoq/core/constants/app_constants.dart';
 import 'package:ofoq/core/providers/shared_preferences_provider.dart';
+import 'package:ofoq/core/providers/supabase_provider.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
 import 'package:ofoq/features/authentication/presentation/screens/forgot_password_screen.dart';
 import 'package:ofoq/features/authentication/presentation/screens/login_screen.dart';
@@ -35,10 +36,19 @@ class AppRouter {
 
                   if (!context.mounted) return;
 
+                  if (!isOnboardingCompleted) {
+                    context.go(RouterPath.onboardingScreen);
+                    return;
+                  }
+                  final session = ref
+                      .read(supabaseClientProvider)
+                      .auth
+                      .currentSession;
+
                   context.go(
-                    isOnboardingCompleted
-                        ? RouterPath.loginScreen
-                        : RouterPath.onboardingScreen,
+                    session != null
+                        ? RouterPath.homeScreen
+                        : RouterPath.loginScreen,
                   );
                 },
               );
@@ -63,7 +73,6 @@ class AppRouter {
           onForgotPassword: () {
             context.push(RouterPath.forgotPasswordScreen);
           },
-
         ),
       ),
       GoRoute(

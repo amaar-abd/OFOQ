@@ -134,7 +134,8 @@
    "password_changed_title": "Password Changed Successfully",
   "password_changed_description": "Your new password is ready. You can now log in to your account.",
   "back_to_login": "Back to Login",
-  "otp_verified": "Verification code confirmed successfully."
+  "otp_verified": "Verification code confirmed successfully.",
+  "password_length": "Password must be at least 8 characters"
 
 
 }

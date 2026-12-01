@@ -106,7 +106,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
 
     AppSnackBar.show(
       context: context,
-      message: 'auth.otp_verified'.tr(),
+      message: 'otp_verified'.tr(),
       type: SnackBarType.success,
     );
 

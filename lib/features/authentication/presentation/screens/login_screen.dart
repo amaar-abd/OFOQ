@@ -128,7 +128,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         if (value == null || value.isEmpty) {
                           return 'password_required'.tr();
                         }
-
+                        if (value.length < 8) {
+                          return 'password_length'.tr();
+                        }
                         return null;
                       },
                     ),
@@ -194,8 +196,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   void _signIn() {
     if (!_formKey.currentState!.validate()) return;
 
-    ref
-        .read(authenticationNotifierProvider.notifier)
+    ref.read(authenticationNotifierProvider.notifier)
         .signIn(
           email: _emailController.text.trim(),
           password: _passwordController.text,
