@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ofoq/core/constants/app_constants.dart';
@@ -13,6 +14,9 @@ import 'package:ofoq/features/authentication/presentation/screens/register_scree
 import 'package:ofoq/features/authentication/presentation/screens/terms_conditions_screen.dart';
 import 'package:ofoq/features/authentication/presentation/screens/otp_verification_screen.dart';
 import 'package:ofoq/features/home/presentation/screens/home_screen.dart';
+import 'package:ofoq/features/jobs/presentation/screens/job_details_screen.dart';
+import 'package:ofoq/features/jobs/presentation/screens/jobs_screen.dart';
+import 'package:ofoq/features/main/presentation/screens/main_screen.dart';
 import 'package:ofoq/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:ofoq/features/splash/splash_screen.dart';
 
@@ -142,10 +146,96 @@ class AppRouter {
           },
         ),
       ),
-      GoRoute(
-        path: RouterPath.homeScreen,
-        builder: (context, state) => const HomeScreen(),
+
+      //===== Main Application =====//
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          final pathSegments = state.uri.pathSegments;
+
+          final isJobDetailsPage =
+              pathSegments.length == 2 &&
+              pathSegments.first == RouterPath.jobsScreen.replaceAll('/', '');
+
+          return MainScreen(
+            navigationShell: navigationShell,
+            hideBottomNavigationBar: isJobDetailsPage,
+          );
+        },
+        branches: [
+          // Home
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: RouterPath.homeScreen,
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+
+          // Jobs
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: RouterPath.jobsScreen,
+                builder: (context, state) => const JobsScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':jobId',
+                    builder: (context, state) {
+                      final jobId = state.pathParameters['jobId']!;
+
+                      return JobDetailsScreen(jobId: jobId);
+                    },
+                  ),
+                ],
+              ),
+            ],
+          ),
+
+          // Applications
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: RouterPath.applicationsScreen,
+                builder: (context, state) =>
+                    const _MainTabPlaceholderScreen(title: 'طلباتي'),
+              ),
+            ],
+          ),
+
+          // Account
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: RouterPath.accountScreen,
+                builder: (context, state) =>
+                    const _MainTabPlaceholderScreen(title: 'حسابي'),
+              ),
+            ],
+          ),
+        ],
       ),
     ],
   );
 }
+
+class _MainTabPlaceholderScreen extends StatelessWidget {
+  const _MainTabPlaceholderScreen({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Text(
+          '$title - قريبًا',
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+      ),
+    );
+  }
+}
+//     ],
+//   );
+// }

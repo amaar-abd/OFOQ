@@ -10,5 +10,12 @@ class RouterPath {
   static const String newPasswordScreen = '/NewPasswordScreen';
   static const String passwordChangedSuccessScreen =
       '/PasswordChangedSuccessScreen';
+
   static const String homeScreen = '/home';
+  static const String jobsScreen = '/jobs';
+  static const String jobDetailsScreen = '/jobs/:jobId';
+  static const String applicationsScreen = '/applications';
+  static const String accountScreen = '/account';
+
+
 }

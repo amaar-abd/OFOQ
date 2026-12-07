@@ -23,13 +23,8 @@ class AppSnackBar {
                   message,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Colors.white,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FontWeight.w400,
                   ),
-                  //const TextStyle(
-                  //   color: Colors.white,
-                  //   fontSize: 14,
-                  //   fontWeight: FontWeight.w500,
-                  // ),
                 ),
               ),
             ],
