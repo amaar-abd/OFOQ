@@ -1,4 +1,3 @@
-
 class JobFilters {
   final String? searchQuery;
   final String? city;
@@ -28,4 +27,36 @@ class JobFilters {
     this.pageSize = 20,
     this.newestFirst = true,
   });
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is JobFilters &&
+            other.searchQuery == searchQuery &&
+            other.city == city &&
+            other.workplaceType == workplaceType &&
+            other.employmentType == employmentType &&
+            other.experienceLevel == experienceLevel &&
+            other.categoryId == categoryId &&
+            other.minSalary == minSalary &&
+            other.maxSalary == maxSalary &&
+            other.page == page &&
+            other.pageSize == pageSize &&
+            other.newestFirst == newestFirst;
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    searchQuery,
+    city,
+    workplaceType,
+    employmentType,
+    experienceLevel,
+    categoryId,
+    minSalary,
+    maxSalary,
+    page,
+    pageSize,
+    newestFirst,
+  );
 }

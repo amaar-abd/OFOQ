@@ -7,6 +7,7 @@ import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
 import 'package:ofoq/features/authentication/presentation/providers/authentication_notifier.dart';
 import 'package:ofoq/features/jobs/domain/entities/job_category.dart';
+import 'package:ofoq/features/jobs/domain/entities/job_filters.dart';
 import 'package:ofoq/features/jobs/presentation/utils/job_display_formatter.dart';
 import 'package:ofoq/features/profile/presentation/providers/profile_provider.dart';
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
@@ -120,7 +121,7 @@ class HomeScreen extends ConsumerWidget {
 // Home content
 // --------------------------------------------------
 
-class _HomeContent extends StatelessWidget {
+class _HomeContent extends ConsumerStatefulWidget {
   final String? fullName;
   final String? headline;
   final bool isArabic;
@@ -134,7 +135,52 @@ class _HomeContent extends StatelessWidget {
   });
 
   @override
+  ConsumerState<_HomeContent> createState() => _HomeContentState();
+}
+
+class _HomeContentState extends ConsumerState<_HomeContent> {
+  String? _selectedCategoryId;
+
+  void _onCategorySelected(String categoryId) {
+    setState(() {
+      _selectedCategoryId = _selectedCategoryId == categoryId
+          ? null
+          : categoryId;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final categoriesAsync = ref.watch(mainCategoriesProvider);
+
+    final selectedCategoryName = categoriesAsync.maybeWhen(
+      data: (categories) {
+        final category = categories.where(
+          (item) => item.id == _selectedCategoryId,
+        );
+
+        if (category.isEmpty) return null;
+
+        return JobDisplayFormatter.categoryName(
+          category.first.name,
+          widget.isArabic,
+        );
+      },
+      orElse: () => null,
+    );
+
+    final AsyncValue<List<Job>> displayedJobsAsync;
+
+    if (_selectedCategoryId == null) {
+      displayedJobsAsync = widget.jobsAsync;
+    } else {
+      displayedJobsAsync = ref.watch(
+        filteredJobsProvider(
+          JobFilters(categoryId: _selectedCategoryId, pageSize: 4),
+        ),
+      );
+    }
+
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
       padding: EdgeInsets.fromLTRB(
@@ -146,17 +192,14 @@ class _HomeContent extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Search
           const _HomeSearchField(),
 
           SizedBox(height: AppDimensions.spaceSection),
 
-          // Complete profile
           const _CompleteProfileCard(),
 
           SizedBox(height: AppDimensions.spaceSectionXL),
 
-          // Categories
           _SectionHeader(
             title: 'home_screen.categories_title'.tr(),
             subtitle: 'home_screen.categories_subtitle'.tr(),
@@ -164,15 +207,20 @@ class _HomeContent extends StatelessWidget {
 
           SizedBox(height: AppDimensions.spaceL),
 
-          _CategoriesGrid(isArabic: isArabic),
+          _CategoriesGrid(
+            isArabic: widget.isArabic,
+            selectedCategoryId: _selectedCategoryId,
+            onCategorySelected: _onCategorySelected,
+          ),
 
           SizedBox(height: AppDimensions.spaceSectionLarge),
 
-          // Suggested jobs
           _SectionHeader(
-            title: 'home_screen.jobs_title'.tr(),
-            subtitle: 'home_screen.jobs_subtitle'.tr(),
-            showViewAll: true,
+            title: selectedCategoryName ?? 'home_screen.jobs_title'.tr(),
+            subtitle: selectedCategoryName == null
+                ? 'home_screen.jobs_subtitle'.tr()
+                : null,
+            showViewAll: _selectedCategoryId == null,
             onViewAll: () {
               context.go(RouterPath.jobsScreen);
             },
@@ -180,7 +228,7 @@ class _HomeContent extends StatelessWidget {
 
           SizedBox(height: AppDimensions.spaceCard),
 
-          jobsAsync.when(
+          displayedJobsAsync.when(
             loading: () => const _JobsLoading(),
             error: (_, _) => const _JobsError(),
             data: (jobs) {
@@ -188,21 +236,18 @@ class _HomeContent extends StatelessWidget {
                 return const _EmptyJobs();
               }
 
-              return Padding(
-                padding: EdgeInsets.zero,
-                child: Column(
-                  children: jobs.take(4).map((job) {
-                    return Padding(
-                      padding: EdgeInsets.only(bottom: AppDimensions.spaceCard),
-                      child: JobCard(
-                        job: job,
-                        onTap: () {
-                          context.push('${RouterPath.jobsScreen}/${job.id}');
-                        },
-                      ),
-                    );
-                  }).toList(),
-                ),
+              return Column(
+                children: jobs.take(4).map((job) {
+                  return Padding(
+                    padding: EdgeInsets.only(bottom: AppDimensions.spaceCard),
+                    child: JobCard(
+                      job: job,
+                      onTap: () {
+                        context.push('${RouterPath.jobsScreen}/${job.id}');
+                      },
+                    ),
+                  );
+                }).toList(),
               );
             },
           ),
@@ -211,7 +256,6 @@ class _HomeContent extends StatelessWidget {
     );
   }
 }
-
 // --------------------------------------------------
 // Search field
 // --------------------------------------------------
@@ -398,8 +442,14 @@ class _CompleteProfileCard extends StatelessWidget {
 // --------------------------------------------------
 class _CategoriesGrid extends ConsumerWidget {
   final bool isArabic;
+  final String? selectedCategoryId;
+  final ValueChanged<String> onCategorySelected;
 
-  const _CategoriesGrid({required this.isArabic});
+  const _CategoriesGrid({
+    required this.isArabic,
+    required this.selectedCategoryId,
+    required this.onCategorySelected,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -410,7 +460,7 @@ class _CategoriesGrid extends ConsumerWidget {
         padding: EdgeInsets.symmetric(
           vertical: AppDimensions.spaceSectionLarge,
         ),
-        child: Center(child: CircularProgressIndicator()),
+        child: const Center(child: CircularProgressIndicator()),
       ),
       error: (_, _) => Center(
         child: TextButton(
@@ -434,9 +484,13 @@ class _CategoriesGrid extends ConsumerWidget {
             childAspectRatio: 0.90,
           ),
           itemBuilder: (context, index) {
+            final category = categories[index];
+
             return _CategoryCard(
-              category: categories[index],
+              category: category,
               isArabic: isArabic,
+              isSelected: selectedCategoryId == category.id,
+              onTap: () => onCategorySelected(category.id),
             );
           },
         );
@@ -448,8 +502,15 @@ class _CategoriesGrid extends ConsumerWidget {
 class _CategoryCard extends StatelessWidget {
   final JobCategory category;
   final bool isArabic;
+  final bool isSelected;
+  final VoidCallback onTap;
 
-  const _CategoryCard({required this.category, required this.isArabic});
+  const _CategoryCard({
+    required this.category,
+    required this.isArabic,
+    required this.isSelected,
+    required this.onTap,
+  });
 
   IconData _getCategoryIcon() {
     final value = '${category.slug ?? ''} ${category.name}'.toLowerCase();
@@ -496,18 +557,13 @@ class _CategoryCard extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
 
     return Material(
-      color: colors.surface,
+      color: isSelected
+          ? colors.primary.withValues(alpha: 0.07)
+          : colors.surface,
       borderRadius: BorderRadius.circular(AppDimensions.radiusCardCompact),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () {
-          final uri = Uri(
-            path: RouterPath.jobsScreen,
-            queryParameters: {'categoryId': category.id},
-          );
-
-          context.go(uri.toString());
-        },
+        onTap: onTap,
         splashColor: colors.primary.withValues(alpha: 0.08),
         highlightColor: colors.primary.withValues(alpha: 0.04),
         child: Container(
@@ -520,7 +576,10 @@ class _CategoryCard extends StatelessWidget {
               AppDimensions.radiusCardCompact,
             ),
             border: Border.all(
-              color: colors.outlineVariant.withValues(alpha: 0.1),
+              color: isSelected
+                  ? colors.primary.withValues(alpha: 0.65)
+                  : colors.outlineVariant.withValues(alpha: 0.1),
+              width: isSelected ? 1.4 : 1,
             ),
           ),
           child: FittedBox(
@@ -533,7 +592,9 @@ class _CategoryCard extends StatelessWidget {
                   width: AppDimensions.categoryIconContainerSize,
                   height: AppDimensions.categoryIconContainerSize,
                   decoration: BoxDecoration(
-                    color: colors.secondary.withValues(alpha: 0.11),
+                    color: isSelected
+                        ? colors.primary.withValues(alpha: 0.12)
+                        : colors.secondary.withValues(alpha: 0.11),
                     borderRadius: BorderRadius.circular(
                       AppDimensions.radiusCategoryIcon,
                     ),
@@ -541,7 +602,7 @@ class _CategoryCard extends StatelessWidget {
                   child: Icon(
                     _getCategoryIcon(),
                     size: AppDimensions.homeCategoryIconSize,
-                    color: colors.secondary,
+                    color: isSelected ? colors.primary : colors.secondary,
                   ),
                 ),
                 SizedBox(height: AppDimensions.spaceCompact),
@@ -551,7 +612,7 @@ class _CategoryCard extends StatelessWidget {
                   textAlign: TextAlign.center,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
+                    fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
                     height: 1.35,
                     color: colors.primary,
                   ),
