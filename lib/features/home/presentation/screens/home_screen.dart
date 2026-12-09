@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +7,7 @@ import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
 import 'package:ofoq/features/authentication/presentation/providers/authentication_notifier.dart';
 import 'package:ofoq/features/jobs/domain/entities/job_category.dart';
+import 'package:ofoq/features/jobs/presentation/utils/job_display_formatter.dart';
 import 'package:ofoq/features/profile/presentation/providers/profile_provider.dart';
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
 import 'package:ofoq/features/jobs/presentation/providers/jobs_providers.dart';
@@ -23,11 +25,10 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: _buildAppBar(context, ref, isArabic),
+      appBar: _buildAppBar(context, ref),
       body: profileState.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => _ErrorView(
-          isArabic: isArabic,
           onRetry: () {
             ref.read(profileNotifierProvider.notifier).refreshProfile();
           },
@@ -44,11 +45,7 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  PreferredSizeWidget _buildAppBar(
-    BuildContext context,
-    WidgetRef ref,
-    bool isArabic,
-  ) {
+  PreferredSizeWidget _buildAppBar(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
 
     return AppBar(
@@ -62,7 +59,7 @@ class HomeScreen extends ConsumerWidget {
       leading: Padding(
         padding: EdgeInsetsDirectional.only(start: AppDimensions.appBarInset),
         child: PopupMenuButton<String>(
-          tooltip: isArabic ? 'الحساب' : 'Account',
+          tooltip: 'home_screen.account_tooltip'.tr(),
           onSelected: (value) async {
             if (value == 'logout') {
               await ref.read(authenticationNotifierProvider.notifier).signOut();
@@ -79,7 +76,7 @@ class HomeScreen extends ConsumerWidget {
                 children: [
                   const Icon(Icons.logout_rounded),
                   SizedBox(width: AppDimensions.horizontalGapCompact),
-                  Text(isArabic ? 'تسجيل الخروج' : 'Sign out'),
+                  Text('home_screen.logout'.tr()),
                 ],
               ),
             ),
@@ -150,21 +147,19 @@ class _HomeContent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Search
-          _HomeSearchField(isArabic: isArabic),
+          const _HomeSearchField(),
 
           SizedBox(height: AppDimensions.spaceSection),
 
           // Complete profile
-          _CompleteProfileCard(isArabic: isArabic),
+          const _CompleteProfileCard(),
 
           SizedBox(height: AppDimensions.spaceSectionXL),
 
           // Categories
           _SectionHeader(
-            title: isArabic ? 'استكشف المجالات' : 'Explore Categories',
-            subtitle: isArabic
-                ? 'اكتشف الفرص حسب مجالك المهني'
-                : 'Discover opportunities by your field',
+            title: 'home_screen.categories_title'.tr(),
+            subtitle: 'home_screen.categories_subtitle'.tr(),
           ),
 
           SizedBox(height: AppDimensions.spaceL),
@@ -175,10 +170,8 @@ class _HomeContent extends StatelessWidget {
 
           // Suggested jobs
           _SectionHeader(
-            title: isArabic ? 'وظائف قد تهمك' : 'Jobs You May Like',
-            subtitle: isArabic
-                ? 'فرص مختارة لتبدأ استكشافها'
-                : 'Opportunities worth exploring',
+            title: 'home_screen.jobs_title'.tr(),
+            subtitle: 'home_screen.jobs_subtitle'.tr(),
             showViewAll: true,
             onViewAll: () {
               context.go(RouterPath.jobsScreen);
@@ -189,10 +182,10 @@ class _HomeContent extends StatelessWidget {
 
           jobsAsync.when(
             loading: () => const _JobsLoading(),
-            error: (_, _) => _JobsError(isArabic: isArabic),
+            error: (_, _) => const _JobsError(),
             data: (jobs) {
               if (jobs.isEmpty) {
-                return _EmptyJobs(isArabic: isArabic);
+                return const _EmptyJobs();
               }
 
               return Padding(
@@ -224,9 +217,7 @@ class _HomeContent extends StatelessWidget {
 // --------------------------------------------------
 
 class _HomeSearchField extends StatelessWidget {
-  final bool isArabic;
-
-  const _HomeSearchField({required this.isArabic});
+  const _HomeSearchField();
 
   @override
   Widget build(BuildContext context) {
@@ -266,9 +257,7 @@ class _HomeSearchField extends StatelessWidget {
             SizedBox(width: AppDimensions.horizontalGapMedium),
             Expanded(
               child: Text(
-                isArabic
-                    ? 'ابحث عن وظيفة أو شركة...'
-                    : 'Search jobs or companies...',
+                'home_screen.search_hint'.tr(),
                 style: TextStyle(
                   color: colors.onSurface.withValues(alpha: 0.48),
                   fontSize: AppDimensions.textBody,
@@ -289,9 +278,7 @@ class _HomeSearchField extends StatelessWidget {
 // --------------------------------------------------
 
 class _CompleteProfileCard extends StatelessWidget {
-  final bool isArabic;
-
-  const _CompleteProfileCard({required this.isArabic});
+  const _CompleteProfileCard();
 
   @override
   Widget build(BuildContext context) {
@@ -355,7 +342,7 @@ class _CompleteProfileCard extends StatelessWidget {
                   SizedBox(width: AppDimensions.horizontalGapMedium),
                   Expanded(
                     child: Text(
-                      isArabic ? 'أكمل ملفك الشخصي' : 'Complete Your Profile',
+                      'home_screen.complete_profile_title'.tr(),
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: Colors.white,
                         fontWeight: FontWeight.w800,
@@ -371,9 +358,7 @@ class _CompleteProfileCard extends StatelessWidget {
               ),
               SizedBox(height: AppDimensions.spaceCardInner),
               Text(
-                isArabic
-                    ? 'أضف مهاراتك وخبراتك ومعلوماتك المهنية لتمنح أصحاب العمل صورة أوضح عنك.'
-                    : 'Add your skills, experience and professional details to help employers get to know you.',
+                'home_screen.complete_profile_description'.tr(),
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.82),
                   fontSize: AppDimensions.textSmallBody,
@@ -385,7 +370,7 @@ class _CompleteProfileCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    isArabic ? 'استكمل بياناتك' : 'Complete your details',
+                    'home_screen.complete_profile_action'.tr(),
                     style: TextStyle(
                       color: colors.secondary,
                       fontWeight: FontWeight.w800,
@@ -430,18 +415,12 @@ class _CategoriesGrid extends ConsumerWidget {
       error: (_, _) => Center(
         child: TextButton(
           onPressed: () => ref.invalidate(mainCategoriesProvider),
-          child: Text(isArabic ? 'إعادة تحميل المجالات' : 'Retry categories'),
+          child: Text('home_screen.categories_retry'.tr()),
         ),
       ),
       data: (categories) {
         if (categories.isEmpty) {
-          return Center(
-            child: Text(
-              isArabic
-                  ? 'لا توجد مجالات متاحة حالياً'
-                  : 'No categories available',
-            ),
-          );
+          return Center(child: Text('home_screen.categories_empty'.tr()));
         }
 
         return GridView.builder(
@@ -567,7 +546,7 @@ class _CategoryCard extends StatelessWidget {
                 ),
                 SizedBox(height: AppDimensions.spaceCompact),
                 Text(
-                  _categoryName(category.name, isArabic),
+                  JobDisplayFormatter.categoryName(category.name, isArabic),
                   maxLines: 2,
                   textAlign: TextAlign.center,
                   overflow: TextOverflow.ellipsis,
@@ -636,9 +615,7 @@ class _SectionHeader extends StatelessWidget {
           TextButton(
             onPressed: onViewAll,
             child: Text(
-              Localizations.localeOf(context).languageCode == 'ar'
-                  ? 'عرض الكل'
-                  : 'View all',
+              'home_screen.view_all'.tr(),
               style: TextStyle(
                 color: colors.secondary,
                 fontWeight: FontWeight.w800,
@@ -668,25 +645,19 @@ class _JobsLoading extends StatelessWidget {
 }
 
 class _JobsError extends StatelessWidget {
-  final bool isArabic;
-
-  const _JobsError({required this.isArabic});
+  const _JobsError();
 
   @override
   Widget build(BuildContext context) {
     return Text(
-      isArabic
-          ? 'تعذر تحميل الوظائف حالياً.'
-          : 'Unable to load jobs right now.',
+      'home_screen.jobs_error'.tr(),
       style: TextStyle(color: Theme.of(context).colorScheme.error),
     );
   }
 }
 
 class _EmptyJobs extends StatelessWidget {
-  final bool isArabic;
-
-  const _EmptyJobs({required this.isArabic});
+  const _EmptyJobs();
 
   @override
   Widget build(BuildContext context) {
@@ -703,9 +674,7 @@ class _EmptyJobs extends StatelessWidget {
             ),
             SizedBox(height: AppDimensions.spaceCompact),
             Text(
-              isArabic
-                  ? 'لا توجد وظائف متاحة حالياً.'
-                  : 'No jobs available at the moment.',
+              'home_screen.jobs_empty'.tr(),
               style: TextStyle(
                 color: Theme.of(context).colorScheme.onSurface
                     .withValues(alpha: 0.6),
@@ -723,10 +692,9 @@ class _EmptyJobs extends StatelessWidget {
 // --------------------------------------------------
 
 class _ErrorView extends StatelessWidget {
-  final bool isArabic;
   final VoidCallback onRetry;
 
-  const _ErrorView({required this.isArabic, required this.onRetry});
+  const _ErrorView({required this.onRetry});
 
   @override
   Widget build(BuildContext context) {
@@ -745,39 +713,17 @@ class _ErrorView extends StatelessWidget {
             ),
             SizedBox(height: AppDimensions.spaceCard),
             Text(
-              isArabic ? 'تعذر تحميل الملف الشخصي' : 'Failed to load profile',
+              'home_screen.profile_error'.tr(),
               style: const TextStyle(fontWeight: FontWeight.w800),
             ),
             SizedBox(height: AppDimensions.spaceCard),
             ElevatedButton(
               onPressed: onRetry,
-              child: Text(isArabic ? 'إعادة المحاولة' : 'Retry'),
+              child: Text('home_screen.retry'.tr()),
             ),
           ],
         ),
       ),
     );
   }
-}
-
-String _categoryName(String name, bool isArabic) {
-  if (!isArabic) return name;
-
-  const translations = {
-    'Technology & IT': 'التقنية وتكنولوجيا',
-    'Design & Creative': 'التصميم',
-    'Engineering': 'الهندسة',
-    'Finance & Accounting': 'المالية والمحاسبة',
-    'Education': 'التعليم',
-    'Healthcare': 'الرعاية الصحية',
-    'Human Resources': 'الموارد البشرية',
-    'Marketing': 'التسويق',
-    'Operations & Administration': 'العمليات والإدارة',
-    'Quality Assurance': 'ضمان الجودة',
-    'Sales': 'المبيعات',
-    'DevOps': 'ديف أوبس',
-    'Full Stack Development': 'تطوير الويب المتكامل',
-  };
-
-  return translations[name] ?? name;
 }

@@ -1,15 +1,11 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 
 class JobSkillsSection extends StatelessWidget {
   final List<String> skills;
-  final bool isArabic;
 
-  const JobSkillsSection({
-    super.key,
-    required this.skills,
-    required this.isArabic,
-  });
+  const JobSkillsSection({super.key, required this.skills});
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +45,7 @@ class JobSkillsSection extends StatelessWidget {
               SizedBox(width: AppDimensions.horizontalGapMedium),
               Expanded(
                 child: Text(
-                  isArabic ? 'المهارات المطلوبة' : 'Required Skills',
+                  'job_details.skills'.tr(),
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w900,
                     color: colors.primary,

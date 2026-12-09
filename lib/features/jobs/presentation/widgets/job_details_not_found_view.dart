@@ -1,15 +1,14 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class JobDetailsNotFoundView extends StatelessWidget {
-  final bool isArabic;
-
-  const JobDetailsNotFoundView({super.key, required this.isArabic});
+  const JobDetailsNotFoundView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Text(
-        isArabic ? 'الوظيفة غير موجودة' : 'Job not found',
+        'job_details.not_found'.tr(),
         style: Theme.of(context).textTheme.titleMedium,
       ),
     );

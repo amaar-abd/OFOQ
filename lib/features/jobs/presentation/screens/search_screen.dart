@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,11 +8,9 @@ import 'package:go_router/go_router.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
 import 'package:ofoq/core/utils/app_images.dart';
-import 'package:ofoq/features/jobs/domain/entities/job.dart';
 import 'package:ofoq/features/jobs/domain/entities/job_filters.dart';
 import 'package:ofoq/features/jobs/presentation/providers/jobs_providers.dart';
 import 'package:ofoq/features/jobs/presentation/widgets/search_input_field.dart';
-import 'package:ofoq/features/jobs/presentation/widgets/search_job_tile.dart';
 import 'package:ofoq/features/jobs/presentation/widgets/search_results_list.dart';
 import 'package:ofoq/features/jobs/presentation/widgets/search_state_view.dart';
 
@@ -87,7 +86,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       appBar: AppBar(
         titleSpacing: 0,
         title: Text(
-          isArabic ? 'البحث عن وظيفة' : 'Search jobs',
+          'search.title'.tr(),
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w800,
           ),
@@ -104,7 +103,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             ),
             child: SearchInputField(
               controller: _controller,
-              isArabic: isArabic,
               hasText: _hasText,
               onChanged: _onSearchChanged,
               onClear: _clearSearch,
@@ -120,12 +118,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     if (_searchQuery.isEmpty) {
       return SearchStateView(
         image: Assets.assetsIconsSearch,
-        title: isArabic
-            ? 'ابحث عن فرصتك القادمة'
-            : 'Find your next opportunity',
-        subtitle: isArabic
-            ? 'اكتب المسمى الوظيفي أو المجال الذي تبحث عنه'
-            : 'Enter a job title or field to get started',
+        title: 'search.initial_title'.tr(),
+        subtitle: 'search.initial_subtitle'.tr(),
       );
     }
 
@@ -135,17 +129,15 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (error, stackTrace) => SearchStateView(
         icon: Icons.error_outline_rounded,
-        title: isArabic ? 'حدث خطأ أثناء البحث' : 'Something went wrong',
-        subtitle: isArabic ? 'يرجى المحاولة مرة أخرى' : 'Please try again',
+        title: 'search.error_title'.tr(),
+        subtitle: 'search.error_subtitle'.tr(),
       ),
       data: (jobs) {
         if (jobs.isEmpty) {
           return SearchStateView(
             image: Assets.assetsIconsNoResults,
-            title: isArabic ? 'لم نعثر على نتائج' : 'No results found',
-            subtitle: isArabic
-                ? 'جرّب البحث بكلمات مختلفة'
-                : 'Try searching with different keywords',
+            title: 'search.no_results_title'.tr(),
+            subtitle: 'search.no_results_subtitle'.tr(),
           );
         }
 

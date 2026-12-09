@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
@@ -33,7 +34,6 @@ class JobDetailsScreen extends ConsumerWidget {
       error: (error, stackTrace) => Scaffold(
         appBar: _appBar(context, isArabic),
         body: JobDetailsErrorView(
-          isArabic: isArabic,
           onRetry: () => ref.invalidate(jobDetailsProvider(jobId)),
         ),
       ),
@@ -41,7 +41,7 @@ class JobDetailsScreen extends ConsumerWidget {
         if (job == null) {
           return Scaffold(
             appBar: _appBar(context, isArabic),
-            body: JobDetailsNotFoundView(isArabic: isArabic),
+            body: const JobDetailsNotFoundView(),
           );
         }
 
@@ -55,7 +55,7 @@ class JobDetailsScreen extends ConsumerWidget {
 
     return AppBar(
       title: Text(
-        isArabic ? 'تفاصيل الوظيفة' : 'Job Details',
+        'job_details.title'.tr(),
         style: theme.textTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.w800,
           color: theme.colorScheme.primary,
@@ -75,7 +75,7 @@ class JobDetailsScreen extends ConsumerWidget {
       backgroundColor: colors.surface,
       appBar: AppBar(
         title: Text(
-          isArabic ? 'تفاصيل الوظيفة' : 'Job Details',
+          'job_details.title'.tr(),
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w800,
             color: colors.primary,
@@ -87,7 +87,7 @@ class JobDetailsScreen extends ConsumerWidget {
           Builder(
             builder: (buttonContext) {
               return IconButton(
-                tooltip: isArabic ? 'مشاركة الوظيفة' : 'Share job',
+                tooltip: 'job_details.share_tooltip'.tr(),
                 onPressed: () => JobShareHelper.share(
                   context: buttonContext,
                   job: job,
@@ -98,7 +98,7 @@ class JobDetailsScreen extends ConsumerWidget {
             },
           ),
           IconButton(
-            tooltip: isArabic ? 'حفظ الوظيفة' : 'Save job',
+            tooltip: 'job_details.save_tooltip'.tr(),
             onPressed: () {
               // Work later: Save job feature.
             },
@@ -122,37 +122,37 @@ class JobDetailsScreen extends ConsumerWidget {
 
             SizedBox(height: AppDimensions.spaceSectionXL),
 
-            JobQuickInfo(job: job, isArabic: isArabic),
+            JobQuickInfo(job: job),
 
             SizedBox(height: AppDimensions.spaceSection),
 
             JobDetailsSection(
-              title: isArabic ? 'نبذة عن الوظيفة' : 'About the Job',
+              title: 'job_details.about'.tr(),
               icon: Icons.description_outlined,
               content: job.descriptionFor(languageCode),
             ),
 
             JobDetailsSection(
-              title: isArabic ? 'المسؤوليات' : 'Responsibilities',
+              title: 'job_details.responsibilities'.tr(),
               icon: Icons.task_alt_rounded,
               content: job.responsibilitiesFor(languageCode),
             ),
 
             JobDetailsSection(
-              title: isArabic ? 'المتطلبات' : 'Requirements',
+              title: 'job_details.requirements'.tr(),
               icon: Icons.checklist_rounded,
               content: job.requirementsFor(languageCode),
             ),
 
             JobDetailsSection(
-              title: isArabic ? 'المؤهلات التعليمية' : 'Education',
+              title: 'job_details.education'.tr(),
               icon: Icons.school_outlined,
               content: job.educationRequirementsFor(languageCode),
             ),
 
             if (job.skills.isNotEmpty) ...[
               SizedBox(height: AppDimensions.spaceS),
-              JobSkillsSection(skills: job.skills, isArabic: isArabic),
+              JobSkillsSection(skills: job.skills),
             ],
 
             SizedBox(height: AppDimensions.spaceXL),
@@ -174,14 +174,12 @@ class JobDetailsScreen extends ConsumerWidget {
             onPressed: () {
               AppSnackBar.show(
                 context: context,
-                message: isArabic
-                    ? 'ميزة التقديم على الوظائف قيد التجهيز'
-                    : 'Job applications are coming soon',
+                message: 'job_details.applications_coming_soon'.tr(),
                 type: SnackBarType.info,
               );
             },
             child: Text(
-              isArabic ? 'التقديم على الوظيفة' : 'Apply for this job',
+              'job_details.apply'.tr(),
               style: TextStyle(
                 fontWeight: FontWeight.w800,
                 fontSize: AppDimensions.textButton,

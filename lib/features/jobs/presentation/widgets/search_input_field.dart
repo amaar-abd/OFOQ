@@ -1,10 +1,9 @@
-
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 
 class SearchInputField extends StatelessWidget {
   final TextEditingController controller;
-  final bool isArabic;
   final bool hasText;
   final ValueChanged<String> onChanged;
   final VoidCallback onClear;
@@ -12,7 +11,6 @@ class SearchInputField extends StatelessWidget {
   const SearchInputField({
     super.key,
     required this.controller,
-    required this.isArabic,
     required this.hasText,
     required this.onChanged,
     required this.onClear,
@@ -29,9 +27,7 @@ class SearchInputField extends StatelessWidget {
       textInputAction: TextInputAction.search,
       onChanged: onChanged,
       decoration: InputDecoration(
-        hintText: isArabic
-            ? 'ابحث عن المسمى الوظيفي أو المجال...'
-            : 'Search job title or field...',
+        hintText: 'search.hint'.tr(),
         prefixIcon: const Icon(Icons.search_rounded),
         suffixIcon: hasText
             ? IconButton(
@@ -57,10 +53,7 @@ class SearchInputField extends StatelessWidget {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppDimensions.radiusM),
-          borderSide: BorderSide(
-            color: colors.secondary,
-            width: 1.3,
-          ),
+          borderSide: BorderSide(color: colors.secondary, width: 1.3),
         ),
       ),
     );

@@ -1,8 +1,9 @@
-
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
+import 'package:ofoq/features/jobs/presentation/utils/job_display_formatter.dart';
 
 class SearchJobTile extends StatelessWidget {
   final Job job;
@@ -15,42 +16,6 @@ class SearchJobTile extends StatelessWidget {
     required this.isArabic,
     required this.onTap,
   });
-
-  String _salaryText() {
-    if (job.salaryMin == null && job.salaryMax == null) {
-      return isArabic ? 'الراتب غير محدد' : 'Salary not specified';
-    }
-
-    String format(double value) {
-      return value == value.roundToDouble()
-          ? value.toInt().toString()
-          : value.toString();
-    }
-
-    final min = job.salaryMin == null
-        ? null
-        : format(job.salaryMin!);
-
-    final max = job.salaryMax == null
-        ? null
-        : format(job.salaryMax!);
-
-    final currency = job.salaryCurrency ?? '';
-
-    if (min != null && max != null) {
-      return '$min - $max $currency';
-    }
-
-    if (min != null) {
-      return isArabic
-          ? 'ابتداءً من $min $currency'
-          : 'From $min $currency';
-    }
-
-    return isArabic
-        ? 'حتى $max $currency'
-        : 'Up to $max $currency';
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,20 +42,16 @@ class SearchJobTile extends StatelessWidget {
                   ),
                 ),
                 clipBehavior: Clip.antiAlias,
-                child: job.companyLogoPath != null &&
+                child:
+                    job.companyLogoPath != null &&
                         job.companyLogoPath!.isNotEmpty
                     ? Image.network(
                         job.companyLogoPath!,
                         fit: BoxFit.contain,
-                        errorBuilder: (_, __, ___) => Icon(
-                          Icons.business_rounded,
-                          color: colors.primary,
-                        ),
+                        errorBuilder: (_, __, ___) =>
+                            Icon(Icons.business_rounded, color: colors.primary),
                       )
-                    : Icon(
-                        Icons.business_rounded,
-                        color: colors.primary,
-                      ),
+                    : Icon(Icons.business_rounded, color: colors.primary),
               ),
 
               SizedBox(width: AppDimensions.chipHorizontalPadding),
@@ -112,10 +73,7 @@ class SearchJobTile extends StatelessWidget {
                     SizedBox(height: AppDimensions.spaceMicro),
 
                     Text(
-                      job.companyName ??
-                          (isArabic
-                              ? 'شركة غير محددة'
-                              : 'Unknown company'),
+                      job.companyName ?? 'jobs_screen.company_unknown'.tr(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(
@@ -127,8 +85,7 @@ class SearchJobTile extends StatelessWidget {
 
                     Row(
                       children: [
-                        if (job.city != null &&
-                            job.city!.isNotEmpty) ...[
+                        if (job.city != null && job.city!.isNotEmpty) ...[
                           Icon(
                             Icons.location_on_outlined,
                             size: AppDimensions.iconCompact,
@@ -150,7 +107,7 @@ class SearchJobTile extends StatelessWidget {
 
                         Flexible(
                           child: Text(
-                            _salaryText(),
+                            JobDisplayFormatter.salary(job),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.labelSmall?.copyWith(

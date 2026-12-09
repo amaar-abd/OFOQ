@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
@@ -10,46 +11,46 @@ class JobShareHelper {
     required bool isArabic,
   }) async {
     final languageCode = isArabic ? 'ar' : 'en';
-    final location = JobDisplayFormatter.location(job, isArabic);
-    final salary = JobDisplayFormatter.salary(job, isArabic);
+    final location = JobDisplayFormatter.location(job);
+    final salary = JobDisplayFormatter.salary(job);
 
-    final skillsText = job.skills.isEmpty
-        ? ''
-        : '\n${isArabic ? 'المهارات' : 'Skills'}: ${job.skills.join(', ')}';
-
-    final text = isArabic
-        ? '''
-فرصة وظيفية جديدة عبر منصة أُفُق | OFOQ
-
-${job.titleFor(languageCode)}
-
-الشركة: ${job.companyName ?? 'غير محددة'}
-التصنيف: ${job.categoryName ?? 'غير محدد'}
-الموقع: $location
-الراتب: $salary
-نوع الدوام: ${job.employmentType}
-نمط العمل: ${job.workplaceType}
-الخبرة: ${job.experienceLevel}
-$skillsText
-
-اكتشف فرصتك المهنية مع أُفُق.
-'''
-        : '''
-New job opportunity via OFOQ
-
-${job.titleFor(languageCode)}
-
-Company: ${job.companyName ?? 'Not specified'}
-Category: ${job.categoryName ?? 'Not specified'}
-Location: $location
-Salary: $salary
-Employment: ${job.employmentType}
-Workplace: ${job.workplaceType}
-Experience: ${job.experienceLevel}
-$skillsText
-
-Discover your next career opportunity with OFOQ.
-''';
+    final text = [
+      'share.intro'.tr(),
+      '',
+      job.titleFor(languageCode),
+      '',
+      'share.company'.tr(
+        namedArgs: {'value': job.companyName ?? 'jobs_screen.unspecified'.tr()},
+      ),
+      'share.category'.tr(
+        namedArgs: {
+          'value': job.categoryName == null
+              ? 'jobs_screen.unspecified'.tr()
+              : JobDisplayFormatter.categoryName(job.categoryName!, isArabic),
+        },
+      ),
+      'share.location'.tr(namedArgs: {'value': location}),
+      'share.salary'.tr(namedArgs: {'value': salary}),
+      'share.employment'.tr(
+        namedArgs: {
+          'value': JobDisplayFormatter.employmentType(job.employmentType),
+        },
+      ),
+      'share.workplace'.tr(
+        namedArgs: {
+          'value': JobDisplayFormatter.workplaceType(job.workplaceType),
+        },
+      ),
+      'share.experience'.tr(
+        namedArgs: {
+          'value': JobDisplayFormatter.experienceLevel(job.experienceLevel),
+        },
+      ),
+      if (job.skills.isNotEmpty)
+        'share.skills'.tr(namedArgs: {'value': job.skills.join(', ')}),
+      '',
+      'share.closing'.tr(),
+    ].join('\n');
 
     final box = context.findRenderObject() as RenderBox?;
 
@@ -57,9 +58,7 @@ Discover your next career opportunity with OFOQ.
       await SharePlus.instance.share(
         ShareParams(
           title: job.titleFor(languageCode),
-          subject: isArabic
-              ? 'فرصة وظيفية عبر أُفُق'
-              : 'Job opportunity via OFOQ',
+          subject: 'share.subject'.tr(),
           text: text.trim(),
           sharePositionOrigin: box == null
               ? null
@@ -69,15 +68,8 @@ Discover your next career opportunity with OFOQ.
     } catch (_) {
       if (!context.mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            isArabic
-                ? 'تعذرت مشاركة الوظيفة، حاول مرة أخرى'
-                : 'Unable to share this job. Please try again.',
-          ),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('share.error'.tr())));
     }
   }
 }

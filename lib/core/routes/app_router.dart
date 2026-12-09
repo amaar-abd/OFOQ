@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -207,7 +208,7 @@ class AppRouter {
               GoRoute(
                 path: RouterPath.applicationsScreen,
                 builder: (context, state) =>
-                    const _MainTabPlaceholderScreen(title: 'طلباتي'),
+                    const _MainTabPlaceholderScreen(titleKey: 'applications'),
               ),
             ],
           ),
@@ -218,7 +219,7 @@ class AppRouter {
               GoRoute(
                 path: RouterPath.accountScreen,
                 builder: (context, state) =>
-                    const _MainTabPlaceholderScreen(title: 'حسابي'),
+                    const _MainTabPlaceholderScreen(titleKey: 'account'),
               ),
             ],
           ),
@@ -229,16 +230,16 @@ class AppRouter {
 }
 
 class _MainTabPlaceholderScreen extends StatelessWidget {
-  const _MainTabPlaceholderScreen({required this.title});
+  const _MainTabPlaceholderScreen({required this.titleKey});
 
-  final String title;
+  final String titleKey;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
         child: Text(
-          '$title - قريبًا',
+          '${titleKey.tr()} - ${'common.coming_soon'.tr()}',
           style: Theme.of(context).textTheme.titleLarge,
         ),
       ),

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,12 +17,10 @@ class JobsScreen extends ConsumerWidget {
     final jobsAsync = ref.watch(publishedJobsProvider);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          isArabic ? 'فرص العمل' : 'Career Opportunities',
+          'jobs_screen.title'.tr(),
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w800,
             color: colors.primary,
@@ -46,14 +45,11 @@ class JobsScreen extends ConsumerWidget {
                 SizedBox(height: AppDimensions.spaceCard),
             itemBuilder: (_, _) => const JobCardSkeleton(),
           ),
-          error: (error, stackTrace) => _ErrorView(
-            message: error.toString(),
-            isArabic: isArabic,
-            onRetry: () => ref.invalidate(publishedJobsProvider),
-          ),
+          error: (_, _) =>
+              _ErrorView(onRetry: () => ref.invalidate(publishedJobsProvider)),
           data: (jobs) {
             if (jobs.isEmpty) {
-              return _EmptyJobsView(isArabic: isArabic);
+              return const _EmptyJobsView();
             }
 
             return CustomScrollView(
@@ -71,9 +67,7 @@ class JobsScreen extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          isArabic
-                              ? 'مستقبلك المهني يبدأ من هنا'
-                              : 'Your next career move starts here',
+                          'jobs_screen.intro_title'.tr(),
                           style: theme.textTheme.headlineSmall?.copyWith(
                             fontWeight: FontWeight.w900,
                             height: 1.35,
@@ -82,9 +76,7 @@ class JobsScreen extends ConsumerWidget {
                         ),
                         SizedBox(height: AppDimensions.spaceS),
                         Text(
-                          isArabic
-                              ? 'اكتشف فرصًا جديدة وابحث عن الوظيفة التي تناسب طموحك.'
-                              : 'Explore new opportunities and find the job that matches your ambitions.',
+                          'jobs_screen.intro_subtitle'.tr(),
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: colors.onSurfaceVariant,
                             height: 1.6,
@@ -117,9 +109,9 @@ class JobsScreen extends ConsumerWidget {
                               ),
                               SizedBox(width: AppDimensions.horizontalGapNine),
                               Text(
-                                isArabic
-                                    ? '${jobs.length} وظيفة متاحة'
-                                    : '${jobs.length} available jobs',
+                                'jobs_screen.available_count'.tr(
+                                  namedArgs: {'count': jobs.length.toString()},
+                                ),
                                 style: theme.textTheme.labelLarge?.copyWith(
                                   fontWeight: FontWeight.w800,
                                   color: colors.primary,
@@ -130,7 +122,7 @@ class JobsScreen extends ConsumerWidget {
                         ),
                         SizedBox(height: AppDimensions.spaceCardLarge),
                         Text(
-                          isArabic ? 'أحدث الوظائف' : 'Latest Jobs',
+                          'jobs_screen.latest'.tr(),
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w800,
                           ),
@@ -175,9 +167,7 @@ class JobsScreen extends ConsumerWidget {
 }
 
 class _EmptyJobsView extends StatelessWidget {
-  final bool isArabic;
-
-  const _EmptyJobsView({required this.isArabic});
+  const _EmptyJobsView();
 
   @override
   Widget build(BuildContext context) {
@@ -196,9 +186,7 @@ class _EmptyJobsView extends StatelessWidget {
         SizedBox(height: AppDimensions.spaceSection),
         Center(
           child: Text(
-            isArabic
-                ? 'لا توجد وظائف متاحة حاليًا'
-                : 'No jobs available right now',
+            'jobs_screen.empty_title'.tr(),
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w800,
             ),
@@ -207,9 +195,7 @@ class _EmptyJobsView extends StatelessWidget {
         SizedBox(height: AppDimensions.spaceS),
         Center(
           child: Text(
-            isArabic
-                ? 'ستظهر هنا الفرص الجديدة عند توفرها'
-                : 'New opportunities will appear here when available',
+            'jobs_screen.empty_subtitle'.tr(),
             style: theme.textTheme.bodyMedium?.copyWith(
               color: colors.onSurfaceVariant,
             ),
@@ -221,15 +207,9 @@ class _EmptyJobsView extends StatelessWidget {
 }
 
 class _ErrorView extends StatelessWidget {
-  final String message;
-  final bool isArabic;
   final VoidCallback onRetry;
 
-  const _ErrorView({
-    required this.message,
-    required this.isArabic,
-    required this.onRetry,
-  });
+  const _ErrorView({required this.onRetry});
 
   @override
   Widget build(BuildContext context) {
@@ -249,7 +229,7 @@ class _ErrorView extends StatelessWidget {
         SizedBox(height: AppDimensions.spaceL),
         Center(
           child: Text(
-            isArabic ? 'حدث خطأ أثناء تحميل الوظائف' : 'Unable to load jobs',
+            'jobs_screen.error_title'.tr(),
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w800,
             ),
@@ -257,7 +237,7 @@ class _ErrorView extends StatelessWidget {
         ),
         SizedBox(height: AppDimensions.spaceS),
         Text(
-          message,
+          'jobs_screen.error_subtitle'.tr(),
           textAlign: TextAlign.center,
           style: theme.textTheme.bodySmall,
         ),
@@ -265,7 +245,7 @@ class _ErrorView extends StatelessWidget {
         Center(
           child: FilledButton(
             onPressed: onRetry,
-            child: Text(isArabic ? 'إعادة المحاولة' : 'Try again'),
+            child: Text('jobs_screen.retry'.tr()),
           ),
         ),
       ],

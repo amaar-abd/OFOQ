@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
+import 'package:ofoq/features/jobs/presentation/utils/job_display_formatter.dart';
 
 class JobCard extends StatelessWidget {
   final Job job;
@@ -73,8 +75,7 @@ class JobCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          job.companyName ??
-                              (isArabic ? 'شركة غير محددة' : 'Unknown company'),
+                          job.companyName ?? 'jobs_screen.company_unknown'.tr(),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.titleSmall?.copyWith(
@@ -83,8 +84,12 @@ class JobCard extends StatelessWidget {
                         ),
                         SizedBox(height: AppDimensions.spaceXS),
                         Text(
-                          job.categoryName ??
-                              (isArabic ? 'غير محدد' : 'Unspecified'),
+                          job.categoryName == null
+                              ? 'jobs_screen.unspecified'.tr()
+                              : JobDisplayFormatter.categoryName(
+                                  job.categoryName!,
+                                  isArabic,
+                                ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.bodySmall?.copyWith(
@@ -130,15 +135,19 @@ class JobCard extends StatelessWidget {
                     ),
                   _InfoChip(
                     icon: Icons.work_outline_rounded,
-                    label: _employmentType(job.employmentType, isArabic),
+                    label: JobDisplayFormatter.employmentType(
+                      job.employmentType,
+                    ),
                   ),
                   _InfoChip(
                     icon: Icons.laptop_mac_outlined,
-                    label: _workplaceType(job.workplaceType, isArabic),
+                    label: JobDisplayFormatter.workplaceType(job.workplaceType),
                   ),
                   _InfoChip(
                     icon: Icons.trending_up_rounded,
-                    label: _experienceLevel(job.experienceLevel, isArabic),
+                    label: JobDisplayFormatter.experienceLevel(
+                      job.experienceLevel,
+                    ),
                   ),
                 ],
               ),
@@ -156,7 +165,7 @@ class JobCard extends StatelessWidget {
                   SizedBox(width: AppDimensions.horizontalGapMicro),
                   Expanded(
                     child: Text(
-                      _salaryText(isArabic),
+                      JobDisplayFormatter.salary(job),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodyMedium?.copyWith(
@@ -167,7 +176,7 @@ class JobCard extends StatelessWidget {
                   ),
                   SizedBox(width: AppDimensions.horizontalGapSmall),
                   Text(
-                    _publishedDate(isArabic),
+                    JobDisplayFormatter.publishedDate(job.publishedAt),
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: colors.onSurfaceVariant,
                     ),
@@ -179,94 +188,6 @@ class JobCard extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  // Employment type translation
-  String _employmentType(String value, bool isArabic) {
-    const translations = {
-      'full_time': ['دوام كامل', 'Full-time'],
-      'part_time': ['دوام جزئي', 'Part-time'],
-      'contract': ['عقد', 'Contract'],
-    };
-
-    return translations[value]?[isArabic ? 0 : 1] ?? value;
-  }
-
-  // Workplace type translation
-  String _workplaceType(String value, bool isArabic) {
-    const translations = {
-      'remote': ['عن بُعد', 'Remote'],
-      'on_site': ['من مقر الشركة', 'On-site'],
-      'hybrid': ['هجين', 'Hybrid'],
-    };
-
-    return translations[value]?[isArabic ? 0 : 1] ?? value;
-  }
-
-  // Experience level translation
-  String _experienceLevel(String value, bool isArabic) {
-    const translations = {
-      'no_experience': ['بدون خبرة', 'No experience'],
-      'junior': ['مبتدئ', 'Junior'],
-      'mid_level': ['متوسط الخبرة', 'Mid-level'],
-      'senior': ['خبير', 'Senior'],
-    };
-
-    return translations[value]?[isArabic ? 0 : 1] ?? value;
-  }
-
-  // Salary formatting
-  String _formatNumber(double value) {
-    return value == value.roundToDouble()
-        ? value.toInt().toString()
-        : value.toString();
-  }
-
-  String _salaryText(bool isArabic) {
-    if (job.salaryMin == null && job.salaryMax == null) {
-      return isArabic ? 'الراتب غير محدد' : 'Salary not specified';
-    }
-
-    final currency = job.salaryCurrency ?? '';
-
-    final min = job.salaryMin == null ? null : _formatNumber(job.salaryMin!);
-
-    final max = job.salaryMax == null ? null : _formatNumber(job.salaryMax!);
-
-    if (min != null && max != null) {
-      return '$min - $max $currency';
-    }
-
-    if (min != null) {
-      return isArabic ? 'ابتداءً من $min $currency' : 'From $min $currency';
-    }
-
-    return isArabic ? 'حتى $max $currency' : 'Up to $max $currency';
-  }
-
-  // Publishing date
-  String _publishedDate(bool isArabic) {
-    if (job.publishedAt == null) return '';
-
-    final difference = DateTime.now().difference(job.publishedAt!);
-
-    if (difference.inDays == 0) {
-      return isArabic ? 'اليوم' : 'Today';
-    }
-
-    if (difference.inDays == 1) {
-      return isArabic ? 'أمس' : 'Yesterday';
-    }
-
-    if (difference.inDays < 7) {
-      return isArabic
-          ? 'منذ ${difference.inDays} أيام'
-          : '${difference.inDays} days ago';
-    }
-
-    final weeks = difference.inDays ~/ 7;
-
-    return isArabic ? 'منذ $weeks أسابيع' : '$weeks weeks ago';
   }
 }
 

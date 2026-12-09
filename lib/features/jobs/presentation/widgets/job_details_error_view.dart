@@ -1,15 +1,11 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 
 class JobDetailsErrorView extends StatelessWidget {
-  final bool isArabic;
   final VoidCallback onRetry;
 
-  const JobDetailsErrorView({
-    super.key,
-    required this.isArabic,
-    required this.onRetry,
-  });
+  const JobDetailsErrorView({super.key, required this.onRetry});
 
   @override
   Widget build(BuildContext context) {
@@ -29,9 +25,7 @@ class JobDetailsErrorView extends StatelessWidget {
             ),
             SizedBox(height: AppDimensions.spaceL),
             Text(
-              isArabic
-                  ? 'تعذر تحميل تفاصيل الوظيفة'
-                  : 'Unable to load job details',
+              'job_details.error'.tr(),
               textAlign: TextAlign.center,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w800,
@@ -40,7 +34,7 @@ class JobDetailsErrorView extends StatelessWidget {
             SizedBox(height: AppDimensions.spaceSection),
             FilledButton(
               onPressed: onRetry,
-              child: Text(isArabic ? 'إعادة المحاولة' : 'Try again'),
+              child: Text('job_details.retry'.tr()),
             ),
           ],
         ),

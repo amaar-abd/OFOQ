@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
@@ -5,17 +6,19 @@ import 'package:ofoq/features/jobs/presentation/utils/job_display_formatter.dart
 
 class JobQuickInfo extends StatelessWidget {
   final Job job;
-  final bool isArabic;
 
-  const JobQuickInfo({super.key, required this.job, required this.isArabic});
+  const JobQuickInfo({super.key, required this.job});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         _SalaryCard(
-          value: JobDisplayFormatter.salary(job, isArabic),
-          title: isArabic ? 'الراتب' : 'Salary',
+          value: JobDisplayFormatter.salary(
+            job,
+            unspecifiedKey: 'job_details.salary',
+          ),
+          title: 'job_details.salary'.tr(),
         ),
         SizedBox(height: AppDimensions.spaceM),
         IntrinsicHeight(
@@ -25,7 +28,7 @@ class JobQuickInfo extends StatelessWidget {
               Expanded(
                 child: _InfoCard(
                   icon: Icons.work_outline_rounded,
-                  title: isArabic ? 'نوع الدوام' : 'Employment',
+                  title: 'job_details.employment'.tr(),
                   value: JobDisplayFormatter.employmentType(job.employmentType),
                 ),
               ),
@@ -33,7 +36,7 @@ class JobQuickInfo extends StatelessWidget {
               Expanded(
                 child: _InfoCard(
                   icon: Icons.laptop_mac_outlined,
-                  title: isArabic ? 'نمط العمل' : 'Workplace',
+                  title: 'job_details.workplace'.tr(),
                   value: JobDisplayFormatter.workplaceType(job.workplaceType),
                 ),
               ),
@@ -48,7 +51,7 @@ class JobQuickInfo extends StatelessWidget {
               Expanded(
                 child: _InfoCard(
                   icon: Icons.trending_up_rounded,
-                  title: isArabic ? 'الخبرة' : 'Experience',
+                  title: 'job_details.experience'.tr(),
                   value: JobDisplayFormatter.experienceLevel(
                     job.experienceLevel,
                   ),
@@ -58,7 +61,7 @@ class JobQuickInfo extends StatelessWidget {
               Expanded(
                 child: _InfoCard(
                   icon: Icons.people_outline_rounded,
-                  title: isArabic ? 'الشواغر' : 'Vacancies',
+                  title: 'job_details.vacancies'.tr(),
                   value: JobDisplayFormatter.vacancies(job.vacanciesCount),
                 ),
               ),
@@ -213,7 +216,7 @@ class _InfoCard extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w600,
                     color: colors.primary,
                   ),
                 ),

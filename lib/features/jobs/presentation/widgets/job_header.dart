@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
@@ -128,9 +129,7 @@ class JobHeader extends StatelessWidget {
                         children: [
                           Text(
                             job.companyName ??
-                                (isArabic
-                                    ? 'شركة غير محددة'
-                                    : 'Unknown company'),
+                                'jobs_screen.company_unknown'.tr(),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.titleMedium?.copyWith(
@@ -142,7 +141,10 @@ class JobHeader extends StatelessWidget {
                               job.categoryName!.isNotEmpty) ...[
                             SizedBox(height: AppDimensions.spaceXS),
                             Text(
-                              job.categoryName!,
+                              JobDisplayFormatter.categoryName(
+                                job.categoryName!,
+                                isArabic,
+                              ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.bodySmall?.copyWith(
@@ -192,7 +194,7 @@ class JobHeader extends StatelessWidget {
                   children: [
                     _HeaderChip(
                       icon: Icons.location_on_outlined,
-                      text: JobDisplayFormatter.location(job, isArabic),
+                      text: JobDisplayFormatter.location(job),
                     ),
 
                     if (job.publishedAt != null ||
@@ -205,7 +207,7 @@ class JobHeader extends StatelessWidget {
                             Expanded(
                               child: _HeaderDateChip(
                                 icon: Icons.calendar_today_outlined,
-                                label: isArabic ? 'تاريخ النشر' : 'Published',
+                                label: 'job_details.published'.tr(),
                                 date: JobDisplayFormatter.date(
                                   job.publishedAt!,
                                 ),
@@ -220,9 +222,7 @@ class JobHeader extends StatelessWidget {
                             Expanded(
                               child: _HeaderDateChip(
                                 icon: Icons.event_busy_outlined,
-                                label: isArabic
-                                    ? 'آخر موعد للتقديم'
-                                    : 'Deadline',
+                                label: 'job_details.deadline'.tr(),
                                 date: JobDisplayFormatter.date(
                                   job.applicationDeadline!,
                                 ),
