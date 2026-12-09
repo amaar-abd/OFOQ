@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
 import 'package:ofoq/features/jobs/presentation/utils/job_display_formatter.dart';
+import 'package:ofoq/features/jobs/presentation/widgets/saved_job_button.dart';
 
 class JobCard extends StatelessWidget {
   final Job job;
@@ -56,7 +57,7 @@ class JobCard extends StatelessWidget {
                             child: Image.network(
                               job.companyLogoPath!,
                               fit: BoxFit.contain,
-                              errorBuilder: (_, __, ___) => Icon(
+                              errorBuilder: (_, _, _) => Icon(
                                 Icons.business_rounded,
                                 color: colors.primary,
                                 size: AppDimensions.iconLarge,
@@ -99,10 +100,9 @@ class JobCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Icon(
-                    Icons.bookmark_border_rounded,
-                    color: colors.onSurfaceVariant,
-                    size: AppDimensions.iconMedium,
+                  SavedJobButton(
+                    jobId: job.id,
+                    iconSize: AppDimensions.iconMedium,
                   ),
                 ],
               ),

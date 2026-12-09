@@ -23,9 +23,24 @@ class JobsRepositoryImpl implements JobsRepository {
   Future<List<Job>> searchJobs(JobFilters filters) async {
     return remoteDataSource.searchJobs(filters);
   }
-  
+
   @override
-Future<List<JobCategory>> getMainCategories() async {
-  return remoteDataSource.getMainCategories();
-}
+  Future<List<JobCategory>> getMainCategories() async {
+    return remoteDataSource.getMainCategories();
+  }
+
+  @override
+  Future<Set<String>> getSavedJobIds() {
+    return remoteDataSource.getSavedJobIds();
+  }
+
+  @override
+  Future<void> saveJob(String jobId) {
+    return remoteDataSource.saveJob(jobId);
+  }
+
+  @override
+  Future<void> removeSavedJob(String jobId) {
+    return remoteDataSource.removeSavedJob(jobId);
+  }
 }

@@ -266,7 +266,14 @@
   "home": "Home",
   "jobs": "Jobs",
   "applications": "My Applications",
-  "account": "Account"
+  "account": "Account",
+  "saved_jobs": {
+  "save": "Save job",
+  "remove": "Remove saved job",
+  "saved_success": "Job saved successfully",
+  "removed_success": "Job removed from saved jobs",
+  "save_error": "Could not update saved jobs. Please try again."
+}
 
   
 

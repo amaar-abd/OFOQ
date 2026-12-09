@@ -105,4 +105,46 @@ class JobsRemoteDataSource {
 
     return response.map((json) => JobCategoryModel.fromJson(json)).toList();
   }
+
+
+
+  Future<Set<String>> getSavedJobIds() async {
+    final userId = client.auth.currentUser?.id;
+
+    if (userId == null) return {};
+
+    final response = await client
+        .from('saved_jobs')
+        .select('job_id')
+        .eq('user_id', userId);
+
+    return response.map((row) => row['job_id'] as String).toSet();
+  }
+
+  Future<void> saveJob(String jobId) async {
+    final userId = client.auth.currentUser?.id;
+
+    if (userId == null) {
+      throw Exception('User is not authenticated');
+    }
+
+    await client.from('saved_jobs').insert({
+      'user_id': userId,
+      'job_id': jobId,
+    });
+  }
+
+  Future<void> removeSavedJob(String jobId) async {
+    final userId = client.auth.currentUser?.id;
+
+    if (userId == null) {
+      throw Exception('User is not authenticated');
+    }
+
+    await client
+        .from('saved_jobs')
+        .delete()
+        .eq('user_id', userId)
+        .eq('job_id', jobId);
+  }
 }

@@ -7,4 +7,8 @@ abstract class JobsRepository {
   Future<Job?> getJobById(String jobId);
   Future<List<Job>> searchJobs(JobFilters filters);
   Future<List<JobCategory>> getMainCategories();
+
+  Future<Set<String>> getSavedJobIds();
+  Future<void> saveJob(String jobId);
+  Future<void> removeSavedJob(String jobId);
 }

@@ -6,6 +6,7 @@ import 'package:ofoq/core/widgets/app_snack_bar.dart';
 
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
 import 'package:ofoq/features/jobs/presentation/providers/jobs_providers.dart';
+import 'package:ofoq/features/jobs/presentation/widgets/saved_job_button.dart';
 
 import '../utils/job_share_helper.dart';
 import '../widgets/job_header.dart';
@@ -97,13 +98,10 @@ class JobDetailsScreen extends ConsumerWidget {
               );
             },
           ),
-          IconButton(
-            tooltip: 'job_details.save_tooltip'.tr(),
-            onPressed: () {
-              // Work later: Save job feature.
-            },
-            icon: const Icon(Icons.bookmark_border_rounded),
-          ),
+          SavedJobButton(
+  jobId: job.id,
+  iconSize: AppDimensions.iconMedium,
+),
           SizedBox(width: AppDimensions.horizontalGapSmall),
         ],
       ),
