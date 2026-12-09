@@ -1,30 +1,22 @@
 // ignore_for_file: prefer_single_quotes
 class Assets {
   Assets._();
+  
+  /// Assets for assetsIconsAppIcon
+  /// assets/icons/app_icon.png
+  static const String assetsIconsAppIcon = "assets/icons/app_icon.png";
 
-  /// Assets for assetsImagesOfoqEmblem
-  /// assets/images/ofoq_emblem.png
-  static const String assetsImagesOfoqEmblem = "assets/images/ofoq_emblem.png";
+  /// Assets for assetsIconsAppIconBackground
+  /// assets/icons/app_icon_background.png
+  static const String assetsIconsAppIconBackground = "assets/icons/app_icon_background.png";
 
-  /// Assets for assetsImagesOnboarding1
-  /// assets/images/onboarding_1.png
-  static const String assetsImagesOnboarding1 =
-      "assets/images/onboarding_1.png";
-
-  /// Assets for assetsImagesOnboarding2
-  /// assets/images/onboarding_2.png
-  static const String assetsImagesOnboarding2 =
-      "assets/images/onboarding_2.png";
-
-  /// Assets for assetsImagesOnboarding3
-  /// assets/images/onboarding_3.png
-  static const String assetsImagesOnboarding3 =
-      "assets/images/onboarding_3.png";
+  /// Assets for assetsIconsAppIconForeground
+  /// assets/icons/app_icon_foreground.png
+  static const String assetsIconsAppIconForeground = "assets/icons/app_icon_foreground.png";
 
   /// Assets for assetsIconsIconBriefcase
   /// assets/icons/icon_briefcase.png
-  static const String assetsIconsIconBriefcase =
-      "assets/icons/icon_briefcase.png";
+  static const String assetsIconsIconBriefcase = "assets/icons/icon_briefcase.png";
 
   /// Assets for assetsIconsIconLock
   /// assets/icons/icon_lock.png
@@ -37,4 +29,33 @@ class Assets {
   /// Assets for assetsIconsIconPlane
   /// assets/icons/icon_plane.png
   static const String assetsIconsIconPlane = "assets/icons/icon_plane.png";
+
+  /// Assets for assetsIconsNoResults
+  /// assets/icons/noResults.png
+  static const String assetsIconsNoResults = "assets/icons/noResults.png";
+
+  /// Assets for assetsIconsOfoqEmblem
+  /// assets/icons/ofoq_emblem.png
+  static const String assetsIconsOfoqEmblem = "assets/icons/ofoq_emblem.png";
+
+  /// Assets for assetsIconsSearch
+  /// assets/icons/search.png
+  static const String assetsIconsSearch = "assets/icons/search.png";
+
+  /// Assets for assetsImagesOfoqEmblem
+  /// assets/images/ofoq_emblem.png
+  static const String assetsImagesOfoqEmblem = "assets/images/ofoq_emblem.png";
+
+  /// Assets for assetsImagesOnboarding1
+  /// assets/images/onboarding_1.png
+  static const String assetsImagesOnboarding1 = "assets/images/onboarding_1.png";
+
+  /// Assets for assetsImagesOnboarding2
+  /// assets/images/onboarding_2.png
+  static const String assetsImagesOnboarding2 = "assets/images/onboarding_2.png";
+
+  /// Assets for assetsImagesOnboarding3
+  /// assets/images/onboarding_3.png
+  static const String assetsImagesOnboarding3 = "assets/images/onboarding_3.png";
 }
+

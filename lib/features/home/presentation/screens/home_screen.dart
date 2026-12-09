@@ -226,7 +226,7 @@ class _HomeSearchField extends StatelessWidget {
 
     return InkWell(
       onTap: () {
-        context.go(RouterPath.jobsScreen);
+        context.push(RouterPath.searchScreen);
       },
       borderRadius: BorderRadius.circular(18),
       child: Container(
@@ -262,7 +262,7 @@ class _HomeSearchField extends StatelessWidget {
                 ),
               ),
             ),
-            Icon(Icons.tune_rounded, color: colors.secondary, size: 22),
+            // Icon(Icons.tune_rounded, color: colors.secondary, size: 22),
           ],
         ),
       ),
@@ -539,7 +539,7 @@ class _CategoryCard extends StatelessWidget {
               ),
               const SizedBox(height: 9),
               Text(
-               _categoryName(category.name, isArabic),
+                _categoryName(category.name, isArabic),
                 maxLines: 2,
                 textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
@@ -726,6 +726,7 @@ class _ErrorView extends StatelessWidget {
     );
   }
 }
+
 String _categoryName(String name, bool isArabic) {
   if (!isArabic) return name;
 
