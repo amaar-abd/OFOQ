@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
 import 'package:ofoq/features/authentication/presentation/providers/authentication_notifier.dart';
 import 'package:ofoq/features/jobs/domain/entities/job_category.dart';
@@ -52,14 +53,14 @@ class HomeScreen extends ConsumerWidget {
 
     return AppBar(
       automaticallyImplyLeading: false,
-      toolbarHeight: 72,
+      toolbarHeight: AppDimensions.appBarHeight,
       elevation: 0,
       scrolledUnderElevation: 0,
       backgroundColor: colors.surface,
       surfaceTintColor: Colors.transparent,
-      leadingWidth: 68,
+      leadingWidth: AppDimensions.appBarLeadingWidth,
       leading: Padding(
-        padding: const EdgeInsetsDirectional.only(start: 18),
+        padding: EdgeInsetsDirectional.only(start: AppDimensions.appBarInset),
         child: PopupMenuButton<String>(
           tooltip: isArabic ? 'الحساب' : 'Account',
           onSelected: (value) async {
@@ -77,37 +78,39 @@ class HomeScreen extends ConsumerWidget {
               child: Row(
                 children: [
                   const Icon(Icons.logout_rounded),
-                  const SizedBox(width: 10),
+                  SizedBox(width: AppDimensions.horizontalGapCompact),
                   Text(isArabic ? 'تسجيل الخروج' : 'Sign out'),
                 ],
               ),
             ),
           ],
           child: CircleAvatar(
-            radius: 21,
+            radius: AppDimensions.homeAvatarRadius,
             backgroundColor: colors.primary.withValues(alpha: 0.08),
             child: Icon(
               Icons.person_outline_rounded,
               color: colors.primary,
-              size: 25,
+              size: AppDimensions.toolbarIconSize,
             ),
           ),
         ),
       ),
       actions: [
         Padding(
-          padding: const EdgeInsetsDirectional.only(end: 18),
+          padding: EdgeInsetsDirectional.only(end: AppDimensions.appBarInset),
           child: Container(
-            width: 43,
-            height: 43,
+            width: AppDimensions.homeIconContainerSize,
+            height: AppDimensions.homeIconContainerSize,
             decoration: BoxDecoration(
               color: colors.primary.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(
+                AppDimensions.radiusCardCompact,
+              ),
             ),
             child: Icon(
               Icons.notifications_none_rounded,
               color: colors.primary,
-              size: 24,
+              size: AppDimensions.iconLarge,
             ),
           ),
         ),
@@ -137,19 +140,24 @@ class _HomeContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 30),
+      padding: EdgeInsets.fromLTRB(
+        AppDimensions.contentHorizontal,
+        AppDimensions.spaceM,
+        AppDimensions.contentHorizontal,
+        AppDimensions.homePageBottom,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Search
           _HomeSearchField(isArabic: isArabic),
 
-          const SizedBox(height: 20),
+          SizedBox(height: AppDimensions.spaceSection),
 
           // Complete profile
           _CompleteProfileCard(isArabic: isArabic),
 
-          const SizedBox(height: 25),
+          SizedBox(height: AppDimensions.spaceSectionXL),
 
           // Categories
           _SectionHeader(
@@ -159,11 +167,11 @@ class _HomeContent extends StatelessWidget {
                 : 'Discover opportunities by your field',
           ),
 
-          const SizedBox(height: 16),
+          SizedBox(height: AppDimensions.spaceL),
 
           _CategoriesGrid(isArabic: isArabic),
 
-          const SizedBox(height: 30),
+          SizedBox(height: AppDimensions.spaceSectionLarge),
 
           // Suggested jobs
           _SectionHeader(
@@ -177,7 +185,7 @@ class _HomeContent extends StatelessWidget {
             },
           ),
 
-          const SizedBox(height: 14),
+          SizedBox(height: AppDimensions.spaceCard),
 
           jobsAsync.when(
             loading: () => const _JobsLoading(),
@@ -188,11 +196,11 @@ class _HomeContent extends StatelessWidget {
               }
 
               return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 0),
+                padding: EdgeInsets.zero,
                 child: Column(
                   children: jobs.take(4).map((job) {
                     return Padding(
-                      padding: const EdgeInsets.only(bottom: 14),
+                      padding: EdgeInsets.only(bottom: AppDimensions.spaceCard),
                       child: JobCard(
                         job: job,
                         onTap: () {
@@ -228,13 +236,15 @@ class _HomeSearchField extends StatelessWidget {
       onTap: () {
         context.push(RouterPath.searchScreen);
       },
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
       child: Container(
-        height: 58,
-        padding: const EdgeInsets.symmetric(horizontal: 17),
+        height: AppDimensions.homeSearchHeight,
+        padding: EdgeInsets.symmetric(
+          horizontal: AppDimensions.homeSearchPadding,
+        ),
         decoration: BoxDecoration(
           color: colors.surface,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
           border: Border.all(
             color: colors.outlineVariant.withValues(alpha: 0.8),
           ),
@@ -248,8 +258,12 @@ class _HomeSearchField extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(Icons.search_rounded, color: colors.primary, size: 24),
-            const SizedBox(width: 12),
+            Icon(
+              Icons.search_rounded,
+              color: colors.primary,
+              size: AppDimensions.iconLarge,
+            ),
+            SizedBox(width: AppDimensions.horizontalGapMedium),
             Expanded(
               child: Text(
                 isArabic
@@ -257,7 +271,7 @@ class _HomeSearchField extends StatelessWidget {
                     : 'Search jobs or companies...',
                 style: TextStyle(
                   color: colors.onSurface.withValues(alpha: 0.48),
-                  fontSize: 14,
+                  fontSize: AppDimensions.textBody,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -285,9 +299,9 @@ class _CompleteProfileCard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(19),
+      padding: EdgeInsets.all(AppDimensions.homeCardPadding),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusHomeCard),
         gradient: LinearGradient(
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
@@ -310,8 +324,8 @@ class _CompleteProfileCard extends StatelessWidget {
             end: -28,
             top: -35,
             child: Container(
-              width: 120,
-              height: 120,
+              width: AppDimensions.profileDecorationSize,
+              height: AppDimensions.profileDecorationSize,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.white.withValues(alpha: 0.055),
@@ -324,19 +338,21 @@ class _CompleteProfileCard extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    width: 43,
-                    height: 43,
+                    width: AppDimensions.homeIconContainerSize,
+                    height: AppDimensions.homeIconContainerSize,
                     decoration: BoxDecoration(
                       color: colors.secondary.withValues(alpha: 0.18),
-                      borderRadius: BorderRadius.circular(13),
+                      borderRadius: BorderRadius.circular(
+                        AppDimensions.radiusHomeIcon,
+                      ),
                     ),
                     child: Icon(
                       Icons.person_add_alt_1_rounded,
                       color: colors.secondary,
-                      size: 23,
+                      size: AppDimensions.homeFeatureIconSize,
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: AppDimensions.horizontalGapMedium),
                   Expanded(
                     child: Text(
                       isArabic ? 'أكمل ملفك الشخصي' : 'Complete Your Profile',
@@ -349,22 +365,22 @@ class _CompleteProfileCard extends StatelessWidget {
                   Icon(
                     Icons.arrow_forward_ios_rounded,
                     color: Colors.white.withValues(alpha: 0.8),
-                    size: 17,
+                    size: AppDimensions.iconMediumSmall,
                   ),
                 ],
               ),
-              const SizedBox(height: 15),
+              SizedBox(height: AppDimensions.spaceCardInner),
               Text(
                 isArabic
                     ? 'أضف مهاراتك وخبراتك ومعلوماتك المهنية لتمنح أصحاب العمل صورة أوضح عنك.'
                     : 'Add your skills, experience and professional details to help employers get to know you.',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.82),
-                  fontSize: 13,
+                  fontSize: AppDimensions.textSmallBody,
                   height: 1.6,
                 ),
               ),
-              const SizedBox(height: 15),
+              SizedBox(height: AppDimensions.spaceCardInner),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -373,14 +389,14 @@ class _CompleteProfileCard extends StatelessWidget {
                     style: TextStyle(
                       color: colors.secondary,
                       fontWeight: FontWeight.w800,
-                      fontSize: 13,
+                      fontSize: AppDimensions.textSmallBody,
                     ),
                   ),
-                  const SizedBox(width: 7),
+                  SizedBox(width: AppDimensions.horizontalGapNarrow),
                   Icon(
                     Icons.arrow_forward_rounded,
                     color: colors.secondary,
-                    size: 17,
+                    size: AppDimensions.iconMediumSmall,
                   ),
                 ],
               ),
@@ -405,8 +421,10 @@ class _CategoriesGrid extends ConsumerWidget {
     final categoriesAsync = ref.watch(mainCategoriesProvider);
 
     return categoriesAsync.when(
-      loading: () => const Padding(
-        padding: EdgeInsets.symmetric(vertical: 30),
+      loading: () => Padding(
+        padding: EdgeInsets.symmetric(
+          vertical: AppDimensions.spaceSectionLarge,
+        ),
         child: Center(child: CircularProgressIndicator()),
       ),
       error: (_, _) => Center(
@@ -430,11 +448,11 @@ class _CategoriesGrid extends ConsumerWidget {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: categories.length > 6 ? 6 : categories.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 3,
-            crossAxisSpacing: 10,
-            mainAxisSpacing: 10,
-            childAspectRatio: 0.95,
+            crossAxisSpacing: AppDimensions.horizontalGapCompact,
+            mainAxisSpacing: AppDimensions.spaceCompact,
+            childAspectRatio: 0.90,
           ),
           itemBuilder: (context, index) {
             return _CategoryCard(
@@ -500,7 +518,7 @@ class _CategoryCard extends StatelessWidget {
 
     return Material(
       color: colors.surface,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(AppDimensions.radiusCardCompact),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
@@ -514,42 +532,53 @@ class _CategoryCard extends StatelessWidget {
         splashColor: colors.primary.withValues(alpha: 0.08),
         highlightColor: colors.primary.withValues(alpha: 0.04),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 12),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppDimensions.homeCategoryPadding,
+            vertical: AppDimensions.homeCategoryVerticalPadding,
+          ),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(
+              AppDimensions.radiusCardCompact,
+            ),
             border: Border.all(
               color: colors.outlineVariant.withValues(alpha: 0.1),
             ),
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 49,
-                height: 49,
-                decoration: BoxDecoration(
-                  color: colors.secondary.withValues(alpha: 0.11),
-                  borderRadius: BorderRadius.circular(15),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: AppDimensions.categoryIconContainerSize,
+                  height: AppDimensions.categoryIconContainerSize,
+                  decoration: BoxDecoration(
+                    color: colors.secondary.withValues(alpha: 0.11),
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.radiusCategoryIcon,
+                    ),
+                  ),
+                  child: Icon(
+                    _getCategoryIcon(),
+                    size: AppDimensions.homeCategoryIconSize,
+                    color: colors.secondary,
+                  ),
                 ),
-                child: Icon(
-                  _getCategoryIcon(),
-                  size: 26,
-                  color: colors.secondary,
+                SizedBox(height: AppDimensions.spaceCompact),
+                Text(
+                  _categoryName(category.name, isArabic),
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    height: 1.35,
+                    color: colors.primary,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 9),
-              Text(
-                _categoryName(category.name, isArabic),
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  height: 1.35,
-                  color: colors.primary,
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -592,7 +621,7 @@ class _SectionHeader extends StatelessWidget {
                 ),
               ),
               if (subtitle != null) ...[
-                const SizedBox(height: 4),
+                SizedBox(height: AppDimensions.spaceXS),
                 Text(
                   subtitle!,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -613,7 +642,7 @@ class _SectionHeader extends StatelessWidget {
               style: TextStyle(
                 color: colors.secondary,
                 fontWeight: FontWeight.w800,
-                fontSize: 12,
+                fontSize: AppDimensions.textSmall,
               ),
             ),
           ),
@@ -631,8 +660,8 @@ class _JobsLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(vertical: 20),
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: AppDimensions.spaceSection),
       child: Center(child: CircularProgressIndicator()),
     );
   }
@@ -663,16 +692,16 @@ class _EmptyJobs extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 20),
+        padding: EdgeInsets.symmetric(vertical: AppDimensions.spaceSection),
         child: Column(
           children: [
             Icon(
               Icons.work_outline_rounded,
-              size: 35,
+              size: AppDimensions.homeEmptyIconSize,
               color: Theme.of(context).colorScheme.onSurface
                   .withValues(alpha: 0.35),
             ),
-            const SizedBox(height: 9),
+            SizedBox(height: AppDimensions.spaceCompact),
             Text(
               isArabic
                   ? 'لا توجد وظائف متاحة حالياً.'
@@ -705,17 +734,21 @@ class _ErrorView extends StatelessWidget {
 
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: EdgeInsets.all(AppDimensions.radius(24)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.cloud_off_rounded, size: 42, color: colors.error),
-            const SizedBox(height: 14),
+            Icon(
+              Icons.cloud_off_rounded,
+              size: AppDimensions.errorCloudIconSize,
+              color: colors.error,
+            ),
+            SizedBox(height: AppDimensions.spaceCard),
             Text(
               isArabic ? 'تعذر تحميل الملف الشخصي' : 'Failed to load profile',
               style: const TextStyle(fontWeight: FontWeight.w800),
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: AppDimensions.spaceCard),
             ElevatedButton(
               onPressed: onRetry,
               child: Text(isArabic ? 'إعادة المحاولة' : 'Retry'),
@@ -731,7 +764,7 @@ String _categoryName(String name, bool isArabic) {
   if (!isArabic) return name;
 
   const translations = {
-    'Technology & IT': 'التقنية وتكنولوجيا ',
+    'Technology & IT': 'التقنية وتكنولوجيا',
     'Design & Creative': 'التصميم',
     'Engineering': 'الهندسة',
     'Finance & Accounting': 'المالية والمحاسبة',

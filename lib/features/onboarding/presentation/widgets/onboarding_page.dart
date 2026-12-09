@@ -58,13 +58,21 @@ class OnboardingPage extends StatelessWidget {
                   color: Colors.white,
                   padding: EdgeInsets.fromLTRB(
                     AppDimensions.pageHorizontal,
-                    isSmallHeight ? 40.h : 55.h,
+                    isSmallHeight
+                        ? AppDimensions.onboardingTopPaddingSmall
+                        : AppDimensions.onboardingTopPaddingLarge,
                     AppDimensions.pageHorizontal,
-                    isSmallHeight ? 20.h : 30.h,
+                    isSmallHeight
+                        ? AppDimensions.onboardingBottomPaddingCompact
+                        : AppDimensions.onboardingBottomPaddingLarge,
                   ),
                   child: Column(
                     children: [
-                      SizedBox(height: isSmallHeight ? 24.h : 40.h),
+                      SizedBox(
+                        height: isSmallHeight
+                            ? AppDimensions.spaceXL
+                            : AppDimensions.spaceXXXL,
+                      ),
 
                       // Title
                       Text.rich(
@@ -86,14 +94,18 @@ class OnboardingPage extends StatelessWidget {
                         ),
                       ),
 
-                      SizedBox(height: isSmallHeight ? 12.h : 20.h),
+                      SizedBox(
+                        height: isSmallHeight
+                            ? AppDimensions.spaceM
+                            : AppDimensions.spaceSection,
+                      ),
 
                       // Description
                       Text(
                         description,
                         textAlign: TextAlign.center,
                         style: textTheme.bodyLarge?.copyWith(
-                          fontSize: 16,
+                          fontSize: AppDimensions.onboardingDescriptionFontSize,
                           height: 1.7,
                           color: navy,
                         ),
@@ -109,7 +121,10 @@ class OnboardingPage extends StatelessWidget {
 
                           return AnimatedContainer(
                             duration: const Duration(milliseconds: 250),
-                            margin: EdgeInsets.symmetric(horizontal: 4.w),
+                            margin: EdgeInsets.symmetric(
+                              horizontal: AppDimensions
+                                  .onboardingIndicatorHorizontalMargin,
+                            ),
                             width: isActive
                                 ? AppDimensions.onboardingIndicatorActive
                                 : AppDimensions.onboardingIndicatorInactive,
@@ -124,7 +139,11 @@ class OnboardingPage extends StatelessWidget {
                         }),
                       ),
 
-                      SizedBox(height: isSmallHeight ? 16.h : 24.h),
+                      SizedBox(
+                        height: isSmallHeight
+                            ? AppDimensions.spaceL
+                            : AppDimensions.spaceXL,
+                      ),
 
                       // Next Button
                       SizedBox(

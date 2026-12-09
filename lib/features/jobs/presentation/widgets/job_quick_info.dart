@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
 import 'package:ofoq/features/jobs/presentation/utils/job_display_formatter.dart';
 
@@ -16,7 +17,7 @@ class JobQuickInfo extends StatelessWidget {
           value: JobDisplayFormatter.salary(job, isArabic),
           title: isArabic ? 'الراتب' : 'Salary',
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: AppDimensions.spaceM),
         IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -28,7 +29,7 @@ class JobQuickInfo extends StatelessWidget {
                   value: JobDisplayFormatter.employmentType(job.employmentType),
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: AppDimensions.horizontalGapMedium),
               Expanded(
                 child: _InfoCard(
                   icon: Icons.laptop_mac_outlined,
@@ -39,7 +40,7 @@ class JobQuickInfo extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: AppDimensions.spaceM),
         IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -53,7 +54,7 @@ class JobQuickInfo extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: AppDimensions.horizontalGapMedium),
               Expanded(
                 child: _InfoCard(
                   icon: Icons.people_outline_rounded,
@@ -82,10 +83,10 @@ class _SalaryCard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(AppDimensions.cardPadding),
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest.withValues(alpha: 0.30),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
         border: Border.all(
           color: colors.outlineVariant.withValues(alpha: 0.16),
         ),
@@ -93,11 +94,13 @@ class _SalaryCard extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 40,
-            height: 40,
+            width: AppDimensions.infoIconContainerSize,
+            height: AppDimensions.infoIconContainerSize,
             decoration: BoxDecoration(
               color: colors.secondary,
-              borderRadius: BorderRadius.circular(15),
+              borderRadius: BorderRadius.circular(
+                AppDimensions.radiusCategoryIcon,
+              ),
               boxShadow: [
                 BoxShadow(
                   color: colors.secondary.withValues(alpha: 0.35),
@@ -106,13 +109,13 @@ class _SalaryCard extends StatelessWidget {
                 ),
               ],
             ),
-            child: const Icon(
+            child: Icon(
               Icons.account_balance_wallet_rounded,
               color: Colors.white,
-              size: 25,
+              size: AppDimensions.toolbarIconSize,
             ),
           ),
-          const SizedBox(width: 14),
+          SizedBox(width: AppDimensions.horizontalGapCard),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,7 +127,7 @@ class _SalaryCard extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: AppDimensions.spaceXS),
                 Text(
                   value,
                   maxLines: 2,
@@ -160,10 +163,10 @@ class _InfoCard extends StatelessWidget {
     final colors = theme.colorScheme;
 
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(AppDimensions.spaceM),
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest.withValues(alpha: 0.30),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
         border: Border.all(
           color: colors.outlineVariant.withValues(alpha: 0.16),
         ),
@@ -178,15 +181,19 @@ class _InfoCard extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 40,
-            height: 40,
+            width: AppDimensions.infoIconContainerSize,
+            height: AppDimensions.infoIconContainerSize,
             decoration: BoxDecoration(
               color: colors.secondary.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppDimensions.radiusIcon),
             ),
-            child: Icon(icon, size: 20, color: colors.secondary),
+            child: Icon(
+              icon,
+              size: AppDimensions.iconSection,
+              color: colors.secondary,
+            ),
           ),
-          const SizedBox(width: 10),
+          SizedBox(width: AppDimensions.horizontalGapCompact),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -200,7 +207,7 @@ class _InfoCard extends StatelessWidget {
                     color: colors.onSurfaceVariant,
                   ),
                 ),
-                const SizedBox(height: 3),
+                SizedBox(height: AppDimensions.spaceTiny),
                 Text(
                   value,
                   maxLines: 2,

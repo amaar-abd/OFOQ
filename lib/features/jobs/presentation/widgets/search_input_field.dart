@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 
 class SearchInputField extends StatelessWidget {
   final TextEditingController controller;
@@ -40,22 +41,22 @@ class SearchInputField extends StatelessWidget {
             : null,
         filled: true,
         fillColor: colors.surface,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 15,
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: AppDimensions.fieldHorizontalPadding,
+          vertical: AppDimensions.fieldCompactVerticalPadding,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppDimensions.radiusM),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppDimensions.radiusM),
           borderSide: BorderSide(
             color: colors.outlineVariant.withValues(alpha: 0.35),
           ),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppDimensions.radiusM),
           borderSide: BorderSide(
             color: colors.secondary,
             width: 1.3,

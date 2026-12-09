@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 
 class AppTextField extends StatefulWidget {
@@ -56,13 +55,13 @@ class _AppTextFieldState extends State<AppTextField> {
       validator: widget.validator,
       onChanged: widget.onChanged,
       style: theme.textTheme.bodyMedium?.copyWith(
-        fontSize: 14.sp,
+        fontSize: AppDimensions.textBody,
         color: colors.onSurface,
       ),
       decoration: InputDecoration(
         hintText: widget.hintText,
         hintStyle: theme.textTheme.bodyMedium?.copyWith(
-          fontSize: 13.sp,
+          fontSize: AppDimensions.textSmallBody,
           color: colors.onSurfaceVariant,
         ),
         prefixIcon: widget.prefixIcon,
@@ -102,11 +101,11 @@ class _AppTextFieldState extends State<AppTextField> {
           borderSide: BorderSide(color: colors.primary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(AppDimensions.radiusM),
           borderSide: BorderSide(color: colors.error),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(AppDimensions.radiusM),
           borderSide: BorderSide(color: colors.error, width: 1.5),
         ),
       ),

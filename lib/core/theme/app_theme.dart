@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/theme/app_colors.dart';
 import 'package:ofoq/core/theme/app_text_styles.dart';
 
@@ -84,7 +85,7 @@ static ThemeData dark(Locale locale) {
         color: isDark ? AppColors.cardDark : AppColors.cardLight,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(AppDimensions.radiusCardLarge),
           side: BorderSide(
             color: isDark ? AppColors.borderDark : AppColors.borderLight,
             width: 1,
@@ -95,19 +96,19 @@ static ThemeData dark(Locale locale) {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           elevation: 0,
-          minimumSize: const Size(double.infinity, 56),
+          minimumSize: Size(double.infinity, AppDimensions.buttonHeight),
           backgroundColor: isDark ? AppColors.accent : AppColors.primary,
           foregroundColor: isDark ? AppColors.primaryDark : Colors.white,
           textStyle: AppTextStyles.button,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(AppDimensions.radiusDecorative),
           ),
         ),
       ),
 
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          minimumSize: const Size(double.infinity, 56),
+          minimumSize: Size(double.infinity, AppDimensions.buttonHeight),
           foregroundColor: isDark ? AppColors.accent : AppColors.primary,
           side: BorderSide(
             color: isDark ? AppColors.accent : AppColors.primary,
@@ -115,7 +116,7 @@ static ThemeData dark(Locale locale) {
           ),
           textStyle: AppTextStyles.button,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(AppDimensions.radiusDecorative),
           ),
         ),
       ),
@@ -123,27 +124,27 @@ static ThemeData dark(Locale locale) {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: isDark ? AppColors.cardDark : AppColors.surfaceLight,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 18,
-          vertical: 16,
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: AppDimensions.themeInputHorizontalPadding,
+          vertical: AppDimensions.fieldVerticalPadding,
         ),
         hintStyle: AppTextStyles.bodyMedium.copyWith(
           color: isDark ? AppColors.textMutedDark : AppColors.textMutedLight,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppDimensions.radiusM),
           borderSide: BorderSide(
             color: isDark ? AppColors.borderDark : AppColors.borderLight,
           ),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppDimensions.radiusM),
           borderSide: BorderSide(
             color: isDark ? AppColors.borderDark : AppColors.borderLight,
           ),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppDimensions.radiusM),
           borderSide: BorderSide(
             color: isDark ? AppColors.accent : AppColors.primary,
             width: 2,
@@ -153,7 +154,7 @@ static ThemeData dark(Locale locale) {
 
       iconTheme: IconThemeData(
         color: isDark ? AppColors.accent : AppColors.primary,
-        size: 22,
+        size: AppDimensions.iconMedium,
       ),
 
       floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -190,8 +191,10 @@ static ThemeData dark(Locale locale) {
             : AppColors.surfaceLight,
         elevation: 0,
         showDragHandle: true,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppDimensions.radiusDecorative),
+          ),
         ),
       ),
 
@@ -199,7 +202,9 @@ static ThemeData dark(Locale locale) {
         backgroundColor: isDark
             ? AppColors.surfaceDark
             : AppColors.surfaceLight,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimensions.radiusL),
+        ),
       ),
 
       snackBarTheme: SnackBarThemeData(
@@ -208,11 +213,15 @@ static ThemeData dark(Locale locale) {
         contentTextStyle: AppTextStyles.bodyMedium.copyWith(
           color: Colors.white,
         ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+        ),
       ),
 
       checkboxTheme: CheckboxThemeData(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimensions.radius(6)),
+        ),
         fillColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
             return isDark ? AppColors.accent : AppColors.primary;
@@ -243,7 +252,9 @@ static ThemeData dark(Locale locale) {
         secondaryLabelStyle: AppTextStyles.bodySmall.copyWith(
           color: isDark ? AppColors.primaryDark : Colors.white,
         ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimensions.radiusCardLarge),
+        ),
       ),
 
       dividerTheme: DividerThemeData(
@@ -256,7 +267,9 @@ static ThemeData dark(Locale locale) {
         textColor: isDark
             ? AppColors.textPrimaryDark
             : AppColors.textPrimaryLight,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+        ),
       ),
 
       pageTransitionsTheme: const PageTransitionsTheme(

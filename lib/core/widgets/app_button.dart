@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 
 class AppButton extends StatelessWidget {
@@ -33,7 +32,9 @@ class AppButton extends StatelessWidget {
           foregroundColor: colors.onPrimary,
           disabledBackgroundColor: colors.primary.withValues(alpha: 0.10),
           elevation: 0,
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppDimensions.buttonHorizontalPadding,
+          ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppDimensions.radiusXL),
           ),

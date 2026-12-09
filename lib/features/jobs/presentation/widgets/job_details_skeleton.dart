@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class JobDetailsSkeleton extends StatelessWidget {
@@ -15,58 +16,77 @@ class JobDetailsSkeleton extends StatelessWidget {
       ),
       child: SingleChildScrollView(
         physics: const NeverScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+        padding: EdgeInsets.fromLTRB(
+          AppDimensions.contentHorizontal,
+          AppDimensions.spaceM,
+          AppDimensions.contentHorizontal,
+          AppDimensions.pageBottom,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Header
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(20),
+              padding: EdgeInsets.all(AppDimensions.headerCardPadding),
               decoration: BoxDecoration(
                 color: const Color(0xFFF1F3F5),
-                borderRadius: BorderRadius.circular(28),
+                borderRadius: BorderRadius.circular(
+                  AppDimensions.radiusDecorative,
+                ),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      const Bone.square(
-                        size: 62,
-                        borderRadius: BorderRadius.all(Radius.circular(18)),
+                      Bone.square(
+                        size: AppDimensions.largeCompanyLogoSize,
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(AppDimensions.radiusCard),
+                        ),
                       ),
-                      const SizedBox(width: 14),
-                      const Expanded(
+                      SizedBox(width: AppDimensions.horizontalGapCard),
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Bone.text(words: 2),
-                            SizedBox(height: 9),
+                            SizedBox(height: AppDimensions.spaceCompact),
                             Bone.text(words: 2),
                           ],
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 28),
-                  const Bone(width: double.infinity, height: 22),
-                  const SizedBox(height: 10),
-                  const Bone(width: 190, height: 22),
-                  const SizedBox(height: 20),
-                  const Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
+                  SizedBox(height: AppDimensions.spaceXXL),
+                  Bone(
+                    width: double.infinity,
+                    height: AppDimensions.height(22),
+                  ),
+                  SizedBox(height: AppDimensions.spaceCompact),
+                  Bone(
+                    width: AppDimensions.width(190),
+                    height: AppDimensions.height(22),
+                  ),
+                  SizedBox(height: AppDimensions.spaceSection),
+                  Wrap(
+                    spacing: AppDimensions.horizontalGapCompact,
+                    runSpacing: AppDimensions.spaceCompact,
                     children: [
                       Bone(
-                        width: 115,
-                        height: 32,
-                        borderRadius: BorderRadius.all(Radius.circular(30)),
+                        width: AppDimensions.width(115),
+                        height: AppDimensions.height(32),
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(AppDimensions.radiusPill),
+                        ),
                       ),
                       Bone(
-                        width: 95,
-                        height: 32,
-                        borderRadius: BorderRadius.all(Radius.circular(30)),
+                        width: AppDimensions.width(95),
+                        height: AppDimensions.height(32),
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(AppDimensions.radiusPill),
+                        ),
                       ),
                     ],
                   ),
@@ -74,87 +94,99 @@ class JobDetailsSkeleton extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 22),
+            SizedBox(height: AppDimensions.spaceSectionMedium),
 
             // Salary
-            const Bone(
+            Bone(
               width: double.infinity,
-              height: 88,
-              borderRadius: BorderRadius.all(Radius.circular(22)),
+              height: AppDimensions.height(88),
+              borderRadius: BorderRadius.all(
+                Radius.circular(AppDimensions.radiusHomeCard),
+              ),
             ),
 
-            const SizedBox(height: 12),
+            SizedBox(height: AppDimensions.spaceM),
 
             // Quick information
             Row(
-              children: const [
+              children: [
                 Expanded(
                   child: Bone(
-                    height: 88,
-                    borderRadius: BorderRadius.all(Radius.circular(18)),
+                    height: AppDimensions.height(88),
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(AppDimensions.radiusCard),
+                    ),
                   ),
                 ),
-                SizedBox(width: 12),
+                SizedBox(width: AppDimensions.horizontalGapMedium),
                 Expanded(
                   child: Bone(
-                    height: 88,
-                    borderRadius: BorderRadius.all(Radius.circular(18)),
+                    height: AppDimensions.height(88),
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(AppDimensions.radiusCard),
+                    ),
                   ),
                 ),
               ],
             ),
 
-            const SizedBox(height: 12),
+            SizedBox(height: AppDimensions.spaceM),
 
             Row(
-              children: const [
+              children: [
                 Expanded(
                   child: Bone(
-                    height: 88,
-                    borderRadius: BorderRadius.all(Radius.circular(18)),
+                    height: AppDimensions.height(88),
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(AppDimensions.radiusCard),
+                    ),
                   ),
                 ),
-                SizedBox(width: 12),
+                SizedBox(width: AppDimensions.horizontalGapMedium),
                 Expanded(
                   child: Bone(
-                    height: 88,
-                    borderRadius: BorderRadius.all(Radius.circular(18)),
+                    height: AppDimensions.height(88),
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(AppDimensions.radiusCard),
+                    ),
                   ),
                 ),
               ],
             ),
 
-            const SizedBox(height: 30),
+            SizedBox(height: AppDimensions.spaceSectionLarge),
 
             // Description sections
             for (int i = 0; i < 4; i++) ...[
               Card(
                 elevation: 0,
-                margin: const EdgeInsets.only(bottom: 14),
+                margin: EdgeInsets.only(bottom: AppDimensions.spaceCard),
                 color: const Color(0xFFF1F3F5),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.all(17),
+                  padding: EdgeInsets.all(AppDimensions.spaciousCardPadding),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
-                        children: const [
+                        children: [
                           Bone.square(
-                            size: 39,
-                            borderRadius: BorderRadius.all(Radius.circular(12)),
+                            size: AppDimensions.sectionIconContainerSize,
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(AppDimensions.radiusIcon),
+                            ),
                           ),
-                          SizedBox(width: 12),
+                          SizedBox(width: AppDimensions.horizontalGapMedium),
                           Expanded(child: Bone.text(words: 2)),
                         ],
                       ),
-                      const SizedBox(height: 18),
+                      SizedBox(height: AppDimensions.spaceCardLarge),
                       const Bone.text(words: 9),
-                      const SizedBox(height: 10),
+                      SizedBox(height: AppDimensions.spaceCompact),
                       const Bone.text(words: 8),
-                      const SizedBox(height: 10),
+                      SizedBox(height: AppDimensions.spaceCompact),
                       const Bone.text(words: 5),
                     ],
                   ),
@@ -168,47 +200,57 @@ class JobDetailsSkeleton extends StatelessWidget {
               margin: EdgeInsets.zero,
               color: const Color(0xFFF1F3F5),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
               ),
               child: Padding(
-                padding: const EdgeInsets.all(17),
+                padding: EdgeInsets.all(AppDimensions.spaciousCardPadding),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
-                      children: const [
+                      children: [
                         Bone.square(
-                          size: 39,
-                          borderRadius: BorderRadius.all(Radius.circular(12)),
+                          size: AppDimensions.sectionIconContainerSize,
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(AppDimensions.radiusIcon),
+                          ),
                         ),
-                        SizedBox(width: 12),
+                        SizedBox(width: AppDimensions.horizontalGapMedium),
                         Bone.text(words: 2),
                       ],
                     ),
-                    const SizedBox(height: 18),
-                    const Wrap(
-                      spacing: 8,
-                      runSpacing: 10,
+                    SizedBox(height: AppDimensions.spaceCardLarge),
+                    Wrap(
+                      spacing: AppDimensions.horizontalGapSmall,
+                      runSpacing: AppDimensions.spaceCompact,
                       children: [
                         Bone(
-                          width: 85,
-                          height: 32,
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                          width: AppDimensions.width(85),
+                          height: AppDimensions.height(32),
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(AppDimensions.radiusChip),
+                          ),
                         ),
                         Bone(
-                          width: 100,
-                          height: 32,
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                          width: AppDimensions.width(100),
+                          height: AppDimensions.height(32),
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(AppDimensions.radiusChip),
+                          ),
                         ),
                         Bone(
-                          width: 75,
-                          height: 32,
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                          width: AppDimensions.width(75),
+                          height: AppDimensions.height(32),
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(AppDimensions.radiusChip),
+                          ),
                         ),
                         Bone(
-                          width: 95,
-                          height: 32,
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                          width: AppDimensions.width(95),
+                          height: AppDimensions.height(32),
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(AppDimensions.radiusChip),
+                          ),
                         ),
                       ],
                     ),

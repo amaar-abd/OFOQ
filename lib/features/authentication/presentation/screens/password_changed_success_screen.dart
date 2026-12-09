@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 import 'package:ofoq/core/constants/app_dimensions.dart';
@@ -26,8 +25,8 @@ class PasswordChangedSuccessScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Container(
-                width: 130.w,
-                height: 130.w,
+                width: AppDimensions.successIllustrationSize,
+                height: AppDimensions.successIllustrationSize,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: colors.primary.withValues(alpha: 0.08),
@@ -35,12 +34,12 @@ class PasswordChangedSuccessScreen extends StatelessWidget {
                 ),
                 child: Icon(
                   Icons.check_circle_rounded,
-                  size: 85.sp,
+                  size: AppDimensions.successIllustrationIconSize,
                   color: colors.primary,
                 ),
               ),
 
-              SizedBox(height: 40.h),
+              SizedBox(height: AppDimensions.spaceXXXL),
 
               Text(
                 'password_changed_title'.tr(),
@@ -62,7 +61,7 @@ class PasswordChangedSuccessScreen extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(height: 40.h),
+              SizedBox(height: AppDimensions.spaceXXXL),
 
               AppButton(
                 text: 'back_to_login'.tr(),

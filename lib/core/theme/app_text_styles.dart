@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppFontFamilies {
   static const String arabic = 'Alexandria';
@@ -93,10 +94,10 @@ class AppTextStyles {
   }) {
     return TextStyle(
       fontFamily: fontFamily,
-      fontSize: fontSize,
+      fontSize: fontSize.sp,
       fontWeight: fontWeight,
       height: height,
-      letterSpacing: letterSpacing,
+      letterSpacing: letterSpacing?.sp,
     );
   }
 }

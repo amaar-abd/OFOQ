@@ -90,12 +90,12 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SizedBox(height: 20.h),
+                SizedBox(height: AppDimensions.spaceSection),
                 Align(
                   alignment: Alignment.center,
                   child: Image.asset(
                     Assets.assetsIconsIconMail,
-                    height: 150.h,
+                    height: AppDimensions.authIllustrationHeight,
                     fit: BoxFit.contain,
                   ),
                 ),
@@ -117,7 +117,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     height: 1.6,
                   ),
                 ),
-                SizedBox(height: 36.h),
+                SizedBox(height: AppDimensions.spaceAuthSection),
                 Text(
                   'email_address'.tr(),
                   style: theme.textTheme.titleSmall?.copyWith(

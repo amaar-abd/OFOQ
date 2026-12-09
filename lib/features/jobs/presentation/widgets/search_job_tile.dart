@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
 
 class SearchJobTile extends StatelessWidget {
@@ -58,27 +59,29 @@ class SearchJobTile extends StatelessWidget {
 
     return Material(
       color: colors.surface,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: EdgeInsets.all(AppDimensions.compactCardPadding),
           child: Row(
             children: [
               Container(
-                width: 52,
-                height: 52,
+                width: AppDimensions.searchCompanyLogoSize,
+                height: AppDimensions.searchCompanyLogoSize,
                 decoration: BoxDecoration(
                   color: colors.primary.withValues(alpha: 0.06),
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(
+                    AppDimensions.radiusCardCompact,
+                  ),
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: job.companyLogoPath != null &&
                         job.companyLogoPath!.isNotEmpty
                     ? Image.network(
                         job.companyLogoPath!,
-                        fit: BoxFit.cover,
+                        fit: BoxFit.contain,
                         errorBuilder: (_, __, ___) => Icon(
                           Icons.business_rounded,
                           color: colors.primary,
@@ -90,7 +93,7 @@ class SearchJobTile extends StatelessWidget {
                       ),
               ),
 
-              const SizedBox(width: 13),
+              SizedBox(width: AppDimensions.chipHorizontalPadding),
 
               Expanded(
                 child: Column(
@@ -106,7 +109,7 @@ class SearchJobTile extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 5),
+                    SizedBox(height: AppDimensions.spaceMicro),
 
                     Text(
                       job.companyName ??
@@ -120,7 +123,7 @@ class SearchJobTile extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 7),
+                    SizedBox(height: AppDimensions.spaceNarrow),
 
                     Row(
                       children: [
@@ -128,10 +131,10 @@ class SearchJobTile extends StatelessWidget {
                             job.city!.isNotEmpty) ...[
                           Icon(
                             Icons.location_on_outlined,
-                            size: 14,
+                            size: AppDimensions.iconCompact,
                             color: colors.onSurfaceVariant,
                           ),
-                          const SizedBox(width: 3),
+                          SizedBox(width: AppDimensions.horizontalGapTiny),
                           Flexible(
                             child: Text(
                               job.city!,
@@ -142,7 +145,7 @@ class SearchJobTile extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 10),
+                          SizedBox(width: AppDimensions.horizontalGapCompact),
                         ],
 
                         Flexible(
@@ -162,7 +165,7 @@ class SearchJobTile extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(width: 8),
+              SizedBox(width: AppDimensions.horizontalGapSmall),
 
               Icon(
                 isArabic

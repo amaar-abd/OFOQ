@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
 
 class JobCard extends StatelessWidget {
@@ -20,12 +21,14 @@ class JobCard extends StatelessWidget {
       margin: EdgeInsets.zero,
       color: colors.surface,
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppDimensions.radiusCardLarge),
+      ),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusCardLarge),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(AppDimensions.cardPadding),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -33,34 +36,38 @@ class JobCard extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    width: 50,
-                    height: 50,
+                    width: AppDimensions.smallCompanyLogoSize,
+                    height: AppDimensions.smallCompanyLogoSize,
                     decoration: BoxDecoration(
                       color: colors.primary.withValues(alpha: 0.06),
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(
+                        AppDimensions.radiusCardCompact,
+                      ),
                     ),
                     child:
                         job.companyLogoPath != null &&
                             job.companyLogoPath!.isNotEmpty
                         ? ClipRRect(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(
+                              AppDimensions.radiusCardCompact,
+                            ),
                             child: Image.network(
                               job.companyLogoPath!,
-                              fit: BoxFit.cover,
+                              fit: BoxFit.contain,
                               errorBuilder: (_, __, ___) => Icon(
                                 Icons.business_rounded,
                                 color: colors.primary,
-                                size: 24,
+                                size: AppDimensions.iconLarge,
                               ),
                             ),
                           )
                         : Icon(
                             Icons.business_rounded,
                             color: colors.primary,
-                            size: 24,
+                            size: AppDimensions.iconLarge,
                           ),
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: AppDimensions.horizontalGapMedium),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,7 +81,7 @@ class JobCard extends StatelessWidget {
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        SizedBox(height: AppDimensions.spaceXS),
                         Text(
                           job.categoryName ??
                               (isArabic ? 'غير محدد' : 'Unspecified'),
@@ -90,12 +97,12 @@ class JobCard extends StatelessWidget {
                   Icon(
                     Icons.bookmark_border_rounded,
                     color: colors.onSurfaceVariant,
-                    size: 22,
+                    size: AppDimensions.iconMedium,
                   ),
                 ],
               ),
 
-              const SizedBox(height: 17),
+              SizedBox(height: AppDimensions.spaceCardTitle),
 
               // Job title
               Text(
@@ -109,12 +116,12 @@ class JobCard extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 14),
+              SizedBox(height: AppDimensions.spaceCard),
 
               // Job information
               Wrap(
-                spacing: 8,
-                runSpacing: 8,
+                spacing: AppDimensions.horizontalGapSmall,
+                runSpacing: AppDimensions.spaceS,
                 children: [
                   if (job.city != null && job.city!.isNotEmpty)
                     _InfoChip(
@@ -136,17 +143,17 @@ class JobCard extends StatelessWidget {
                 ],
               ),
 
-              const SizedBox(height: 18),
+              SizedBox(height: AppDimensions.spaceCardLarge),
 
               // Salary and publishing date
               Row(
                 children: [
                   Icon(
                     Icons.account_balance_wallet_outlined,
-                    size: 17,
+                    size: AppDimensions.iconMediumSmall,
                     color: colors.secondary,
                   ),
-                  const SizedBox(width: 7),
+                  SizedBox(width: AppDimensions.horizontalGapMicro),
                   Expanded(
                     child: Text(
                       _salaryText(isArabic),
@@ -158,7 +165,7 @@ class JobCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: AppDimensions.horizontalGapSmall),
                   Text(
                     _publishedDate(isArabic),
                     style: theme.textTheme.labelSmall?.copyWith(
@@ -276,23 +283,30 @@ class _InfoChip extends StatelessWidget {
     final colors = theme.colorScheme;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppDimensions.microHorizontalPadding,
+        vertical: AppDimensions.chipVerticalPadding,
+      ),
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest.withValues(alpha: 0.30),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusChip),
       ),
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: colors.surfaceTint.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(AppDimensions.radiusChip),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: EdgeInsets.all(AppDimensions.spaceS),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 14, color: colors.onSurfaceVariant),
-              const SizedBox(width: 6),
+              Icon(
+                icon,
+                size: AppDimensions.iconCompact,
+                color: colors.onSurfaceVariant,
+              ),
+              SizedBox(width: AppDimensions.spaceTight),
               Text(
                 label,
                 style: theme.textTheme.labelSmall?.copyWith(

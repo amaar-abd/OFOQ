@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 
 class SearchStateView extends StatelessWidget {
   final String title;
@@ -21,20 +22,25 @@ class SearchStateView extends StatelessWidget {
 
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(30),
+        padding: EdgeInsets.all(AppDimensions.searchStatePadding),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (image != null)
-              Image.asset(image!, width: 250, height: 250, fit: BoxFit.contain)
+              Image.asset(
+                image!,
+                width: AppDimensions.searchStateImageSize,
+                height: AppDimensions.searchStateImageSize,
+                fit: BoxFit.contain,
+              )
             else
               Icon(
                 icon ?? Icons.info_outline_rounded,
-                size: 100,
+                size: AppDimensions.iconEmptyIllustration,
                 color: colors.secondary,
               ),
 
-            const SizedBox(height: 5),
+            SizedBox(height: AppDimensions.spaceMicro),
 
             Text(
               title,
@@ -45,7 +51,7 @@ class SearchStateView extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 8),
+            SizedBox(height: AppDimensions.spaceS),
             Text(
               subtitle,
               textAlign: TextAlign.center,

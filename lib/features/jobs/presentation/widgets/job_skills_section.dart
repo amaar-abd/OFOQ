@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 
 class JobSkillsSection extends StatelessWidget {
   final List<String> skills;
@@ -19,10 +20,10 @@ class JobSkillsSection extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(17),
+      padding: EdgeInsets.all(AppDimensions.spaciousCardPadding),
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest.withValues(alpha: 0.30),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
         border: Border.all(
           color: colors.outlineVariant.withValues(alpha: 0.16),
         ),
@@ -33,19 +34,19 @@ class JobSkillsSection extends StatelessWidget {
           Row(
             children: [
               Container(
-                width: 39,
-                height: 39,
+                width: AppDimensions.sectionIconContainerSize,
+                height: AppDimensions.sectionIconContainerSize,
                 decoration: BoxDecoration(
                   color: colors.secondary.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppDimensions.radiusIcon),
                 ),
                 child: Icon(
                   Icons.psychology_outlined,
-                  size: 20,
+                  size: AppDimensions.iconSection,
                   color: colors.secondary,
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: AppDimensions.horizontalGapMedium),
               Expanded(
                 child: Text(
                   isArabic ? 'المهارات المطلوبة' : 'Required Skills',
@@ -57,19 +58,19 @@ class JobSkillsSection extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: AppDimensions.spaceL),
           Wrap(
-            spacing: 9,
-            runSpacing: 9,
+            spacing: AppDimensions.horizontalGapNine,
+            runSpacing: AppDimensions.spaceNine,
             children: skills.map((skill) {
               return Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 13,
-                  vertical: 9,
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppDimensions.chipHorizontalPadding,
+                  vertical: AppDimensions.chipLargeVerticalPadding,
                 ),
                 decoration: BoxDecoration(
                   color: colors.surface,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppDimensions.radiusChip),
                   border: Border.all(
                     color: colors.secondary.withValues(alpha: 0.22),
                   ),

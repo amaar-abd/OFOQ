@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:ofoq/core/theme/app_colors.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 
 class AppBottomNavigationBar extends StatelessWidget {
   const AppBottomNavigationBar({
@@ -18,8 +19,10 @@ class AppBottomNavigationBar extends StatelessWidget {
       data: NavigationBarThemeData(
         indicatorColor: AppColors.primary.withAlpha(25),
 
-        indicatorShape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(14)),
+        indicatorShape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(AppDimensions.radiusCardCompact),
+          ),
         ),
 
         iconTheme: WidgetStateProperty.resolveWith<IconThemeData>((states) {
@@ -27,7 +30,7 @@ class AppBottomNavigationBar extends StatelessWidget {
 
           return IconThemeData(
             color: isSelected ? AppColors.primary : const Color(0xFF8993A2),
-            size: 25,
+            size: AppDimensions.toolbarIconSize,
           );
         }),
 
@@ -36,7 +39,7 @@ class AppBottomNavigationBar extends StatelessWidget {
 
           return TextStyle(
             color: isSelected ? AppColors.primary : const Color(0xFF8993A2),
-            fontSize: 12,
+            fontSize: AppDimensions.textSmall,
             fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
           );
         }),

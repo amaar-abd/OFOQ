@@ -140,8 +140,8 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
     });
 
     final defaultPinTheme = PinTheme(
-      width: 48.w,
-      height: 56.h,
+      width: AppDimensions.otpFieldWidth,
+      height: AppDimensions.otpFieldHeight,
       textStyle: theme.textTheme.titleLarge?.copyWith(
         fontWeight: FontWeight.w600,
         color: colors.onSurface,
@@ -169,19 +169,20 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SizedBox(height: 20.h),
+              SizedBox(height: AppDimensions.spaceSection),
               Align(
                 alignment: Alignment.center,
                 child: Container(
-                  width: 122.w,
-                  height: 122.w,
+                  width: AppDimensions.otpIllustrationSize,
+                  height: AppDimensions.otpIllustrationSize,
                   decoration: BoxDecoration(
                     color: colors.primary.withValues(alpha: 0.08),
                     shape: BoxShape.circle,
                   ),
                   child: Image.asset(
                     Assets.assetsIconsIconPlane,
-                    height: 150.h,
+                    width: AppDimensions.otpIllustrationSize,
+                    height: AppDimensions.otpIllustrationSize,
                     fit: BoxFit.contain,
                   ),
                 ),
@@ -213,7 +214,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              SizedBox(height: 40.h),
+              SizedBox(height: AppDimensions.spaceXXXL),
               Pinput(
                 length: 6,
                 controller: _otpController,

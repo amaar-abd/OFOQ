@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 
 class LegalSection {
@@ -48,14 +47,18 @@ class LegalDocumentScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Container(
-                width: 76.w,
-                height: 76.h,
+                width: AppDimensions.legalDocumentIconContainerSize,
+                height: AppDimensions.legalDocumentIconContainerSize,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: colors.primary.withValues(alpha: 0.08),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, size: 38.sp, color: colors.primary),
+                child: Icon(
+                  icon,
+                  size: AppDimensions.legalDocumentIconSize,
+                  color: colors.primary,
+                ),
               ),
 
               SizedBox(height: AppDimensions.spaceM),
@@ -131,8 +134,12 @@ class LegalDocumentScreen extends StatelessWidget {
         padding: EdgeInsets.only(bottom: AppDimensions.spaceM),
         child: Row(
           children: [
-            Icon(icon, size: 20.sp, color: colors.primary),
-            SizedBox(width: AppDimensions.spaceM),
+            Icon(
+              icon,
+              size: AppDimensions.iconSection,
+              color: colors.primary,
+            ),
+            SizedBox(width: AppDimensions.horizontalGapMedium),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

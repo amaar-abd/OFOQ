@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class JobCardSkeleton extends StatelessWidget {
@@ -19,25 +20,29 @@ class JobCardSkeleton extends StatelessWidget {
         elevation: 1,
         margin: EdgeInsets.zero,
         color: colors.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimensions.radiusCardLarge),
+        ),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(AppDimensions.cardPadding),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  const Bone.square(
-                    size: 50,
-                    borderRadius: BorderRadius.all(Radius.circular(14)),
+                  Bone.square(
+                    size: AppDimensions.smallCompanyLogoSize,
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(AppDimensions.radiusCardCompact),
+                    ),
                   ),
-                  const SizedBox(width: 12),
-                  const Expanded(
+                  SizedBox(width: AppDimensions.horizontalGapMedium),
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Bone.text(words: 2),
-                        SizedBox(height: 8),
+                        SizedBox(height: AppDimensions.spaceS),
                         Bone.text(words: 2),
                       ],
                     ),
@@ -45,37 +50,43 @@ class JobCardSkeleton extends StatelessWidget {
                   Bone.icon(),
                 ],
               ),
-              const SizedBox(height: 17),
+              SizedBox(height: AppDimensions.spaceCardTitle),
               const Bone.text(words: 3),
-              const SizedBox(height: 14),
-              const Wrap(
-                spacing: 8,
-                runSpacing: 8,
+              SizedBox(height: AppDimensions.spaceCard),
+              Wrap(
+                spacing: AppDimensions.horizontalGapSmall,
+                runSpacing: AppDimensions.spaceS,
                 children: [
                   Bone(
-                    width: 85,
-                    height: 30,
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                    width: AppDimensions.width(85),
+                    height: AppDimensions.height(30),
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(AppDimensions.radiusChip),
+                    ),
                   ),
                   Bone(
-                    width: 95,
-                    height: 30,
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                    width: AppDimensions.width(95),
+                    height: AppDimensions.height(30),
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(AppDimensions.radiusChip),
+                    ),
                   ),
                   Bone(
-                    width: 80,
-                    height: 30,
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                    width: AppDimensions.width(80),
+                    height: AppDimensions.height(30),
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(AppDimensions.radiusChip),
+                    ),
                   ),
                 ],
               ),
-              const SizedBox(height: 18),
-              const Row(
+              SizedBox(height: AppDimensions.spaceCardLarge),
+              Row(
                 children: [
-                  Bone.icon(size: 17),
-                  SizedBox(width: 7),
+                  Bone.icon(size: AppDimensions.iconMediumSmall),
+                  SizedBox(width: AppDimensions.horizontalGapMicro),
                   Expanded(child: Bone.text(words: 2)),
-                  SizedBox(width: 8),
+                  SizedBox(width: AppDimensions.horizontalGapSmall),
                   Bone.text(words: 2),
                 ],
               ),

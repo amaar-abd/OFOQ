@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 
 class JobDetailsErrorView extends StatelessWidget {
   final bool isArabic;
@@ -17,16 +18,16 @@ class JobDetailsErrorView extends StatelessWidget {
 
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: EdgeInsets.all(AppDimensions.spaceXL),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
               Icons.error_outline_rounded,
-              size: 58,
+              size: AppDimensions.iconEmptyState,
               color: colors.error,
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppDimensions.spaceL),
             Text(
               isArabic
                   ? 'تعذر تحميل تفاصيل الوظيفة'
@@ -36,7 +37,7 @@ class JobDetailsErrorView extends StatelessWidget {
                 fontWeight: FontWeight.w800,
               ),
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: AppDimensions.spaceSection),
             FilledButton(
               onPressed: onRetry,
               child: Text(isArabic ? 'إعادة المحاولة' : 'Try again'),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
 
 import 'package:ofoq/features/jobs/presentation/providers/jobs_providers.dart';
@@ -36,9 +37,13 @@ class JobsScreen extends ConsumerWidget {
         },
         child: jobsAsync.when(
           loading: () => ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppDimensions.contentHorizontal,
+              vertical: AppDimensions.spaceM,
+            ),
             itemCount: 5,
-            separatorBuilder: (_, _) => const SizedBox(height: 14),
+            separatorBuilder: (_, _) =>
+                SizedBox(height: AppDimensions.spaceCard),
             itemBuilder: (_, _) => const JobCardSkeleton(),
           ),
           error: (error, stackTrace) => _ErrorView(
@@ -56,7 +61,12 @@ class JobsScreen extends ConsumerWidget {
               slivers: [
                 SliverToBoxAdapter(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
+                    padding: EdgeInsets.fromLTRB(
+                      AppDimensions.contentHorizontal,
+                      AppDimensions.spaceCardLarge,
+                      AppDimensions.contentHorizontal,
+                      AppDimensions.spaceS,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -70,7 +80,7 @@ class JobsScreen extends ConsumerWidget {
                             color: colors.primary,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        SizedBox(height: AppDimensions.spaceS),
                         Text(
                           isArabic
                               ? 'اكتشف فرصًا جديدة وابحث عن الوظيفة التي تناسب طموحك.'
@@ -80,17 +90,19 @@ class JobsScreen extends ConsumerWidget {
                             height: 1.6,
                           ),
                         ),
-                        const SizedBox(height: 20),
+                        SizedBox(height: AppDimensions.spaceSection),
 
                         // Jobs count
                         Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 11,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: AppDimensions.horizontalGapCard,
+                            vertical: AppDimensions.jobsCountVerticalPadding,
                           ),
                           decoration: BoxDecoration(
                             color: colors.surfaceTint.withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(
+                              AppDimensions.radiusIcon,
+                            ),
                             border: Border.all(
                               color: colors.surfaceTint.withValues(alpha: 0.12),
                             ),
@@ -100,10 +112,10 @@ class JobsScreen extends ConsumerWidget {
                             children: [
                               Icon(
                                 Icons.work_outline_rounded,
-                                size: 18,
+                                size: AppDimensions.iconSmall,
                                 color: colors.primary,
                               ),
-                              const SizedBox(width: 9),
+                              SizedBox(width: AppDimensions.horizontalGapNine),
                               Text(
                                 isArabic
                                     ? '${jobs.length} وظيفة متاحة'
@@ -116,7 +128,7 @@ class JobsScreen extends ConsumerWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(height: 18),
+                        SizedBox(height: AppDimensions.spaceCardLarge),
                         Text(
                           isArabic ? 'أحدث الوظائف' : 'Latest Jobs',
                           style: theme.textTheme.titleMedium?.copyWith(
@@ -129,13 +141,20 @@ class JobsScreen extends ConsumerWidget {
                 ),
 
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+                  padding: EdgeInsets.fromLTRB(
+                    AppDimensions.fieldHorizontalPadding,
+                    AppDimensions.spaceS,
+                    AppDimensions.fieldHorizontalPadding,
+                    AppDimensions.pageBottom,
+                  ),
                   sliver: SliverList(
                     delegate: SliverChildBuilderDelegate((context, index) {
                       final job = jobs[index];
 
                       return Padding(
-                        padding: const EdgeInsets.only(bottom: 14),
+                        padding: EdgeInsets.only(
+                          bottom: AppDimensions.spaceCard,
+                        ),
                         child: JobCard(
                           job: job,
                           onTap: () {
@@ -168,13 +187,13 @@ class _EmptyJobsView extends StatelessWidget {
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       children: [
-        const SizedBox(height: 130),
+        SizedBox(height: AppDimensions.height(130)),
         Icon(
           Icons.work_off_outlined,
-          size: 64,
+          size: AppDimensions.emptyJobsIconSize,
           color: colors.onSurfaceVariant.withValues(alpha: 0.6),
         ),
-        const SizedBox(height: 20),
+        SizedBox(height: AppDimensions.spaceSection),
         Center(
           child: Text(
             isArabic
@@ -185,7 +204,7 @@ class _EmptyJobsView extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: AppDimensions.spaceS),
         Center(
           child: Text(
             isArabic
@@ -219,11 +238,15 @@ class _ErrorView extends StatelessWidget {
 
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.all(24),
+      padding: EdgeInsets.all(AppDimensions.radius(24)),
       children: [
-        const SizedBox(height: 100),
-        Icon(Icons.error_outline_rounded, size: 56, color: colors.error),
-        const SizedBox(height: 16),
+        SizedBox(height: AppDimensions.height(100)),
+        Icon(
+          Icons.error_outline_rounded,
+          size: AppDimensions.iconEmptyState,
+          color: colors.error,
+        ),
+        SizedBox(height: AppDimensions.spaceL),
         Center(
           child: Text(
             isArabic ? 'حدث خطأ أثناء تحميل الوظائف' : 'Unable to load jobs',
@@ -232,13 +255,13 @@ class _ErrorView extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: AppDimensions.spaceS),
         Text(
           message,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodySmall,
         ),
-        const SizedBox(height: 20),
+        SizedBox(height: AppDimensions.spaceSection),
         Center(
           child: FilledButton(
             onPressed: onRetry,

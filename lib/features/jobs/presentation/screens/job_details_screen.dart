@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/widgets/app_snack_bar.dart';
 
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
@@ -103,22 +104,27 @@ class JobDetailsScreen extends ConsumerWidget {
             },
             icon: const Icon(Icons.bookmark_border_rounded),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: AppDimensions.horizontalGapSmall),
         ],
       ),
       body: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+        padding: EdgeInsets.fromLTRB(
+          AppDimensions.contentHorizontal,
+          AppDimensions.spaceM,
+          AppDimensions.contentHorizontal,
+          AppDimensions.pageBottom,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             JobHeader(job: job, languageCode: languageCode, isArabic: isArabic),
 
-            const SizedBox(height: 25),
+            SizedBox(height: AppDimensions.spaceSectionXL),
 
             JobQuickInfo(job: job, isArabic: isArabic),
 
-            const SizedBox(height: 20),
+            SizedBox(height: AppDimensions.spaceSection),
 
             JobDetailsSection(
               title: isArabic ? 'نبذة عن الوظيفة' : 'About the Job',
@@ -145,20 +151,25 @@ class JobDetailsScreen extends ConsumerWidget {
             ),
 
             if (job.skills.isNotEmpty) ...[
-              const SizedBox(height: 8),
+              SizedBox(height: AppDimensions.spaceS),
               JobSkillsSection(skills: job.skills, isArabic: isArabic),
             ],
 
-            const SizedBox(height: 24),
+            SizedBox(height: AppDimensions.spaceXL),
           ],
         ),
       ),
 
       // سيتم ربط التقديم بجدول job_applications لاحقًا.
       bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.fromLTRB(20, 10, 20, 16),
+        minimum: EdgeInsets.fromLTRB(
+          AppDimensions.contentHorizontal,
+          AppDimensions.spaceCompact,
+          AppDimensions.contentHorizontal,
+          AppDimensions.spaceL,
+        ),
         child: SizedBox(
-          height: 54,
+          height: AppDimensions.compactButtonHeight,
           child: FilledButton(
             onPressed: () {
               AppSnackBar.show(
@@ -171,7 +182,10 @@ class JobDetailsScreen extends ConsumerWidget {
             },
             child: Text(
               isArabic ? 'التقديم على الوظيفة' : 'Apply for this job',
-              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: AppDimensions.textButton,
+              ),
             ),
           ),
         ),

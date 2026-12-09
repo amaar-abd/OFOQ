@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 
 class AuthHeader extends StatelessWidget {
@@ -23,8 +22,8 @@ class AuthHeader extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
-          width: 200.w,
-          height: 190.h,
+          width: AppDimensions.authHeaderImageWidth,
+          height: AppDimensions.authHeaderImageHeight,
           child: Image.asset(iconPath, fit: BoxFit.contain),
         ),
 

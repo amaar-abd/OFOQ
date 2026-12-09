@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
 import 'package:ofoq/features/jobs/presentation/utils/job_display_formatter.dart';
 
@@ -26,7 +27,7 @@ class JobHeader extends StatelessWidget {
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusDecorative),
         gradient: LinearGradient(
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
@@ -46,11 +47,11 @@ class JobHeader extends StatelessWidget {
       child: Stack(
         children: [
           PositionedDirectional(
-            top: -90,
-            end: -70,
+            top: AppDimensions.jobHeaderLargeTopOffset,
+            end: AppDimensions.jobHeaderLargeEndOffset,
             child: Container(
-              width: 280,
-              height: 280,
+              width: AppDimensions.jobHeaderLargeDecorationSize,
+              height: AppDimensions.jobHeaderLargeDecorationSize,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
@@ -63,32 +64,38 @@ class JobHeader extends StatelessWidget {
             ),
           ),
           PositionedDirectional(
-            bottom: -60,
-            start: -40,
+            bottom: AppDimensions.jobHeaderMediumBottomOffset,
+            start: AppDimensions.jobHeaderMediumStartOffset,
             child: _DecorCircle(
-              size: 150,
+              size: AppDimensions.jobHeaderMediumDecorationSize,
               alpha: 0.05,
               color: colors.onPrimary,
             ),
           ),
           PositionedDirectional(
-            top: 18,
-            end: 18,
-            child: _DecorCircle(size: 55, alpha: 0.05, color: colors.secondary),
+            top: AppDimensions.jobHeaderSmallInset,
+            end: AppDimensions.jobHeaderSmallInset,
+            child: _DecorCircle(
+              size: AppDimensions.jobHeaderSmallDecorationSize,
+              alpha: 0.05,
+              color: colors.secondary,
+            ),
           ),
           Padding(
-            padding: const EdgeInsets.all(20),
+            padding: EdgeInsets.all(AppDimensions.headerCardPadding),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
                     Container(
-                      width: 62,
-                      height: 62,
+                      width: AppDimensions.largeCompanyLogoSize,
+                      height: AppDimensions.largeCompanyLogoSize,
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: BorderRadius.circular(
+                          AppDimensions.radiusCard,
+                        ),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.18),
@@ -101,20 +108,20 @@ class JobHeader extends StatelessWidget {
                       child: hasLogo
                           ? Image.network(
                               job.companyLogoPath!,
-                              fit: BoxFit.cover,
+                              fit: BoxFit.contain,
                               errorBuilder: (_, __, ___) => Icon(
                                 Icons.business_rounded,
-                                size: 30,
+                                size: AppDimensions.iconExtraLarge,
                                 color: colors.primary,
                               ),
                             )
                           : Icon(
                               Icons.business_rounded,
-                              size: 30,
+                              size: AppDimensions.iconExtraLarge,
                               color: colors.primary,
                             ),
                     ),
-                    const SizedBox(width: 14),
+                    SizedBox(width: AppDimensions.horizontalGapCard),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,7 +140,7 @@ class JobHeader extends StatelessWidget {
                           ),
                           if (job.categoryName != null &&
                               job.categoryName!.isNotEmpty) ...[
-                            const SizedBox(height: 4),
+                            SizedBox(height: AppDimensions.spaceXS),
                             Text(
                               job.categoryName!,
                               maxLines: 1,
@@ -148,18 +155,20 @@ class JobHeader extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 15),
+                SizedBox(height: AppDimensions.spaceCardInner),
                 Row(
                   children: [
                     Container(
-                      width: 44,
-                      height: 3,
+                      width: AppDimensions.jobHeaderAccentWidth,
+                      height: AppDimensions.jobHeaderAccentHeight,
                       decoration: BoxDecoration(
                         color: colors.secondary.withAlpha(100),
-                        borderRadius: BorderRadius.circular(4),
+                        borderRadius: BorderRadius.circular(
+                          AppDimensions.radiusS,
+                        ),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: AppDimensions.horizontalGapSmall),
                     Expanded(
                       child: Container(
                         height: 1,
@@ -168,7 +177,7 @@ class JobHeader extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 15),
+                SizedBox(height: AppDimensions.spaceCardInner),
                 Text(
                   job.titleFor(languageCode),
                   style: theme.textTheme.headlineSmall?.copyWith(
@@ -177,7 +186,7 @@ class JobHeader extends StatelessWidget {
                     color: colors.onPrimary,
                   ),
                 ),
-                const SizedBox(height: 18),
+                SizedBox(height: AppDimensions.spaceCardLarge),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -188,7 +197,7 @@ class JobHeader extends StatelessWidget {
 
                     if (job.publishedAt != null ||
                         job.applicationDeadline != null) ...[
-                      const SizedBox(height: 10),
+                      SizedBox(height: AppDimensions.spaceCompact),
 
                       Row(
                         children: [
@@ -205,7 +214,7 @@ class JobHeader extends StatelessWidget {
 
                           if (job.publishedAt != null &&
                               job.applicationDeadline != null)
-                            const SizedBox(width: 8),
+                            SizedBox(width: AppDimensions.horizontalGapSmall),
 
                           if (job.applicationDeadline != null)
                             Expanded(
@@ -269,17 +278,20 @@ class _HeaderChip extends StatelessWidget {
     final onPrimary = theme.colorScheme.onPrimary;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppDimensions.horizontalGapMedium,
+        vertical: AppDimensions.spaceS,
+      ),
       decoration: BoxDecoration(
         color: onPrimary.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(30),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusPill),
         border: Border.all(color: onPrimary.withValues(alpha: 0.20)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 16, color: onPrimary),
-          const SizedBox(width: 6),
+          Icon(icon, size: AppDimensions.iconSmallMedium, color: onPrimary),
+          SizedBox(width: AppDimensions.spaceTight),
           Flexible(
             child: Text(
               text,
@@ -314,10 +326,13 @@ class _HeaderDateChip extends StatelessWidget {
     final onPrimary = theme.colorScheme.onPrimary;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppDimensions.horizontalGapCompact,
+        vertical: AppDimensions.spaceNarrow,
+      ),
       decoration: BoxDecoration(
         color: onPrimary.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusM),
         border: Border.all(color: onPrimary.withValues(alpha: 0.17)),
       ),
       child: Column(
@@ -326,8 +341,12 @@ class _HeaderDateChip extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, size: 13, color: onPrimary.withValues(alpha: 0.8)),
-              const SizedBox(width: 5),
+              Icon(
+                icon,
+                size: AppDimensions.iconTiny,
+                color: onPrimary.withValues(alpha: 0.8),
+              ),
+              SizedBox(width: AppDimensions.spaceMicro),
               Expanded(
                 child: Text(
                   label,
@@ -336,13 +355,13 @@ class _HeaderDateChip extends StatelessWidget {
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: onPrimary.withValues(alpha: 0.8),
                     fontWeight: FontWeight.w600,
-                    fontSize: 10,
+                    fontSize: AppDimensions.textCaption,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 5),
+          SizedBox(height: AppDimensions.spaceMicro),
           Text(
             '     $date',
             maxLines: 1,
@@ -350,7 +369,7 @@ class _HeaderDateChip extends StatelessWidget {
             style: theme.textTheme.bodySmall?.copyWith(
               color: onPrimary,
               fontWeight: FontWeight.w800,
-              fontSize: 12,
+              fontSize: AppDimensions.textCaptionMedium,
             ),
           ),
         ],

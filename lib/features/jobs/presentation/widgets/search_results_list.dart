@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
 import 'package:ofoq/features/jobs/presentation/widgets/search_job_tile.dart';
 
@@ -19,9 +20,14 @@ class SearchResultsList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+      padding: EdgeInsets.fromLTRB(
+        AppDimensions.contentHorizontal,
+        AppDimensions.spaceXS,
+        AppDimensions.contentHorizontal,
+        AppDimensions.spaceXL,
+      ),
       itemCount: jobs.length,
-      separatorBuilder: (_, _) => const SizedBox(height: 12),
+      separatorBuilder: (_, _) => SizedBox(height: AppDimensions.spaceM),
       itemBuilder: (context, index) {
         final job = jobs[index];
 

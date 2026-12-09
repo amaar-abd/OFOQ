@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/utils/app_images.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -61,13 +62,15 @@ class _SplashScreenState extends State<SplashScreen> {
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final logoWidth = (constraints.maxWidth * 0.62).clamp(
-                      180.0,
-                      270.0,
+                      AppDimensions.splashLogoMinimumWidth,
+                      AppDimensions.splashLogoMaximumWidth,
                     );
 
                     return Center(
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 24),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: AppDimensions.splashHorizontalPadding,
+                        ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -77,7 +80,7 @@ class _SplashScreenState extends State<SplashScreen> {
                               fit: BoxFit.contain,
                             ),
 
-                            const SizedBox(height: 18),
+                            SizedBox(height: AppDimensions.spaceCardLarge),
                           ],
                         ),
                       ),

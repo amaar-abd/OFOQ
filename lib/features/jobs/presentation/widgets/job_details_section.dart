@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 
 class JobDetailsSection extends StatelessWidget {
   final String title;
@@ -23,11 +24,11 @@ class JobDetailsSection extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(17),
+      margin: EdgeInsets.only(bottom: AppDimensions.spaceCard),
+      padding: EdgeInsets.all(AppDimensions.spaciousCardPadding),
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest.withValues(alpha: 0.30),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
         border: Border.all(
           color: colors.outlineVariant.withValues(alpha: 0.16),
         ),
@@ -38,15 +39,19 @@ class JobDetailsSection extends StatelessWidget {
           Row(
             children: [
               Container(
-                width: 39,
-                height: 39,
+                width: AppDimensions.sectionIconContainerSize,
+                height: AppDimensions.sectionIconContainerSize,
                 decoration: BoxDecoration(
                   color: colors.secondary.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppDimensions.radiusIcon),
                 ),
-                child: Icon(icon, size: 20, color: colors.secondary),
+                child: Icon(
+                  icon,
+                  size: AppDimensions.iconSection,
+                  color: colors.secondary,
+                ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: AppDimensions.horizontalGapMedium),
               Expanded(
                 child: Text(
                   title,
@@ -58,7 +63,7 @@ class JobDetailsSection extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 15),
+          SizedBox(height: AppDimensions.spaceCardInner),
           Text(
             content!,
             style: theme.textTheme.bodyMedium?.copyWith(

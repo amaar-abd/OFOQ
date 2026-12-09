@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 
 enum SnackBarType { success, error, info, warning }
 
@@ -17,7 +18,7 @@ class AppSnackBar {
           content: Row(
             children: [
               Icon(_getIcon(type), color: Colors.white),
-              const SizedBox(width: 12),
+              SizedBox(width: AppDimensions.horizontalGapMedium),
               Expanded(
                 child: Text(
                   message,
@@ -32,10 +33,10 @@ class AppSnackBar {
           backgroundColor: _getColor(type),
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 3),
-          margin: const EdgeInsets.all(16),
+          margin: EdgeInsets.all(AppDimensions.spaceL),
           elevation: 4,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppDimensions.radiusIcon),
           ),
         ),
       );

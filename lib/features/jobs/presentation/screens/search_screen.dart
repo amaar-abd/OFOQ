@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
 import 'package:ofoq/core/utils/app_images.dart';
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
@@ -95,7 +96,12 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+            padding: EdgeInsets.fromLTRB(
+              AppDimensions.contentHorizontal,
+              AppDimensions.spaceS,
+              AppDimensions.contentHorizontal,
+              AppDimensions.spaceL,
+            ),
             child: SearchInputField(
               controller: _controller,
               isArabic: isArabic,

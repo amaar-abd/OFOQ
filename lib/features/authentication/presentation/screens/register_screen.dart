@@ -122,11 +122,11 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
                 Image.asset(
                   Assets.assetsIconsIconBriefcase,
-                  height: 150.h,
+                  height: AppDimensions.authIllustrationHeight,
                   fit: BoxFit.contain,
                 ),
 
-                SizedBox(height: 10.h),
+                SizedBox(height: AppDimensions.spaceCompact),
 
                 Text(
                   'create_account'.tr(),
@@ -245,7 +245,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           TextButton(
                             onPressed: widget.onTerms,
                             style: TextButton.styleFrom(
-                              padding: EdgeInsets.symmetric(horizontal: 3.w),
+                              padding: EdgeInsets.symmetric(
+                                horizontal:
+                                    AppDimensions.termsLinkHorizontalPadding,
+                              ),
                               minimumSize: Size.zero,
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
@@ -254,7 +257,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                               style: TextStyle(
                                 color: colors.secondary,
                                 fontWeight: FontWeight.bold,
-                                fontSize: 12.sp,
+                                fontSize: AppDimensions.textSmall,
                               ),
                             ),
                           ),
@@ -264,7 +267,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           TextButton(
                             onPressed: widget.onPrivacy,
                             style: TextButton.styleFrom(
-                              padding: EdgeInsets.symmetric(horizontal: 3.w),
+                              padding: EdgeInsets.symmetric(
+                                horizontal:
+                                    AppDimensions.termsLinkHorizontalPadding,
+                              ),
                               minimumSize: Size.zero,
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
@@ -273,7 +279,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                               style: TextStyle(
                                 color: colors.secondary,
                                 fontWeight: FontWeight.bold,
-                                fontSize: 12.sp,
+                                fontSize: AppDimensions.textSmall,
                               ),
                             ),
                           ),

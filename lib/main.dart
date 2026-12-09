@@ -45,7 +45,7 @@ class OFOQ extends ConsumerWidget {
       designSize: const Size(393, 852),
       minTextAdapt: true,
       splitScreenMode: true,
-      child: MaterialApp.router(
+      builder: (context, _) => MaterialApp.router(
         title: 'OFOQ',
         debugShowCheckedModeBanner: false,
         themeMode: themeMode,

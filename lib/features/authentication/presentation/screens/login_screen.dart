@@ -94,7 +94,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       description: 'login_description'.tr(),
                     ),
 
-                    SizedBox(height: 36.h),
+                    SizedBox(height: AppDimensions.spaceAuthSection),
 
                     AppTextField(
                       controller: _emailController,
@@ -145,7 +145,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           'forgot_password'.tr(),
                           style: TextStyle(
                             color: Theme.of(context).colorScheme.secondary,
-                            fontSize: 13.sp,
+                            fontSize: AppDimensions.textSmallBody,
                           ),
                         ),
                       ),
