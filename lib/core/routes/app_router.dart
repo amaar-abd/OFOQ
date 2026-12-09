@@ -16,6 +16,7 @@ import 'package:ofoq/features/authentication/presentation/screens/otp_verificati
 import 'package:ofoq/features/home/presentation/screens/home_screen.dart';
 import 'package:ofoq/features/jobs/presentation/screens/job_details_screen.dart';
 import 'package:ofoq/features/jobs/presentation/screens/jobs_screen.dart';
+import 'package:ofoq/features/jobs/presentation/screens/search_screen.dart';
 import 'package:ofoq/features/main/presentation/screens/main_screen.dart';
 import 'package:ofoq/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:ofoq/features/splash/splash_screen.dart';
@@ -156,9 +157,11 @@ class AppRouter {
               pathSegments.length == 2 &&
               pathSegments.first == RouterPath.jobsScreen.replaceAll('/', '');
 
+          final isSearchPage = state.uri.path == RouterPath.searchScreen;
+
           return MainScreen(
             navigationShell: navigationShell,
-            hideBottomNavigationBar: isJobDetailsPage,
+            hideBottomNavigationBar: isJobDetailsPage || isSearchPage,
           );
         },
         branches: [
@@ -168,6 +171,12 @@ class AppRouter {
               GoRoute(
                 path: RouterPath.homeScreen,
                 builder: (context, state) => const HomeScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'search',
+                    builder: (context, state) => const SearchScreen(),
+                  ),
+                ],
               ),
             ],
           ),
