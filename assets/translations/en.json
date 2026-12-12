@@ -266,16 +266,45 @@
   "home": "Home",
   "jobs": "Jobs",
   "applications": "My Applications",
-  "account": "Account",
+  "accountl": "Account",
+
   "saved_jobs": {
   "save": "Save job",
   "remove": "Remove saved job",
   "saved_success": "Job saved successfully",
   "removed_success": "Job removed from saved jobs",
-  "save_error": "Could not update saved jobs. Please try again."
+  "save_error": "Could not update saved jobs. Please try again.",
+    "title": "Saved Jobs",
+  "empty_title": "No saved jobs yet",
+  "empty_subtitle": "Save jobs you're interested in to find them here later",
+  "load_error": "Could not load saved jobs"
+},
+
+  "account": {
+  "section_account": "Account",
+  "section_preferences": "Preferences",
+  "section_support": "Support & Info",
+  "personal_information": "Personal Information",
+  "personal_information_subtitle": "Manage your details, experience, and skills",
+  "saved_jobs": "Saved Jobs",
+  "saved_jobs_subtitle": "Jobs you've added to your saved list",
+  "notifications": "Notifications",
+  "notifications_subtitle": "Turn app notifications on or off",
+"about_developer": "About the Developer",
+"about_developer_subtitle": "Meet the developer and connect",
+"developer_name": "Ammar Abdulrahman",
+"developer_role": "Software Engineer",
+  "app_language": "App Language",
+  "arabic": "Arabic",
+  "english": "English",
+  "choose_language": "Choose App Language",
+  "privacy_policy": "Privacy Policy",
+  "terms_conditions": "Terms & Conditions",
+  "logout": "Log Out",
+  "logout_confirm_title": "Log Out",
+  "logout_confirm_message": "Are you sure you want to log out?",
+  "cancel": "Cancel",
+  "link_open_error": "Failed to open the link. Please try again later."
 }
-
-  
-
 
 }

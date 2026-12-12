@@ -20,6 +20,7 @@ dependencies:
   pinput: ^6.0.2
   skeletonizer: ^3.0.0
   share_plus: ^13.3.1
+  url_launcher: ^6.3.3
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -34,6 +35,7 @@ flutter:
   assets:
     - assets/images/
     - assets/icons/
+    - assets/icons/social/
     - assets/translations/
     - assets/fonts/Alexandria/
     - assets/fonts/plus_jakarta_sans/

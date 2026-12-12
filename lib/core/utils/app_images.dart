@@ -42,6 +42,22 @@ class Assets {
   /// assets/icons/search.png
   static const String assetsIconsSearch = "assets/icons/search.png";
 
+  /// Assets for assetsIconsSocialFacebook
+  /// assets/icons/social/facebook.png
+  static const String assetsIconsSocialFacebook = "assets/icons/social/facebook.png";
+
+  /// Assets for assetsIconsSocialGithub
+  /// assets/icons/social/github.png
+  static const String assetsIconsSocialGithub = "assets/icons/social/github.png";
+
+  /// Assets for assetsIconsSocialInstagram
+  /// assets/icons/social/instagram.png
+  static const String assetsIconsSocialInstagram = "assets/icons/social/instagram.png";
+
+  /// Assets for assetsIconsSocialLinkedin
+  /// assets/icons/social/linkedin.png
+  static const String assetsIconsSocialLinkedin = "assets/icons/social/linkedin.png";
+
   /// Assets for assetsImagesOfoqEmblem
   /// assets/images/ofoq_emblem.png
   static const String assetsImagesOfoqEmblem = "assets/images/ofoq_emblem.png";

@@ -266,13 +266,45 @@
   "home": "الرئيسية",
   "jobs": "الوظائف",
   "applications": "طلباتي",
-  "account": "حسابي",
+  "accountl": "حسابي",
+
   "saved_jobs": {
   "save": "حفظ الوظيفة",
   "remove": "إلغاء الحفظ",
   "saved_success": "تم حفظ الوظيفة بنجاح",
   "removed_success": "تمت إزالة الوظيفة من المحفوظات",
-  "save_error": "تعذر تحديث الوظائف المحفوظة، حاول مرة أخرى"
-}
+  "save_error": "تعذر تحديث الوظائف المحفوظة، حاول مرة أخرى",
+  "title": "الوظائف المحفوظة",
+  "empty_title": " لا توجد وظائف محفوظة حالياً",
+  "empty_subtitle": "احفظ الوظائف التي تهمك حتى ترجع إليها لاحقاً",
+  "load_error": "تعذر تحميل الوظائف المحفوظة"
 
+
+},
+ "account": {
+     "section_account": "الحساب",
+  "section_preferences": "التفضيلات",
+  "section_support": "الدعم والمعلومات",
+  "personal_information": "المعلومات الشخصية",
+  "personal_information_subtitle": "إدارة معلوماتك وخبراتك ومهاراتك",
+  "saved_jobs": "الوظائف المحفوظة",
+  "saved_jobs_subtitle": "الوظائف التي أضفتها إلى قائمتك",
+  "notifications": "الإشعارات",
+"notifications_subtitle": "تشغيل أو إيقاف إشعارات التطبيق",
+  "about_developer": "عن المطور",
+"about_developer_subtitle": "تعرّف على مطور التطبيق وتواصل معه",
+"developer_name": "عمار عبد الرحمن",
+"developer_role": "مهندس برمجيات",
+  "app_language": "لغة التطبيق",
+  "arabic": "العربية",
+  "english": "الإنجليزية",
+  "choose_language": "اختر لغة التطبيق",
+  "privacy_policy": "سياسة الخصوصية",
+  "terms_conditions": "الشروط والأحكام",
+  "logout": "تسجيل الخروج",
+  "logout_confirm_title": "تسجيل الخروج",
+  "logout_confirm_message": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+  "cancel": "إلغاء",
+  "link_open_error": "تعذّر فتح الرابط، حاول مرة أخرى لاحقاً."
+  }
 }
