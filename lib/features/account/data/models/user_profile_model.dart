@@ -1,4 +1,4 @@
-import 'package:ofoq/features/profile/domain/entities/user_profile.dart';
+import 'package:ofoq/features/account/domain/entities/user_profile.dart';
 
 class UserProfileModel extends UserProfile {
   const UserProfileModel({

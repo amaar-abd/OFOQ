@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:ofoq/features/profile/data/datasources/profile_remote_data_source.dart';
-import 'package:ofoq/features/profile/data/repositories/profile_repository_impl.dart';
-import 'package:ofoq/features/profile/domain/entities/user_profile.dart';
-import 'package:ofoq/features/profile/domain/repositories/profile_repository.dart';
-import 'package:ofoq/features/profile/domain/usecases/get_user_profile.dart';
-import 'package:ofoq/features/profile/domain/usecases/update_user_profile.dart';
+import 'package:ofoq/features/account/data/datasources/profile_remote_data_source.dart';
+import 'package:ofoq/features/account/data/repositories/profile_repository_impl.dart';
+import 'package:ofoq/features/account/domain/entities/user_profile.dart';
+import 'package:ofoq/features/account/domain/repositories/profile_repository.dart';
+import 'package:ofoq/features/account/domain/usecases/get_user_profile.dart';
+import 'package:ofoq/features/account/domain/usecases/update_user_profile.dart';
 import 'package:ofoq/core/providers/supabase_provider.dart';
 
 final profileRemoteDataSourceProvider = Provider<ProfileRemoteDataSource>((

@@ -1,5 +1,5 @@
-import 'package:ofoq/features/profile/domain/entities/user_profile.dart';
-import 'package:ofoq/features/profile/domain/repositories/profile_repository.dart';
+import 'package:ofoq/features/account/domain/entities/user_profile.dart';
+import 'package:ofoq/features/account/domain/repositories/profile_repository.dart';
 
 class UpdateUserProfile {
   final ProfileRepository repository;

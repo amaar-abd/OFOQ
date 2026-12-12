@@ -1,6 +1,6 @@
 
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:ofoq/features/profile/data/models/user_profile_model.dart';
+import 'package:ofoq/features/account/data/models/user_profile_model.dart';
 
 class ProfileRemoteDataSource {
   final SupabaseClient client;
