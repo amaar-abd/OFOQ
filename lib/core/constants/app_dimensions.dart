@@ -116,6 +116,7 @@ class AppDimensions {
   static double get iconEmptyState => 58.sp;
   static double get iconEmptyIllustration => 100.sp;
   static double get emptyJobsIconSize => 64.sp;
+  static double get borderWidthThin => 2.r;
 
   // Onboarding
   static double get onboardingIndicatorActive => 12.w;

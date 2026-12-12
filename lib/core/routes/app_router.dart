@@ -6,6 +6,9 @@ import 'package:ofoq/core/constants/app_constants.dart';
 import 'package:ofoq/core/providers/shared_preferences_provider.dart';
 import 'package:ofoq/core/providers/supabase_provider.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
+import 'package:ofoq/features/account/presentation/screens/about_developer_screen.dart';
+import 'package:ofoq/features/account/presentation/screens/account_screen.dart';
+import 'package:ofoq/features/account/presentation/screens/saved_jobs_screen.dart';
 import 'package:ofoq/features/authentication/presentation/screens/forgot_password_screen.dart';
 import 'package:ofoq/features/authentication/presentation/screens/login_screen.dart';
 import 'package:ofoq/features/authentication/presentation/screens/new_password_screen.dart';
@@ -218,8 +221,18 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: RouterPath.accountScreen,
-                builder: (context, state) =>
-                    const _MainTabPlaceholderScreen(titleKey: 'account'),
+                builder: (context, state) => const AccountScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'saved-jobs',
+                    builder: (context, state) => const SavedJobsScreen(),
+                  ),
+                   GoRoute(
+          path: 'about-developer',
+          builder: (context, state) =>
+              const AboutDeveloperScreen(),
+        ),
+                ],
               ),
             ],
           ),

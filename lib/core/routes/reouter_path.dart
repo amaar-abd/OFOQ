@@ -19,5 +19,6 @@ class RouterPath {
 
   static const String searchScreen = '/home/search';
 
-
+  static const String savedJobsScreen = '/account/saved-jobs';
+  static const String aboutDeveloperScreen = '/account/about-developer';
 }
