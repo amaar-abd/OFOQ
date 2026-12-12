@@ -9,7 +9,7 @@ import 'package:ofoq/features/authentication/presentation/providers/authenticati
 import 'package:ofoq/features/jobs/domain/entities/job_category.dart';
 import 'package:ofoq/features/jobs/domain/entities/job_filters.dart';
 import 'package:ofoq/features/jobs/presentation/utils/job_display_formatter.dart';
-import 'package:ofoq/features/profile/presentation/providers/profile_provider.dart';
+import 'package:ofoq/features/account/presentation/providers/profile_provider.dart';
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
 import 'package:ofoq/features/jobs/presentation/providers/jobs_providers.dart';
 import 'package:ofoq/features/jobs/presentation/widgets/job_card.dart';
@@ -216,15 +216,15 @@ class _HomeContentState extends ConsumerState<_HomeContent> {
           SizedBox(height: AppDimensions.spaceSectionLarge),
 
           _SectionHeader(
-            title: selectedCategoryName ?? 'home_screen.jobs_title'.tr(),
-            subtitle: selectedCategoryName == null
-                ? 'home_screen.jobs_subtitle'.tr()
-                : null,
-            showViewAll: _selectedCategoryId == null,
-            onViewAll: () {
-              context.go(RouterPath.jobsScreen);
-            },
-          ),
+  title: selectedCategoryName ?? 'home_screen.jobs_title'.tr(),
+  subtitle: selectedCategoryName == null
+      ? 'home_screen.jobs_subtitle'.tr()
+      : null,
+  showViewAll: _selectedCategoryId == null,
+  onViewAll: () {
+    context.go(RouterPath.jobsScreen);
+  },
+),
 
           SizedBox(height: AppDimensions.spaceCard),
 

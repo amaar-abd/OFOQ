@@ -73,3 +73,9 @@ final mainCategoriesProvider = FutureProvider<List<JobCategory>>((ref) async {
   final getMainCategories = ref.watch(getMainCategoriesProvider);
   return getMainCategories();
 });
+
+
+final savedJobsListProvider = FutureProvider<List<Job>>((ref) async {
+  final repository = ref.watch(jobsRepositoryProvider);
+  return repository.getSavedJobs();
+});

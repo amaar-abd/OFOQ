@@ -43,4 +43,9 @@ class JobsRepositoryImpl implements JobsRepository {
   Future<void> removeSavedJob(String jobId) {
     return remoteDataSource.removeSavedJob(jobId);
   }
+
+  @override
+  Future<List<Job>> getSavedJobs() {
+    return remoteDataSource.getSavedJobs();
+  }
 }

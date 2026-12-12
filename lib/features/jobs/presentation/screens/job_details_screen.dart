@@ -98,10 +98,7 @@ class JobDetailsScreen extends ConsumerWidget {
               );
             },
           ),
-          SavedJobButton(
-  jobId: job.id,
-  iconSize: AppDimensions.iconMedium,
-),
+          SavedJobButton(jobId: job.id, iconSize: AppDimensions.iconMedium),
           SizedBox(width: AppDimensions.horizontalGapSmall),
         ],
       ),

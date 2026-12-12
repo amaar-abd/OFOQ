@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+
 import 'package:ofoq/core/theme/app_colors.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 
@@ -15,16 +16,17 @@ class AppBottomNavigationBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Listen to locale changes and rebuild navigation labels.
+    final locale = context.locale;
+
     return NavigationBarTheme(
       data: NavigationBarThemeData(
         indicatorColor: AppColors.primary.withAlpha(25),
-
         indicatorShape: RoundedRectangleBorder(
           borderRadius: BorderRadius.all(
             Radius.circular(AppDimensions.radiusCardCompact),
           ),
         ),
-
         iconTheme: WidgetStateProperty.resolveWith<IconThemeData>((states) {
           final isSelected = states.contains(WidgetState.selected);
 
@@ -33,7 +35,6 @@ class AppBottomNavigationBar extends StatelessWidget {
             size: AppDimensions.toolbarIconSize,
           );
         }),
-
         labelTextStyle: WidgetStateProperty.resolveWith<TextStyle>((states) {
           final isSelected = states.contains(WidgetState.selected);
 
@@ -43,13 +44,11 @@ class AppBottomNavigationBar extends StatelessWidget {
             fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
           );
         }),
-
         elevation: 0,
-
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       ),
-
       child: NavigationBar(
+        key: ValueKey(locale.languageCode),
         selectedIndex: currentIndex,
         onDestinationSelected: onDestinationSelected,
         destinations: [
@@ -59,19 +58,19 @@ class AppBottomNavigationBar extends StatelessWidget {
             label: 'home'.tr(),
           ),
           NavigationDestination(
-            icon: Icon(Icons.work_outline_rounded),
-            selectedIcon: Icon(Icons.work_rounded),
+            icon: const Icon(Icons.work_outline_rounded),
+            selectedIcon: const Icon(Icons.work_rounded),
             label: 'jobs'.tr(),
           ),
           NavigationDestination(
-            icon: Icon(Icons.description_outlined),
-            selectedIcon: Icon(Icons.description_rounded),
+            icon: const Icon(Icons.description_outlined),
+            selectedIcon: const Icon(Icons.description_rounded),
             label: 'applications'.tr(),
           ),
           NavigationDestination(
-            icon: Icon(Icons.person_outline_rounded),
-            selectedIcon: Icon(Icons.person_rounded),
-            label: 'account'.tr(),
+            icon: const Icon(Icons.person_outline_rounded),
+            selectedIcon: const Icon(Icons.person_rounded),
+            label: 'accountl'.tr(),
           ),
         ],
       ),

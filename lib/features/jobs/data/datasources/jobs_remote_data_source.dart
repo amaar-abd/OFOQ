@@ -106,8 +106,6 @@ class JobsRemoteDataSource {
     return response.map((json) => JobCategoryModel.fromJson(json)).toList();
   }
 
-
-
   Future<Set<String>> getSavedJobIds() async {
     final userId = client.auth.currentUser?.id;
 
@@ -146,5 +144,29 @@ class JobsRemoteDataSource {
         .delete()
         .eq('user_id', userId)
         .eq('job_id', jobId);
+  }
+
+  Future<List<JobModel>> getSavedJobs() async {
+    final userId = client.auth.currentUser?.id;
+
+    if (userId == null) return [];
+
+    final response = await client
+        .from('saved_jobs')
+        .select('created_at, jobs($_jobSelection)')
+        .eq('user_id', userId)
+        .order('created_at', ascending: false);
+
+    final jobs = <JobModel>[];
+
+    for (final row in response) {
+      final jobJson = row['jobs'];
+
+      if (jobJson == null) continue;
+
+      jobs.add(JobModel.fromJson(Map<String, dynamic>.from(jobJson as Map)));
+    }
+
+    return jobs;
   }
 }

@@ -11,4 +11,5 @@ abstract class JobsRepository {
   Future<Set<String>> getSavedJobIds();
   Future<void> saveJob(String jobId);
   Future<void> removeSavedJob(String jobId);
+  Future<List<Job>> getSavedJobs();
 }

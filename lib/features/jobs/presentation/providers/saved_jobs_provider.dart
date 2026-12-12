@@ -40,6 +40,7 @@ class SavedJobsNotifier extends AsyncNotifier<Set<String>> {
       }
 
       state = AsyncData(updatedIds);
+      ref.invalidate(savedJobsListProvider);
 
       return shouldSave;
     } catch (error, stackTrace) {
