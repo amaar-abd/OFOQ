@@ -16,7 +16,7 @@ class HomeSkeleton extends StatelessWidget {
         duration: const Duration(milliseconds: 1500),
       ),
       child: SingleChildScrollView(
-        physics: const NeverScrollableScrollPhysics(),
+        physics: const AlwaysScrollableScrollPhysics(),
         padding: EdgeInsets.fromLTRB(
           AppDimensions.contentHorizontal,
           AppDimensions.spaceM,

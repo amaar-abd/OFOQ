@@ -1,18 +1,11 @@
-# ofoq
+# أُفُق | OFOQ
 
-A new Flutter project.
+🚀 **قريباً... انطلاق منصة أُفُق للتوظيف!**
 
-## Getting Started
+أعمل على تطوير **أُفُق (OFOQ)**، منصة توظيف حديثة تهدف إلى ربط الباحثين عن فرص العمل بالشركات وأصحاب العمل، من خلال تجربة رقمية احترافية تجمع بين سهولة الاستخدام، الأداء العالي، وأحدث معايير تصميم واجهات المستخدم وتجربة المستخدم (UI/UX).
 
-This project is a starting point for a Flutter application.
+نطمح لتقديم تجربة توظيف مختلفة، بهوية بصرية عصرية، وتصميم دقيق، وبنية تقنية مبنية وفق أفضل الممارسات البرمجية ومعايير الجودة.
 
-A few resources to get you started if this is your first Flutter project:
+✨ **تجربة استثنائية في عالم التوظيف... أُفُق قادم!**
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-# OFOQ
+<text>🔧 المشروع قيد التطوير حالياً — الإطلاق قريباً.</text>
