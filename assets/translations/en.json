@@ -260,9 +260,7 @@
     "subject": "Job opportunity via OFOQ",
     "error": "Unable to share this job. Please try again."
   },
-  "common": {
-    "coming_soon": "Coming soon"
-  },
+
   "home": "Home",
   "jobs": "Jobs",
   "applications": "My Applications",
@@ -305,6 +303,46 @@
   "logout_confirm_message": "Are you sure you want to log out?",
   "cancel": "Cancel",
   "link_open_error": "Failed to open the link. Please try again later."
+},
+ "personal_information": {
+    "title": "Personal Information",
+    "load_error": "Could not load your profile information.",
+    "save_error": "An error occurred while saving. Please try again.",
+    "save_success": "Your changes have been saved successfully.",
+    "profile_photo": "Profile Photo",
+    "photo_coming_soon": "Photo editing will be added in the next step.",
+    "basic_information": "Basic Information",
+    "full_name": "Full Name",
+    "headline": "Professional Headline",
+    "summary": "About You",
+    "contact_information": "Contact Information",
+   "contact_number": "Contact Number",
+    "country": "Country",
+    "city": "City",
+    "professional_links": "Professional Links",
+    "linkedin": "LinkedIn URL",
+    "portfolio": "Portfolio URL",
+    "required_field": "This field is required.",
+    "photo_upload_success": "Profile photo updated successfully",
+    "photo_upload_error": "Could not upload profile photo. Please try again",
+    "cv_section": "Resume",
+    "cv_not_uploaded": "You haven't uploaded your resume yet",
+    "cv_uploaded": "Resume uploaded successfully",
+    "cv_pdf_hint": "PDF files only",
+    "upload_cv": "Upload resume",
+    "view_cv": "View resume",
+    "replace_cv": "Replace resume",
+    "cv_upload_success": "Resume uploaded successfully",
+    "cv_upload_error": "Could not upload resume. Please try again",
+    "cv_open_error": "Could not open resume"
+  },
+  "common": {
+    "retry": "Retry",
+    "save_changes": "Save Changes",
+    "coming_soon": "Coming soon"
+  },
+  "profile_completion": {
+  "title": "Profile Completion",
+  "description": "You have completed {completed} out of {total} profile details"
 }
-
 }

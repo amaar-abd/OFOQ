@@ -260,9 +260,7 @@
     "subject": "فرصة وظيفية عبر أُفُق",
     "error": "تعذرت مشاركة الوظيفة، حاول مرة أخرى"
   },
-  "common": {
-    "coming_soon": "قريبًا"
-  },
+
   "home": "الرئيسية",
   "jobs": "الوظائف",
   "applications": "طلباتي",
@@ -306,5 +304,47 @@
   "logout_confirm_message": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
   "cancel": "إلغاء",
   "link_open_error": "تعذّر فتح الرابط، حاول مرة أخرى لاحقاً."
-  }
+  },
+
+   "personal_information": {
+    "title": "المعلومات الشخصية",
+    "load_error": "تعذّر تحميل معلومات الملف الشخصي.",
+    "save_error": "حدث خطأ أثناء حفظ المعلومات. حاول مرة أخرى.",
+    "save_success": "تم حفظ التغييرات بنجاح.",
+    "profile_photo": "الصورة الشخصية",
+    "photo_coming_soon": "إمكانية تغيير الصورة سنضيفها في الخطوة التالية.",
+    "basic_information": "المعلومات الأساسية",
+    "full_name": "الاسم الكامل",
+    "headline": "المسمّى الوظيفي",
+    "summary": "نبذة عنك",
+    "contact_information": "معلومات التواصل",
+    "contact_number": "رقم التواصل",
+    "country": "البلد",
+    "city": "المدينة",
+    "professional_links": "الروابط المهنية",
+    "linkedin": "رابط LinkedIn",
+    "portfolio": "رابط Portfolio",
+    "required_field": "هذا الحقل مطلوب.",
+    "photo_upload_success": "تم تحديث الصورة الشخصية بنجاح",
+    "photo_upload_error": "تعذر رفع الصورة الشخصية، حاول مرة أخرى",
+    "cv_section": "السيرة الذاتية",
+    "cv_not_uploaded": "لم ترفع سيرتك الذاتية بعد",
+    "cv_uploaded": "تم رفع السيرة الذاتية",
+    "cv_pdf_hint": "ملف PDF فقط",
+    "upload_cv": "رفع السيرة الذاتية",
+    "view_cv": "عرض السيرة الذاتية",
+    "replace_cv": "استبدال السيرة الذاتية",
+    "cv_upload_success": "تم رفع السيرة الذاتية بنجاح",
+    "cv_upload_error": "تعذر رفع السيرة الذاتية، حاول مرة أخرى",
+    "cv_open_error": "تعذر فتح السيرة الذاتية"
+  },
+  "common": {
+    "retry": "إعادة المحاولة",
+    "save_changes": "حفظ التغييرات",
+    "coming_soon": "قريبًا"
+  },
+  "profile_completion": {
+  "title": "اكتمال الملف الشخصي",
+  "description": "أكملت {completed} من {total} معلومات في ملفك الشخصي"
+}
 }
