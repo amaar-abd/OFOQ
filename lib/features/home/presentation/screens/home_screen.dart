@@ -2,10 +2,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
-import 'package:ofoq/features/authentication/presentation/providers/authentication_notifier.dart';
+import 'package:ofoq/features/home/presentation/widgets/home_app_bar.dart';
+import 'package:ofoq/features/home/presentation/widgets/home_skeleton.dart';
 import 'package:ofoq/features/jobs/domain/entities/job_category.dart';
 import 'package:ofoq/features/jobs/domain/entities/job_filters.dart';
 import 'package:ofoq/features/jobs/presentation/utils/job_display_formatter.dart';
@@ -26,9 +26,9 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: _buildAppBar(context, ref),
+      appBar: const HomeAppBar(),
       body: profileState.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const HomeSkeleton(),
         error: (error, stackTrace) => _ErrorView(
           onRetry: () {
             ref.read(profileNotifierProvider.notifier).refreshProfile();
@@ -45,81 +45,7 @@ class HomeScreen extends ConsumerWidget {
       ),
     );
   }
-
-  PreferredSizeWidget _buildAppBar(BuildContext context, WidgetRef ref) {
-    final colors = Theme.of(context).colorScheme;
-
-    return AppBar(
-      automaticallyImplyLeading: false,
-      toolbarHeight: AppDimensions.appBarHeight,
-      elevation: 0,
-      scrolledUnderElevation: 0,
-      backgroundColor: colors.surface,
-      surfaceTintColor: Colors.transparent,
-      leadingWidth: AppDimensions.appBarLeadingWidth,
-      leading: Padding(
-        padding: EdgeInsetsDirectional.only(start: AppDimensions.appBarInset),
-        child: PopupMenuButton<String>(
-          tooltip: 'home_screen.account_tooltip'.tr(),
-          onSelected: (value) async {
-            if (value == 'logout') {
-              await ref.read(authenticationNotifierProvider.notifier).signOut();
-
-              if (context.mounted) {
-                context.go(RouterPath.loginScreen);
-              }
-            }
-          },
-          itemBuilder: (context) => [
-            PopupMenuItem(
-              value: 'logout',
-              child: Row(
-                children: [
-                  const Icon(Icons.logout_rounded),
-                  SizedBox(width: AppDimensions.horizontalGapCompact),
-                  Text('home_screen.logout'.tr()),
-                ],
-              ),
-            ),
-          ],
-          child: CircleAvatar(
-            radius: AppDimensions.homeAvatarRadius,
-            backgroundColor: colors.primary.withValues(alpha: 0.08),
-            child: Icon(
-              Icons.person_outline_rounded,
-              color: colors.primary,
-              size: AppDimensions.toolbarIconSize,
-            ),
-          ),
-        ),
-      ),
-      actions: [
-        Padding(
-          padding: EdgeInsetsDirectional.only(end: AppDimensions.appBarInset),
-          child: Container(
-            width: AppDimensions.homeIconContainerSize,
-            height: AppDimensions.homeIconContainerSize,
-            decoration: BoxDecoration(
-              color: colors.primary.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(
-                AppDimensions.radiusCardCompact,
-              ),
-            ),
-            child: Icon(
-              Icons.notifications_none_rounded,
-              color: colors.primary,
-              size: AppDimensions.iconLarge,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
 }
-
-// --------------------------------------------------
-// Home content
-// --------------------------------------------------
 
 class _HomeContent extends ConsumerStatefulWidget {
   final String? fullName;
@@ -216,15 +142,15 @@ class _HomeContentState extends ConsumerState<_HomeContent> {
           SizedBox(height: AppDimensions.spaceSectionLarge),
 
           _SectionHeader(
-  title: selectedCategoryName ?? 'home_screen.jobs_title'.tr(),
-  subtitle: selectedCategoryName == null
-      ? 'home_screen.jobs_subtitle'.tr()
-      : null,
-  showViewAll: _selectedCategoryId == null,
-  onViewAll: () {
-    context.go(RouterPath.jobsScreen);
-  },
-),
+            title: selectedCategoryName ?? 'home_screen.jobs_title'.tr(),
+            subtitle: selectedCategoryName == null
+                ? 'home_screen.jobs_subtitle'.tr()
+                : null,
+            showViewAll: _selectedCategoryId == null,
+            onViewAll: () {
+              context.go(RouterPath.jobsScreen);
+            },
+          ),
 
           SizedBox(height: AppDimensions.spaceCard),
 
@@ -256,9 +182,6 @@ class _HomeContentState extends ConsumerState<_HomeContent> {
     );
   }
 }
-// --------------------------------------------------
-// Search field
-// --------------------------------------------------
 
 class _HomeSearchField extends StatelessWidget {
   const _HomeSearchField();
@@ -309,17 +232,12 @@ class _HomeSearchField extends StatelessWidget {
                 ),
               ),
             ),
-            // Icon(Icons.tune_rounded, color: colors.secondary, size: 22),
           ],
         ),
       ),
     );
   }
 }
-
-// --------------------------------------------------
-// Complete profile card
-// --------------------------------------------------
 
 class _CompleteProfileCard extends StatelessWidget {
   const _CompleteProfileCard();
@@ -437,9 +355,6 @@ class _CompleteProfileCard extends StatelessWidget {
   }
 }
 
-// --------------------------------------------------
-// Categories
-// --------------------------------------------------
 class _CategoriesGrid extends ConsumerWidget {
   final bool isArabic;
   final String? selectedCategoryId;
@@ -625,9 +540,6 @@ class _CategoryCard extends StatelessWidget {
     );
   }
 }
-// --------------------------------------------------
-// Section header
-// --------------------------------------------------
 
 class _SectionHeader extends StatelessWidget {
   final String title;
@@ -689,10 +601,6 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
-// --------------------------------------------------
-// Loading / Error / Empty states
-// --------------------------------------------------
-
 class _JobsLoading extends StatelessWidget {
   const _JobsLoading();
 
@@ -747,10 +655,6 @@ class _EmptyJobs extends StatelessWidget {
     );
   }
 }
-
-// --------------------------------------------------
-// Profile error state
-// --------------------------------------------------
 
 class _ErrorView extends StatelessWidget {
   final VoidCallback onRetry;
