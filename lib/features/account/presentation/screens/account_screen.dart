@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/providers/supabase_provider.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
+import 'package:ofoq/features/account/presentation/providers/profile_provider.dart';
+import 'package:ofoq/features/account/presentation/widgets/account_completion_card.dart';
 import 'package:ofoq/features/jobs/presentation/providers/saved_jobs_provider.dart';
 
 import '../widgets/account_profile_header.dart';
@@ -21,13 +23,9 @@ class AccountScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-
-    final user = ref.watch(supabaseClientProvider).auth.currentUser;
+    final profileAsync = ref.watch(profileNotifierProvider);
     final savedJobsAsync = ref.watch(savedJobsProvider);
-
-    final fullName = (user?.userMetadata?['full_name'] as String?)?.trim();
-    final displayName = fullName?.isNotEmpty == true ? fullName! : '';
-
+    final supabase = ref.watch(supabaseClientProvider);
     final isArabic = context.locale.languageCode == 'ar';
 
     return Scaffold(
@@ -41,14 +39,38 @@ class AccountScreen extends ConsumerWidget {
             AppDimensions.pageBottom,
           ),
           children: [
-            AccountProfileHeader(displayName: displayName),
+            Container(
+              child: profileAsync.when(
+                data: (profile) => Column(
+                  children: [
+                    AccountProfileHeader(
+                      displayName: profile.fullName ?? '',
+                      headline: profile.headline,
+                      avatarUrl:
+                          profile.avatarPath == null ||
+                              profile.avatarPath!.isEmpty
+                          ? null
+                          : supabase.storage
+                                .from('avatars')
+                                .getPublicUrl(profile.avatarPath!),
+                    ),
+                    ProfileCompletionCard(profile: profile),
+                  ],
+                ),
+
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (_, _) => AccountProfileHeader(displayName: ''),
+              ),
+            ),
 
             SizedBox(height: AppDimensions.spaceSection),
             AccountTile(
               icon: Icons.person_outline_rounded,
               title: 'account.personal_information'.tr(),
               subtitle: 'account.personal_information_subtitle'.tr(),
-              onTap: () {},
+              onTap: () {
+                context.push(RouterPath.personalInformationScreen);
+              },
             ),
             // Saved Jobs
             savedJobsAsync.when(

@@ -134,7 +134,7 @@ class LegalDocumentScreen extends StatelessWidget {
         padding: EdgeInsets.only(bottom: AppDimensions.spaceM),
         child: Row(
           children: [
-            Icon(
+             Icon(
               icon,
               size: AppDimensions.iconSection,
               color: colors.primary,
@@ -168,7 +168,7 @@ class LegalDocumentScreen extends StatelessWidget {
         infoRow(
           icon: Icons.camera_alt_outlined,
           label: 'developer_instagram',
-          value: 'amaar_abd_1',
+          value: 'amaar_abd1',
         ),
         infoRow(
           icon: Icons.facebook,
