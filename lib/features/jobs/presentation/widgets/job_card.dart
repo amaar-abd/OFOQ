@@ -18,172 +18,186 @@ class JobCard extends StatelessWidget {
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final languageCode = isArabic ? 'ar' : 'en';
 
-    return Card(
-      elevation: 1,
-      shadowColor: Colors.black.withValues(alpha: 0.035),
-      margin: EdgeInsets.zero,
-      color: colors.surface,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppDimensions.radiusCardLarge),
+        border: Border(
+          bottom: BorderSide(
+            color: colors.primary,
+            width: AppDimensions.borderWidthThin,
+          ),
+        ),
       ),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppDimensions.radiusCardLarge),
-        child: Padding(
-          padding: EdgeInsets.all(AppDimensions.cardPadding),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Company information
-              Row(
-                children: [
-                  Container(
-                    width: AppDimensions.smallCompanyLogoSize,
-                    height: AppDimensions.smallCompanyLogoSize,
-                    decoration: BoxDecoration(
-                      color: colors.primary.withValues(alpha: 0.06),
-                      borderRadius: BorderRadius.circular(
-                        AppDimensions.radiusCardCompact,
+      child: Card(
+        elevation: 1,
+        shadowColor: Colors.black.withValues(alpha: 0.035),
+        margin: EdgeInsets.zero,
+        color: colors.surface,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimensions.radiusCardLarge),
+        ),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppDimensions.radiusCardLarge),
+          child: Padding(
+            padding: EdgeInsets.all(AppDimensions.cardPadding),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Company information
+                Row(
+                  children: [
+                    Container(
+                      width: AppDimensions.smallCompanyLogoSize,
+                      height: AppDimensions.smallCompanyLogoSize,
+                      decoration: BoxDecoration(
+                        color: colors.primary.withValues(alpha: 0.06),
+                        borderRadius: BorderRadius.circular(
+                          AppDimensions.radiusCardCompact,
+                        ),
                       ),
-                    ),
-                    child:
-                        job.companyLogoPath != null &&
-                            job.companyLogoPath!.isNotEmpty
-                        ? ClipRRect(
-                            borderRadius: BorderRadius.circular(
-                              AppDimensions.radiusCardCompact,
-                            ),
-                            child: Image.network(
-                              job.companyLogoPath!,
-                              fit: BoxFit.contain,
-                              errorBuilder: (_, _, _) => Icon(
-                                Icons.business_rounded,
-                                color: colors.primary,
-                                size: AppDimensions.iconLarge,
+                      child:
+                          job.companyLogoPath != null &&
+                              job.companyLogoPath!.isNotEmpty
+                          ? ClipRRect(
+                              borderRadius: BorderRadius.circular(
+                                AppDimensions.radiusCardCompact,
                               ),
-                            ),
-                          )
-                        : Icon(
-                            Icons.business_rounded,
-                            color: colors.primary,
-                            size: AppDimensions.iconLarge,
-                          ),
-                  ),
-                  SizedBox(width: AppDimensions.horizontalGapMedium),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          job.companyName ?? 'jobs_screen.company_unknown'.tr(),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        SizedBox(height: AppDimensions.spaceXS),
-                        Text(
-                          job.categoryName == null
-                              ? 'jobs_screen.unspecified'.tr()
-                              : JobDisplayFormatter.categoryName(
-                                  job.categoryName!,
-                                  isArabic,
+                              child: Image.network(
+                                job.companyLogoPath!,
+                                fit: BoxFit.contain,
+                                errorBuilder: (_, _, _) => Icon(
+                                  Icons.business_rounded,
+                                  color: colors.primary,
+                                  size: AppDimensions.iconLarge,
                                 ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: colors.onSurfaceVariant,
+                              ),
+                            )
+                          : Icon(
+                              Icons.business_rounded,
+                              color: colors.primary,
+                              size: AppDimensions.iconLarge,
+                            ),
+                    ),
+                    SizedBox(width: AppDimensions.horizontalGapMedium),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            job.companyName ??
+                                'jobs_screen.company_unknown'.tr(),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SavedJobButton(
-                    jobId: job.id,
-                    iconSize: AppDimensions.iconMedium,
-                  ),
-                ],
-              ),
-
-              SizedBox(height: AppDimensions.spaceCardTitle),
-
-              // Job title
-              Text(
-                job.titleFor(languageCode),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  height: 1.4,
-                  color: colors.primary,
-                ),
-              ),
-
-              SizedBox(height: AppDimensions.spaceCard),
-
-              // Job information
-              Wrap(
-                spacing: AppDimensions.horizontalGapSmall,
-                runSpacing: AppDimensions.spaceS,
-                children: [
-                  if (job.city != null && job.city!.isNotEmpty)
-                    _InfoChip(
-                      icon: Icons.location_on_outlined,
-                      label: job.city!,
-                    ),
-                  _InfoChip(
-                    icon: Icons.work_outline_rounded,
-                    label: JobDisplayFormatter.employmentType(
-                      job.employmentType,
-                    ),
-                  ),
-                  _InfoChip(
-                    icon: Icons.laptop_mac_outlined,
-                    label: JobDisplayFormatter.workplaceType(job.workplaceType),
-                  ),
-                  _InfoChip(
-                    icon: Icons.trending_up_rounded,
-                    label: JobDisplayFormatter.experienceLevel(
-                      job.experienceLevel,
-                    ),
-                  ),
-                ],
-              ),
-
-              SizedBox(height: AppDimensions.spaceCardLarge),
-
-              // Salary and publishing date
-              Row(
-                children: [
-                  Icon(
-                    Icons.account_balance_wallet_outlined,
-                    size: AppDimensions.iconMediumSmall,
-                    color: colors.secondary,
-                  ),
-                  SizedBox(width: AppDimensions.horizontalGapMicro),
-                  Expanded(
-                    child: Text(
-                      JobDisplayFormatter.salary(job),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: colors.secondary,
+                          SizedBox(height: AppDimensions.spaceXS),
+                          Text(
+                            job.categoryName == null
+                                ? 'jobs_screen.unspecified'.tr()
+                                : JobDisplayFormatter.categoryName(
+                                    job.categoryName!,
+                                    isArabic,
+                                  ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ),
-                  SizedBox(width: AppDimensions.horizontalGapSmall),
-                  Text(
-                    JobDisplayFormatter.publishedDate(job.publishedAt),
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: colors.onSurfaceVariant,
+                    SavedJobButton(
+                      jobId: job.id,
+                      iconSize: AppDimensions.iconMedium,
                     ),
+                  ],
+                ),
+
+                SizedBox(height: AppDimensions.spaceCardTitle),
+
+                // Job title
+                Text(
+                  job.titleFor(languageCode),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    height: 1.4,
+                    color: colors.primary,
                   ),
-                ],
-              ),
-            ],
+                ),
+
+                SizedBox(height: AppDimensions.spaceCard),
+
+                // Job information
+                Wrap(
+                  spacing: AppDimensions.horizontalGapSmall,
+                  runSpacing: AppDimensions.spaceS,
+                  children: [
+                    if (job.city != null && job.city!.isNotEmpty)
+                      _InfoChip(
+                        icon: Icons.location_on_outlined,
+                        label: job.city!,
+                      ),
+                    _InfoChip(
+                      icon: Icons.work_outline_rounded,
+                      label: JobDisplayFormatter.employmentType(
+                        job.employmentType,
+                      ),
+                    ),
+                    _InfoChip(
+                      icon: Icons.laptop_mac_outlined,
+                      label: JobDisplayFormatter.workplaceType(
+                        job.workplaceType,
+                      ),
+                    ),
+                    _InfoChip(
+                      icon: Icons.trending_up_rounded,
+                      label: JobDisplayFormatter.experienceLevel(
+                        job.experienceLevel,
+                      ),
+                    ),
+                  ],
+                ),
+
+                SizedBox(height: AppDimensions.spaceCardLarge),
+
+                // Salary and publishing date
+                Row(
+                  children: [
+                    Icon(
+                      Icons.account_balance_wallet_outlined,
+                      size: AppDimensions.iconMediumSmall,
+                      color: colors.secondary,
+                    ),
+                    SizedBox(width: AppDimensions.horizontalGapMicro),
+                    Expanded(
+                      child: Text(
+                        JobDisplayFormatter.salary(job),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: colors.secondary,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: AppDimensions.horizontalGapSmall),
+                    Text(
+                      JobDisplayFormatter.publishedDate(job.publishedAt),
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

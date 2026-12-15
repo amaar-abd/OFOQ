@@ -25,241 +25,228 @@ class JobDetailsSkeleton extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.all(AppDimensions.headerCardPadding),
-              decoration: BoxDecoration(
-                color: const Color(0xFFF1F3F5),
-                borderRadius: BorderRadius.circular(
-                  AppDimensions.radiusDecorative,
-                ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Bone.square(
-                        size: AppDimensions.largeCompanyLogoSize,
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(AppDimensions.radiusCard),
-                        ),
-                      ),
-                      SizedBox(width: AppDimensions.horizontalGapCard),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Bone.text(words: 2),
-                            SizedBox(height: AppDimensions.spaceCompact),
-                            Bone.text(words: 2),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: AppDimensions.spaceXXL),
-                  Bone(
-                    width: double.infinity,
-                    height: AppDimensions.height(22),
-                  ),
-                  SizedBox(height: AppDimensions.spaceCompact),
-                  Bone(
-                    width: AppDimensions.width(190),
-                    height: AppDimensions.height(22),
-                  ),
-                  SizedBox(height: AppDimensions.spaceSection),
-                  Wrap(
-                    spacing: AppDimensions.horizontalGapCompact,
-                    runSpacing: AppDimensions.spaceCompact,
-                    children: [
-                      Bone(
-                        width: AppDimensions.width(115),
-                        height: AppDimensions.height(32),
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(AppDimensions.radiusPill),
-                        ),
-                      ),
-                      Bone(
-                        width: AppDimensions.width(95),
-                        height: AppDimensions.height(32),
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(AppDimensions.radiusPill),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+            // Job Header
+            _buildHeader(),
 
-            SizedBox(height: AppDimensions.spaceSectionMedium),
-
-            // Salary
-            Bone(
-              width: double.infinity,
-              height: AppDimensions.height(88),
-              borderRadius: BorderRadius.all(
-                Radius.circular(AppDimensions.radiusHomeCard),
-              ),
-            ),
-
-            SizedBox(height: AppDimensions.spaceM),
+            SizedBox(height: AppDimensions.spaceSectionXL),
 
             // Quick information
-            Row(
-              children: [
-                Expanded(
-                  child: Bone(
-                    height: AppDimensions.height(88),
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(AppDimensions.radiusCard),
-                    ),
-                  ),
-                ),
-                SizedBox(width: AppDimensions.horizontalGapMedium),
-                Expanded(
-                  child: Bone(
-                    height: AppDimensions.height(88),
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(AppDimensions.radiusCard),
-                    ),
-                  ),
-                ),
-              ],
-            ),
+            _buildQuickInfo(),
 
-            SizedBox(height: AppDimensions.spaceM),
+            SizedBox(height: AppDimensions.spaceSection),
 
-            Row(
-              children: [
-                Expanded(
-                  child: Bone(
-                    height: AppDimensions.height(88),
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(AppDimensions.radiusCard),
-                    ),
-                  ),
-                ),
-                SizedBox(width: AppDimensions.horizontalGapMedium),
-                Expanded(
-                  child: Bone(
-                    height: AppDimensions.height(88),
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(AppDimensions.radiusCard),
-                    ),
-                  ),
-                ),
-              ],
-            ),
+            // About
+            _buildSection(),
 
-            SizedBox(height: AppDimensions.spaceSectionLarge),
+            // Responsibilities
+            _buildSection(),
 
-            // Description sections
-            for (int i = 0; i < 4; i++) ...[
-              Card(
-                elevation: 0,
-                margin: EdgeInsets.only(bottom: AppDimensions.spaceCard),
-                color: const Color(0xFFF1F3F5),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
-                ),
-                child: Padding(
-                  padding: EdgeInsets.all(AppDimensions.spaciousCardPadding),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Bone.square(
-                            size: AppDimensions.sectionIconContainerSize,
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(AppDimensions.radiusIcon),
-                            ),
-                          ),
-                          SizedBox(width: AppDimensions.horizontalGapMedium),
-                          Expanded(child: Bone.text(words: 2)),
-                        ],
-                      ),
-                      SizedBox(height: AppDimensions.spaceCardLarge),
-                      const Bone.text(words: 9),
-                      SizedBox(height: AppDimensions.spaceCompact),
-                      const Bone.text(words: 8),
-                      SizedBox(height: AppDimensions.spaceCompact),
-                      const Bone.text(words: 5),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+            // Requirements
+            _buildSection(),
 
-            // Skills section
-            Card(
-              elevation: 0,
-              margin: EdgeInsets.zero,
-              color: const Color(0xFFF1F3F5),
-              shape: RoundedRectangleBorder(
+            // Education
+            _buildSection(),
+
+            // Skills
+            _buildSkills(),
+
+            SizedBox(height: AppDimensions.spaceXL),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(AppDimensions.headerCardPadding),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(AppDimensions.radiusDecorative),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Bone.square(
+                size: AppDimensions.largeCompanyLogoSize,
                 borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
               ),
-              child: Padding(
-                padding: EdgeInsets.all(AppDimensions.spaciousCardPadding),
+              SizedBox(width: AppDimensions.horizontalGapCard),
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        Bone.square(
-                          size: AppDimensions.sectionIconContainerSize,
-                          borderRadius: BorderRadius.all(
-                            Radius.circular(AppDimensions.radiusIcon),
-                          ),
-                        ),
-                        SizedBox(width: AppDimensions.horizontalGapMedium),
-                        Bone.text(words: 2),
-                      ],
-                    ),
-                    SizedBox(height: AppDimensions.spaceCardLarge),
-                    Wrap(
-                      spacing: AppDimensions.horizontalGapSmall,
-                      runSpacing: AppDimensions.spaceCompact,
-                      children: [
-                        Bone(
-                          width: AppDimensions.width(85),
-                          height: AppDimensions.height(32),
-                          borderRadius: BorderRadius.all(
-                            Radius.circular(AppDimensions.radiusChip),
-                          ),
-                        ),
-                        Bone(
-                          width: AppDimensions.width(100),
-                          height: AppDimensions.height(32),
-                          borderRadius: BorderRadius.all(
-                            Radius.circular(AppDimensions.radiusChip),
-                          ),
-                        ),
-                        Bone(
-                          width: AppDimensions.width(75),
-                          height: AppDimensions.height(32),
-                          borderRadius: BorderRadius.all(
-                            Radius.circular(AppDimensions.radiusChip),
-                          ),
-                        ),
-                        Bone(
-                          width: AppDimensions.width(95),
-                          height: AppDimensions.height(32),
-                          borderRadius: BorderRadius.all(
-                            Radius.circular(AppDimensions.radiusChip),
-                          ),
-                        ),
-                      ],
-                    ),
+                    Bone.text(words: 2),
+                    SizedBox(height: AppDimensions.spaceCompact),
+                    Bone.text(words: 2),
                   ],
                 ),
               ),
-            ),
+            ],
+          ),
+
+          SizedBox(height: AppDimensions.spaceXXL),
+
+          Bone(width: double.infinity, height: AppDimensions.height(22)),
+
+          SizedBox(height: AppDimensions.spaceCompact),
+
+          Bone(
+            width: AppDimensions.width(190),
+            height: AppDimensions.height(22),
+          ),
+
+          SizedBox(height: AppDimensions.spaceSection),
+
+          Wrap(
+            spacing: AppDimensions.horizontalGapCompact,
+            runSpacing: AppDimensions.spaceCompact,
+            children: [_buildChip(115), _buildChip(95)],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildChip(double width) {
+    return Bone(
+      width: AppDimensions.width(width),
+      height: AppDimensions.height(32),
+      borderRadius: BorderRadius.circular(AppDimensions.radiusPill),
+    );
+  }
+
+  Widget _buildQuickInfo() {
+    return Column(
+      children: [
+        _buildWhiteSkeletonCard(
+          height: AppDimensions.height(88),
+          radius: AppDimensions.radiusHomeCard,
+        ),
+
+        SizedBox(height: AppDimensions.spaceM),
+
+        Row(
+          children: [
+            Expanded(child: _buildInfoCard()),
+            SizedBox(width: AppDimensions.horizontalGapMedium),
+            Expanded(child: _buildInfoCard()),
           ],
         ),
+
+        SizedBox(height: AppDimensions.spaceM),
+
+        Row(
+          children: [
+            Expanded(child: _buildInfoCard()),
+            SizedBox(width: AppDimensions.horizontalGapMedium),
+            Expanded(child: _buildInfoCard()),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildInfoCard() {
+    return _buildWhiteSkeletonCard(
+      height: AppDimensions.height(88),
+      radius: AppDimensions.radiusCard,
+    );
+  }
+
+  Widget _buildWhiteSkeletonCard({
+    required double height,
+    required double radius,
+  }) {
+    return Container(
+      width: double.infinity,
+      height: height,
+      padding: EdgeInsets.all(AppDimensions.spaceXS),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(radius),
+      ),
+      child: Bone(
+        width: double.infinity,
+        height: height - (AppDimensions.spaceXS * 2),
+        borderRadius: BorderRadius.circular(radius),
+      ),
+    );
+  }
+
+  Widget _buildSection() {
+    return Container(
+      width: double.infinity,
+      margin: EdgeInsets.only(bottom: AppDimensions.spaceCard),
+      padding: EdgeInsets.all(AppDimensions.spaciousCardPadding),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Bone.square(
+                size: AppDimensions.sectionIconContainerSize,
+                borderRadius: BorderRadius.circular(AppDimensions.radiusIcon),
+              ),
+              SizedBox(width: AppDimensions.horizontalGapMedium),
+              Expanded(child: Bone.text(words: 2)),
+            ],
+          ),
+
+          SizedBox(height: AppDimensions.spaceCardLarge),
+
+          const Bone.text(words: 9),
+          SizedBox(height: AppDimensions.spaceCompact),
+          const Bone.text(words: 8),
+          SizedBox(height: AppDimensions.spaceCompact),
+          const Bone.text(words: 5),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSkills() {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(AppDimensions.spaciousCardPadding),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Bone.square(
+                size: AppDimensions.sectionIconContainerSize,
+                borderRadius: BorderRadius.circular(AppDimensions.radiusIcon),
+              ),
+              SizedBox(width: AppDimensions.horizontalGapMedium),
+              Bone.text(words: 2),
+            ],
+          ),
+
+          SizedBox(height: AppDimensions.spaceCardLarge),
+
+          Wrap(
+            spacing: AppDimensions.horizontalGapSmall,
+            runSpacing: AppDimensions.spaceCompact,
+            children: [
+              _buildChip(85),
+              _buildChip(100),
+              _buildChip(75),
+              _buildChip(95),
+            ],
+          ),
+        ],
       ),
     );
   }

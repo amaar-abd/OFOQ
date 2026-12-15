@@ -110,7 +110,7 @@ class JobHeader extends StatelessWidget {
                           ? Image.network(
                               job.companyLogoPath!,
                               fit: BoxFit.contain,
-                              errorBuilder: (_, __, ___) => Icon(
+                              errorBuilder: (_, _, _) => Icon(
                                 Icons.business_rounded,
                                 size: AppDimensions.iconExtraLarge,
                                 color: colors.primary,
