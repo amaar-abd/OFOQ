@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
+import 'package:ofoq/features/account/domain/entities/user_profile.dart';
+import 'package:ofoq/features/account/presentation/widgets/account_completion_card.dart';
 import 'package:ofoq/features/home/presentation/widgets/home_app_bar.dart';
 import 'package:ofoq/features/home/presentation/widgets/home_skeleton.dart';
 import 'package:ofoq/features/jobs/domain/entities/job_category.dart';
@@ -13,6 +15,7 @@ import 'package:ofoq/features/account/presentation/providers/profile_provider.da
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
 import 'package:ofoq/features/jobs/presentation/providers/jobs_providers.dart';
 import 'package:ofoq/features/jobs/presentation/widgets/job_card.dart';
+import 'package:ofoq/features/jobs/presentation/widgets/job_card_skeleton.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -36,8 +39,7 @@ class HomeScreen extends ConsumerWidget {
         ),
         data: (profile) {
           return _HomeContent(
-            fullName: profile.fullName,
-            headline: profile.headline,
+            profile: profile,
             isArabic: isArabic,
             jobsAsync: jobsAsync,
           );
@@ -48,14 +50,12 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _HomeContent extends ConsumerStatefulWidget {
-  final String? fullName;
-  final String? headline;
+  final UserProfile profile;
   final bool isArabic;
   final AsyncValue<List<Job>> jobsAsync;
 
   const _HomeContent({
-    required this.fullName,
-    required this.headline,
+    required this.profile,
     required this.isArabic,
     required this.jobsAsync,
   });
@@ -122,9 +122,14 @@ class _HomeContentState extends ConsumerState<_HomeContent> {
 
           SizedBox(height: AppDimensions.spaceSection),
 
-          const _CompleteProfileCard(),
-
-          SizedBox(height: AppDimensions.spaceSectionXL),
+          if (!ProfileCompletionCard.isComplete(widget.profile)) ...[
+            _CompleteProfileCard(
+              onTap: () {
+                context.push(RouterPath.personalInformationScreen);
+              },
+            ),
+            SizedBox(height: AppDimensions.spaceSectionXL),
+          ],
 
           _SectionHeader(
             title: 'home_screen.categories_title'.tr(),
@@ -240,116 +245,125 @@ class _HomeSearchField extends StatelessWidget {
 }
 
 class _CompleteProfileCard extends StatelessWidget {
-  const _CompleteProfileCard();
+  final VoidCallback onTap;
+
+  const _CompleteProfileCard({required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
 
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(AppDimensions.homeCardPadding),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppDimensions.radiusHomeCard),
-        gradient: LinearGradient(
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomEnd,
-          colors: [
-            colors.primary,
-            Color.lerp(colors.primary, Colors.black, 0.22)!,
-          ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: colors.primary.withValues(alpha: 0.17),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-      child: Stack(
-        children: [
-          PositionedDirectional(
-            end: -28,
-            top: -35,
-            child: Container(
-              width: AppDimensions.profileDecorationSize,
-              height: AppDimensions.profileDecorationSize,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.white.withValues(alpha: 0.055),
-              ),
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(AppDimensions.radiusHomeCard),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          width: double.infinity,
+          padding: EdgeInsets.all(AppDimensions.homeCardPadding),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppDimensions.radiusHomeCard),
+            gradient: LinearGradient(
+              begin: AlignmentDirectional.topStart,
+              end: AlignmentDirectional.bottomEnd,
+              colors: [
+                colors.primary,
+                Color.lerp(colors.primary, Colors.black, 0.22)!,
+              ],
             ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: AppDimensions.homeIconContainerSize,
-                    height: AppDimensions.homeIconContainerSize,
-                    decoration: BoxDecoration(
-                      color: colors.secondary.withValues(alpha: 0.18),
-                      borderRadius: BorderRadius.circular(
-                        AppDimensions.radiusHomeIcon,
-                      ),
-                    ),
-                    child: Icon(
-                      Icons.person_add_alt_1_rounded,
-                      color: colors.secondary,
-                      size: AppDimensions.homeFeatureIconSize,
-                    ),
-                  ),
-                  SizedBox(width: AppDimensions.horizontalGapMedium),
-                  Expanded(
-                    child: Text(
-                      'home_screen.complete_profile_title'.tr(),
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                  Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    color: Colors.white.withValues(alpha: 0.8),
-                    size: AppDimensions.iconMediumSmall,
-                  ),
-                ],
+            boxShadow: [
+              BoxShadow(
+                color: colors.primary.withValues(alpha: 0.17),
+                blurRadius: 18,
+                offset: const Offset(0, 8),
               ),
-              SizedBox(height: AppDimensions.spaceCardInner),
-              Text(
-                'home_screen.complete_profile_description'.tr(),
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.82),
-                  fontSize: AppDimensions.textSmallBody,
-                  height: 1.6,
+            ],
+          ),
+          child: Stack(
+            children: [
+              PositionedDirectional(
+                end: -28,
+                top: -35,
+                child: Container(
+                  width: AppDimensions.profileDecorationSize,
+                  height: AppDimensions.profileDecorationSize,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white.withValues(alpha: 0.055),
+                  ),
                 ),
               ),
-              SizedBox(height: AppDimensions.spaceCardInner),
-              Row(
-                mainAxisSize: MainAxisSize.min,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: AppDimensions.homeIconContainerSize,
+                        height: AppDimensions.homeIconContainerSize,
+                        decoration: BoxDecoration(
+                          color: colors.secondary.withValues(alpha: 0.18),
+                          borderRadius: BorderRadius.circular(
+                            AppDimensions.radiusHomeIcon,
+                          ),
+                        ),
+                        child: Icon(
+                          Icons.person_add_alt_1_rounded,
+                          color: colors.secondary,
+                          size: AppDimensions.homeFeatureIconSize,
+                        ),
+                      ),
+                      SizedBox(width: AppDimensions.horizontalGapMedium),
+                      Expanded(
+                        child: Text(
+                          'home_screen.complete_profile_title'.tr(),
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800,
+                              ),
+                        ),
+                      ),
+                      Icon(
+                        Icons.arrow_forward_ios_rounded,
+                        color: Colors.white.withValues(alpha: 0.8),
+                        size: AppDimensions.iconMediumSmall,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: AppDimensions.spaceCardInner),
                   Text(
-                    'home_screen.complete_profile_action'.tr(),
-                    style: TextStyle(
-                      color: colors.secondary,
-                      fontWeight: FontWeight.w800,
-                      fontSize: AppDimensions.textSmallBody,
+                    'home_screen.complete_profile_description'.tr(),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Colors.white.withValues(alpha: 0.82),
+                      height: 1.8,
                     ),
                   ),
-                  SizedBox(width: AppDimensions.horizontalGapNarrow),
-                  Icon(
-                    Icons.arrow_forward_rounded,
-                    color: colors.secondary,
-                    size: AppDimensions.iconMediumSmall,
+                  SizedBox(height: AppDimensions.spaceCardInner),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'home_screen.complete_profile_action'.tr(),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: colors.secondary,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      SizedBox(width: AppDimensions.horizontalGapNarrow),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        color: colors.secondary,
+                        size: AppDimensions.iconMediumSmall,
+                      ),
+                    ],
                   ),
                 ],
               ),
             ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -606,9 +620,16 @@ class _JobsLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: AppDimensions.spaceSection),
-      child: Center(child: CircularProgressIndicator()),
+    return Column(
+      children: [
+        JobCardSkeleton(),
+        SizedBox(height: 16),
+        JobCardSkeleton(),
+        SizedBox(height: 16),
+        JobCardSkeleton(),
+        SizedBox(height: 16),
+        JobCardSkeleton(),
+      ],
     );
   }
 }

@@ -44,12 +44,12 @@ class ProfileRepositoryImpl implements ProfileRepository {
         avatarPath: profile.avatarPath,
         linkedinUrl: profile.linkedinUrl,
         portfolioUrl: profile.portfolioUrl,
+        cvPath: profile.cvPath,
       );
 
       return await remoteDataSource.updateUserProfile(model.toJson());
     });
   }
-
 
   @override
   Future<String> uploadAvatar({
@@ -57,17 +57,12 @@ class ProfileRepositoryImpl implements ProfileRepository {
     required String extension,
   }) {
     return _execute(() {
-      return remoteDataSource.uploadAvatar(
-        bytes: bytes,
-        extension: extension,
-      );
+      return remoteDataSource.uploadAvatar(bytes: bytes, extension: extension);
     });
   }
 
   @override
-  Future<String> uploadCv({
-    required Uint8List bytes,
-  }) {
+  Future<String> uploadCv({required Uint8List bytes}) {
     return _execute(() {
       return remoteDataSource.uploadCv(bytes: bytes);
     });

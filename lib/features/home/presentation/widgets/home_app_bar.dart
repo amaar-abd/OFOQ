@@ -43,33 +43,24 @@ class HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
       leadingWidth: AppDimensions.appBarLeadingWidth,
       leading: Padding(
         padding: EdgeInsetsDirectional.only(start: AppDimensions.appBarInset),
-        child: SizedBox(
-          width: AppDimensions.homeAvatarSize,
-          height: AppDimensions.homeAvatarSize,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: Padding(
-                  padding: EdgeInsets.all(3.w),
-                  child: ProfileAvatar(
-                    imageUrl: avatarUrl,
-                    size: AppDimensions.homeAvatarSize - 6.w,
-                    isLoading: isProfileLoading,
-                  ),
-                ),
+        child: Padding(
+          padding: EdgeInsets.all(2.r),
+          child: Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: colors.primary.withAlpha(200),
+                width: AppDimensions.borderWidthThin,
               ),
-              Positioned.fill(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: colors.primary.withAlpha(200),
-                      width: AppDimensions.borderWidthThin,
-                    ),
-                  ),
-                ),
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(1.r),
+              child: ProfileAvatar(
+                imageUrl: avatarUrl,
+                size: AppDimensions.homeAvatarContentSize,
+                isLoading: isProfileLoading,
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -77,8 +68,8 @@ class HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
         Padding(
           padding: EdgeInsetsDirectional.only(end: AppDimensions.appBarInset),
           child: Container(
-            width: AppDimensions.homeAvatarSize,
-            height: AppDimensions.homeAvatarSize,
+            width: 40.w,
+            height: 40.h,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
@@ -89,7 +80,7 @@ class HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
             child: Icon(
               Icons.notifications_none_rounded,
               color: colors.primary,
-              size: AppDimensions.iconLarge,
+              size: AppDimensions.homeAvatarContentSize,
             ),
           ),
         ),

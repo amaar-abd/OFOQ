@@ -1,3 +1,4 @@
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -7,15 +8,19 @@ import 'package:ofoq/features/account/domain/entities/user_profile.dart';
 class ProfileCompletionCard extends StatelessWidget {
   final UserProfile profile;
 
-  const ProfileCompletionCard({super.key, required this.profile});
+  const ProfileCompletionCard({
+    super.key,
+    required this.profile,
+  });
 
-  int get _completedFields {
+  static const int totalFields = 10;
+
+  static int completedFields(UserProfile profile) {
     final fields = [
       profile.avatarPath,
       profile.fullName,
       profile.headline,
       profile.summary,
-      profile.phone ?? profile.whatsapp,
       profile.country,
       profile.city,
       profile.linkedinUrl,
@@ -23,24 +28,36 @@ class ProfileCompletionCard extends StatelessWidget {
       profile.cvPath,
     ];
 
-    return fields.where((value) {
+    final completed = fields.where((value) {
       return value != null && value.trim().isNotEmpty;
     }).length;
+
+    final hasContact =
+        (profile.phone?.trim().isNotEmpty ?? false) ||
+        (profile.whatsapp?.trim().isNotEmpty ?? false);
+
+    return completed + (hasContact ? 1 : 0);
   }
 
-  static const int _totalFields = 10;
+  static bool isComplete(UserProfile profile) {
+    return completedFields(profile) == totalFields;
+  }
 
-  double get _progress => _completedFields / _totalFields;
+  static double progress(UserProfile profile) {
+    return completedFields(profile) / totalFields;
+  }
 
   @override
   Widget build(BuildContext context) {
-    if (_completedFields == _totalFields) {
+    final completed = completedFields(profile);
+
+    if (completed == totalFields) {
       return const SizedBox.shrink();
     }
 
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final percentage = (_progress * 100).round();
+    final percentage = (progress(profile) * 100).round();
 
     return Card(
       margin: EdgeInsets.zero,
@@ -72,8 +89,8 @@ class ProfileCompletionCard extends StatelessWidget {
             Text(
               'profile_completion.description'.tr(
                 namedArgs: {
-                  'completed': '$_completedFields',
-                  'total': '$_totalFields',
+                  'completed': '$completed',
+                  'total': '$totalFields',
                 },
               ),
               style: theme.textTheme.bodySmall?.copyWith(
@@ -84,7 +101,7 @@ class ProfileCompletionCard extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(AppDimensions.radiusM),
               child: LinearProgressIndicator(
-                value: _progress,
+                value: progress(profile),
                 minHeight: AppDimensions.borderWidthThin * 3,
                 backgroundColor: colors.secondary.withValues(alpha: 0.10),
                 valueColor: AlwaysStoppedAnimation<Color>(colors.primary),

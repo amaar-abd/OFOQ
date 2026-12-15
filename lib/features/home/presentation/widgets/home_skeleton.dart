@@ -8,20 +8,22 @@ class HomeSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Skeletonizer(
-      enabled: true,
-      effect: ShimmerEffect(
-        baseColor: const Color(0xFFF1F3F5),
-        highlightColor: const Color(0xFFFAFBFC),
-        duration: const Duration(milliseconds: 1500),
+    return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
       ),
-      child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(
-          AppDimensions.contentHorizontal,
-          AppDimensions.spaceM,
-          AppDimensions.contentHorizontal,
-          AppDimensions.homePageBottom,
+      padding: EdgeInsets.fromLTRB(
+        AppDimensions.contentHorizontal,
+        AppDimensions.spaceM,
+        AppDimensions.contentHorizontal,
+        AppDimensions.homePageBottom,
+      ),
+      child: Skeletonizer(
+        enabled: true,
+        effect: ShimmerEffect(
+          baseColor: const Color(0xFFF1F3F5),
+          highlightColor: const Color(0xFFFAFBFC),
+          duration: const Duration(milliseconds: 1500),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -134,7 +134,8 @@ class AppDimensions {
   static double get searchCompanyLogoSize => 52.r;
   static double get largeCompanyLogoSize => 62.r;
   static double get sectionIconContainerSize => 39.r;
-  static double get homeAvatarSize => 42.r;
+  static double get homeAvatarSize => 36.r;
+  static double get homeAvatarContentSize => 30.r;
   static double get homeAvatarRadius => 21.r;
   static double get homeIconContainerSize => 43.r;
   static double get homeCardPadding => 19.r;
