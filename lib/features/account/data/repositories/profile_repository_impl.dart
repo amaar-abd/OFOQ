@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:ofoq/core/errors/app_exception.dart';
 import 'package:ofoq/core/errors/supabase_exception_mapper.dart';
 import 'package:ofoq/features/account/data/datasources/profile_remote_data_source.dart';
@@ -45,6 +47,36 @@ class ProfileRepositoryImpl implements ProfileRepository {
       );
 
       return await remoteDataSource.updateUserProfile(model.toJson());
+    });
+  }
+
+
+  @override
+  Future<String> uploadAvatar({
+    required Uint8List bytes,
+    required String extension,
+  }) {
+    return _execute(() {
+      return remoteDataSource.uploadAvatar(
+        bytes: bytes,
+        extension: extension,
+      );
+    });
+  }
+
+  @override
+  Future<String> uploadCv({
+    required Uint8List bytes,
+  }) {
+    return _execute(() {
+      return remoteDataSource.uploadCv(bytes: bytes);
+    });
+  }
+
+  @override
+  Future<String> getCvSignedUrl(String path) {
+    return _execute(() {
+      return remoteDataSource.getCvSignedUrl(path);
     });
   }
 }
