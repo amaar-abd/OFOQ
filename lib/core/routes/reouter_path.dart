@@ -21,4 +21,6 @@ class RouterPath {
 
   static const String savedJobsScreen = '/account/saved-jobs';
   static const String aboutDeveloperScreen = '/account/about-developer';
+  static const String personalInformationScreen =
+      '/account/personal-information';
 }

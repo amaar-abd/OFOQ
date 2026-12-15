@@ -8,6 +8,7 @@ import 'package:ofoq/core/providers/supabase_provider.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
 import 'package:ofoq/features/account/presentation/screens/about_developer_screen.dart';
 import 'package:ofoq/features/account/presentation/screens/account_screen.dart';
+import 'package:ofoq/features/account/presentation/screens/personal_information_screen.dart';
 import 'package:ofoq/features/account/presentation/screens/saved_jobs_screen.dart';
 import 'package:ofoq/features/authentication/presentation/screens/forgot_password_screen.dart';
 import 'package:ofoq/features/authentication/presentation/screens/login_screen.dart';
@@ -227,11 +228,15 @@ class AppRouter {
                     path: 'saved-jobs',
                     builder: (context, state) => const SavedJobsScreen(),
                   ),
-                   GoRoute(
-          path: 'about-developer',
-          builder: (context, state) =>
-              const AboutDeveloperScreen(),
-        ),
+                  GoRoute(
+                    path: 'about-developer',
+                    builder: (context, state) => const AboutDeveloperScreen(),
+                  ),
+                  GoRoute(
+                    path: 'personal-information',
+                    builder: (context, state) =>
+                        const PersonalInformationScreen(),
+                  ),
                 ],
               ),
             ],
