@@ -13,6 +13,7 @@ class UserProfileModel extends UserProfile {
     super.avatarPath,
     super.linkedinUrl,
     super.portfolioUrl,
+    super.cvPath,
   });
 
   factory UserProfileModel.fromJson(Map<String, dynamic> json) {
@@ -28,6 +29,7 @@ class UserProfileModel extends UserProfile {
       avatarPath: json['avatar_path'] as String?,
       linkedinUrl: json['linkedin_url'] as String?,
       portfolioUrl: json['portfolio_url'] as String?,
+      cvPath: json['cv_path'] as String?,
     );
   }
 
@@ -43,6 +45,7 @@ class UserProfileModel extends UserProfile {
       'avatar_path': avatarPath,
       'linkedin_url': linkedinUrl,
       'portfolio_url': portfolioUrl,
+      'cv_path': cvPath,
     };
   }
 }

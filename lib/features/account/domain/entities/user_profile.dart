@@ -10,6 +10,7 @@ class UserProfile {
   final String? avatarPath;
   final String? linkedinUrl;
   final String? portfolioUrl;
+  final String? cvPath;
 
   const UserProfile({
     required this.id,
@@ -23,5 +24,6 @@ class UserProfile {
     this.avatarPath,
     this.linkedinUrl,
     this.portfolioUrl,
+    this.cvPath,
   });
 }
