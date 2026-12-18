@@ -23,4 +23,8 @@ class RouterPath {
   static const String aboutDeveloperScreen = '/account/about-developer';
   static const String personalInformationScreen =
       '/account/personal-information';
+
+  static const String applicationReviewScreen = '/jobs/:jobId/apply';
+
+  static const String applicationSuccessScreen = '/applications/success';
 }

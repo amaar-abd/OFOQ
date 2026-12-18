@@ -1,5 +1,3 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ofoq/core/constants/app_constants.dart';
@@ -10,6 +8,10 @@ import 'package:ofoq/features/account/presentation/screens/about_developer_scree
 import 'package:ofoq/features/account/presentation/screens/account_screen.dart';
 import 'package:ofoq/features/account/presentation/screens/personal_information_screen.dart';
 import 'package:ofoq/features/account/presentation/screens/saved_jobs_screen.dart';
+import 'package:ofoq/features/applications/presentation/screens/application_details_screen.dart';
+import 'package:ofoq/features/applications/presentation/screens/application_review_screen.dart';
+import 'package:ofoq/features/applications/presentation/screens/application_success_screen.dart';
+import 'package:ofoq/features/applications/presentation/screens/applications_screen.dart';
 import 'package:ofoq/features/authentication/presentation/screens/forgot_password_screen.dart';
 import 'package:ofoq/features/authentication/presentation/screens/login_screen.dart';
 import 'package:ofoq/features/authentication/presentation/screens/new_password_screen.dart';
@@ -159,14 +161,24 @@ class AppRouter {
           final pathSegments = state.uri.pathSegments;
 
           final isJobDetailsPage =
+              pathSegments.length == 2 && pathSegments.first == 'jobs';
+
+          final isApplicationDetailsPage =
               pathSegments.length == 2 &&
-              pathSegments.first == RouterPath.jobsScreen.replaceAll('/', '');
+              pathSegments.first == 'applications' &&
+              pathSegments.last != 'success';
+
+          final isApplicationFlow =
+              state.uri.path.endsWith('/apply') ||
+              state.uri.path == RouterPath.applicationSuccessScreen ||
+              isApplicationDetailsPage;
 
           final isSearchPage = state.uri.path == RouterPath.searchScreen;
 
           return MainScreen(
             navigationShell: navigationShell,
-            hideBottomNavigationBar: isJobDetailsPage || isSearchPage,
+            hideBottomNavigationBar:
+                isJobDetailsPage || isSearchPage || isApplicationFlow,
           );
         },
         branches: [
@@ -200,6 +212,16 @@ class AppRouter {
 
                       return JobDetailsScreen(jobId: jobId);
                     },
+                    routes: [
+                      GoRoute(
+                        path: 'apply',
+                        builder: (context, state) {
+                          final jobId = state.pathParameters['jobId']!;
+
+                          return ApplicationReviewScreen(jobId: jobId);
+                        },
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -207,12 +229,33 @@ class AppRouter {
           ),
 
           // Applications
+          // Applications
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: RouterPath.applicationsScreen,
-                builder: (context, state) =>
-                    const _MainTabPlaceholderScreen(titleKey: 'applications'),
+                builder: (context, state) => const ApplicationsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'success',
+                    builder: (context, state) {
+                      final jobId = state.extra as String;
+
+                      return ApplicationSuccessScreen(jobId: jobId);
+                    },
+                  ),
+                  GoRoute(
+                    path: ':applicationId',
+                    builder: (context, state) {
+                      final applicationId =
+                          state.pathParameters['applicationId']!;
+
+                      return ApplicationDetailsScreen(
+                        applicationId: applicationId,
+                      );
+                    },
+                  ),
+                ],
               ),
             ],
           ),
@@ -246,24 +289,3 @@ class AppRouter {
     ],
   );
 }
-
-class _MainTabPlaceholderScreen extends StatelessWidget {
-  const _MainTabPlaceholderScreen({required this.titleKey});
-
-  final String titleKey;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text(
-          '${titleKey.tr()} - ${'common.coming_soon'.tr()}',
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
-      ),
-    );
-  }
-}
-//     ],
-//   );
-// }
