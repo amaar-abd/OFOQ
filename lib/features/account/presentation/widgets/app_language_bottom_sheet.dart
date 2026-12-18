@@ -1,4 +1,3 @@
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -37,39 +36,29 @@ class AppLanguageBottomSheet {
 
           return ListTile(
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(
-                AppDimensions.radiusCard,
-              ),
+              borderRadius: BorderRadius.circular(AppDimensions.radiusCard),
             ),
             selected: isSelected,
             selectedTileColor: colors.primary.withValues(alpha: 0.10),
             leading: Text(
               flag,
-              style: TextStyle(
-                fontSize: AppDimensions.fontSize(20),
-              ),
+              style: TextStyle(fontSize: AppDimensions.fontSize(20)),
             ),
             title: Text(
               label,
               style: theme.textTheme.bodyLarge?.copyWith(
-                fontWeight: isSelected
-                    ? FontWeight.w800
-                    : FontWeight.w500,
+                fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
               ),
             ),
             trailing: isSelected
-                ? Icon(
-                    Icons.check_circle_rounded,
-                    color: colors.secondary,
-                  )
+                ? Icon(Icons.check_circle_rounded, color: colors.primary)
                 : null,
             onTap: () async {
               Navigator.pop(sheetContext);
 
-              await ref.read(languageProvider).changeLanguage(
-                    context,
-                    Locale(code),
-                  );
+              await ref
+                  .read(languageProvider)
+                  .changeLanguage(context, Locale(code));
             },
           );
         }

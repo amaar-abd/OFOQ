@@ -43,13 +43,9 @@ class AccountTile extends StatelessWidget {
                   width: AppDimensions.sectionIconContainerSize,
                   height: AppDimensions.sectionIconContainerSize,
                   decoration: BoxDecoration(
-                    color: colors.secondary.withValues(alpha: 0.16),
+                    color: colors.secondary.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(
                       AppDimensions.radiusIcon,
-                    ),
-                    border: Border.all(
-                      color: colors.secondary.withValues(alpha: 0.25),
-                      width: AppDimensions.borderWidthThin,
                     ),
                   ),
                   child: Icon(
