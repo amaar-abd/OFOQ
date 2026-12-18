@@ -4,11 +4,9 @@ class Job {
   final String createdBy;
   final String categoryId;
 
-  // النصوص الأساسية
   final String title;
   final String description;
 
-  // الترجمات
   final String? titleAr;
   final String? titleEn;
   final String? descriptionAr;
@@ -119,7 +117,6 @@ class Job {
     required this.updatedAt,
   });
 
-  // اختيار النص حسب لغة التطبيق
   String titleFor(String languageCode) {
     return _localizedText(
       languageCode,

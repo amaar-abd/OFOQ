@@ -65,7 +65,7 @@ class AppBottomNavigationBar extends StatelessWidget {
           NavigationDestination(
             icon: const Icon(Icons.description_outlined),
             selectedIcon: const Icon(Icons.description_rounded),
-            label: 'applications'.tr(),
+            label: 'applications_bottom'.tr(),
           ),
           NavigationDestination(
             icon: const Icon(Icons.person_outline_rounded),

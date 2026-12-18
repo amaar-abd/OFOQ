@@ -2,10 +2,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
-import 'package:ofoq/core/widgets/app_snack_bar.dart';
-
 import 'package:ofoq/features/jobs/domain/entities/job.dart';
 import 'package:ofoq/features/jobs/presentation/providers/jobs_providers.dart';
+import 'package:ofoq/features/jobs/presentation/widgets/job_application_status_card.dart';
 import 'package:ofoq/features/jobs/presentation/widgets/saved_job_button.dart';
 
 import '../utils/job_share_helper.dart';
@@ -155,7 +154,6 @@ class JobDetailsScreen extends ConsumerWidget {
         ),
       ),
 
-      // سيتم ربط التقديم بجدول job_applications لاحقًا.
       bottomNavigationBar: SafeArea(
         minimum: EdgeInsets.fromLTRB(
           AppDimensions.contentHorizontal,
@@ -163,25 +161,7 @@ class JobDetailsScreen extends ConsumerWidget {
           AppDimensions.contentHorizontal,
           AppDimensions.spaceL,
         ),
-        child: SizedBox(
-          height: AppDimensions.compactButtonHeight,
-          child: FilledButton(
-            onPressed: () {
-              AppSnackBar.show(
-                context: context,
-                message: 'job_details.applications_coming_soon'.tr(),
-                type: SnackBarType.info,
-              );
-            },
-            child: Text(
-              'job_details.apply'.tr(),
-              style: TextStyle(
-                fontWeight: FontWeight.w800,
-                fontSize: AppDimensions.textButton,
-              ),
-            ),
-          ),
-        ),
+        child: JobApplicationStatusCard(jobId: job.id),
       ),
     );
   }

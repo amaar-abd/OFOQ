@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
-
 import 'package:ofoq/features/jobs/presentation/providers/jobs_providers.dart';
 import 'package:ofoq/features/jobs/presentation/widgets/job_card.dart';
 import 'package:ofoq/features/jobs/presentation/widgets/job_card_skeleton.dart';
@@ -66,66 +65,56 @@ class JobsScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'jobs_screen.intro_title'.tr(),
-                          style: theme.textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.w900,
-                            height: 1.35,
-                            color: colors.primary,
-                          ),
-                        ),
-                        SizedBox(height: AppDimensions.spaceS),
-                        Text(
-                          'jobs_screen.intro_subtitle'.tr(),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: colors.onSurfaceVariant,
-                            height: 1.6,
-                          ),
-                        ),
-                        SizedBox(height: AppDimensions.spaceSection),
-
-                        // Jobs count
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: AppDimensions.horizontalGapCard,
-                            vertical: AppDimensions.jobsCountVerticalPadding,
-                          ),
-                          decoration: BoxDecoration(
-                            color: colors.surfaceTint.withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(
-                              AppDimensions.radiusIcon,
-                            ),
-                            border: Border.all(
-                              color: colors.surfaceTint.withValues(alpha: 0.12),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.work_outline_rounded,
-                                size: AppDimensions.iconSmall,
-                                color: colors.primary,
-                              ),
-                              SizedBox(width: AppDimensions.horizontalGapNine),
-                              Text(
-                                'jobs_screen.available_count'.tr(
-                                  namedArgs: {'count': jobs.length.toString()},
-                                ),
-                                style: theme.textTheme.labelLarge?.copyWith(
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                'jobs_screen.latest'.tr(),
+                                style: theme.textTheme.titleMedium?.copyWith(
                                   fontWeight: FontWeight.w800,
                                   color: colors.primary,
                                 ),
                               ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(height: AppDimensions.spaceCardLarge),
-                        Text(
-                          'jobs_screen.latest'.tr(),
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w800,
-                          ),
+                            ),
+
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: AppDimensions.spaceS,
+                                vertical: AppDimensions.spaceXS,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colors.surfaceTint.withValues(
+                                  alpha: 0.08,
+                                ),
+                                borderRadius: BorderRadius.circular(
+                                  AppDimensions.radiusIcon,
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.work_outline_rounded,
+                                    size: AppDimensions.iconSmall,
+                                    color: colors.primary,
+                                  ),
+                                  SizedBox(width: AppDimensions.spaceXS),
+                                  Text(
+                                    'jobs_screen.available_count'.tr(
+                                      namedArgs: {
+                                        'count': jobs.length.toString(),
+                                      },
+                                    ),
+                                    style: theme.textTheme.labelMedium
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.w700,
+                                          color: colors.primary,
+                                        ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
