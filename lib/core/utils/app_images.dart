@@ -14,6 +14,14 @@ class Assets {
   /// assets/icons/app_icon_foreground.png
   static const String assetsIconsAppIconForeground = "assets/icons/app_icon_foreground.png";
 
+  /// Assets for assetsIconsApplicationsuccessful
+  /// assets/icons/applicationsuccessful.png
+  static const String assetsIconsApplicationsuccessful = "assets/icons/applicationsuccessful.png";
+
+  /// Assets for assetsIconsChecklistIcon
+  /// assets/icons/ChecklistIcon.png
+  static const String assetsIconsChecklistIcon = "assets/icons/ChecklistIcon.png";
+
   /// Assets for assetsIconsIconBriefcase
   /// assets/icons/icon_briefcase.png
   static const String assetsIconsIconBriefcase = "assets/icons/icon_briefcase.png";
