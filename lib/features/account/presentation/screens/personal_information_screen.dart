@@ -420,7 +420,9 @@ class _PersonalInformationFormState
                           SizedBox(height: AppDimensions.spaceXS),
 
                           Text(
-                            'personal_information.cv_pdf_hint'.tr(),
+                            (widget.profile.cvPath?.trim().isNotEmpty ?? false)
+                                ? 'personal_information.cv_update_hint'.tr()
+                                : 'personal_information.cv_pdf_hint'.tr(),
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: colors.onSurfaceVariant,
                             ),
