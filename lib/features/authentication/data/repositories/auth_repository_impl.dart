@@ -100,4 +100,11 @@ class AuthRepositoryImpl implements AuthRepository {
       await remoteDataSource.signOut();
     });
   }
+
+  @override
+Future<void> deleteAccount() {
+  return _execute(() async {
+    await remoteDataSource.deleteAccount();
+  });
+}
 }

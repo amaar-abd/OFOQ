@@ -32,4 +32,6 @@ Future<void> resendSignUpOTP({
   });
 
   Future<void> signOut();
+  
+  Future<void> deleteAccount();
 }

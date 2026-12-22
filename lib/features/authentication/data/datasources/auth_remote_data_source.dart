@@ -72,4 +72,9 @@ Future<void> resendSignUpOTP({
   Future<void> signOut() async {
     await client.auth.signOut();
   }
+
+  Future<void> deleteAccount() async {
+  await client.functions.invoke('delete-user-account');
+  await client.auth.signOut(scope: SignOutScope.local);
+}
 }
