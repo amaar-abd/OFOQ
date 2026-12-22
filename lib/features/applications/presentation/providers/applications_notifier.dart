@@ -41,6 +41,7 @@ class ApplicationsNotifier extends AsyncNotifier<void> {
 
     try {
       await ref.read(withdrawApplicationProvider)(applicationId);
+      ref.invalidate(hasAppliedProvider(jobId));
 
       ref.invalidate(applicationDetailsProvider(applicationId));
       ref.invalidate(applicationHistoryProvider(applicationId));

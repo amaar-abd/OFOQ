@@ -25,21 +25,20 @@ class ApplicationsRemoteDataSource {
   }
 
   Future<bool> hasApplied(String jobId) async {
-    final userId = supabase.auth.currentUser?.id;
+  final userId = supabase.auth.currentUser?.id;
 
-    if (userId == null) {
-      throw const AuthException('User is not authenticated');
-    }
+  if (userId == null) return false;
 
-    final result = await supabase
-        .from('job_applications')
-        .select('id')
-        .eq('job_id', jobId)
-        .eq('applicant_id', userId)
-        .maybeSingle();
+  final result = await supabase
+      .from('job_applications')
+      .select('id')
+      .eq('job_id', jobId)
+      .eq('applicant_id', userId)
+      .neq('status', 'withdrawn')
+      .maybeSingle();
 
-    return result != null;
-  }
+  return result != null;
+}
 
   Future<List<Map<String, dynamic>>> getMyApplications() async {
     final userId = supabase.auth.currentUser?.id;

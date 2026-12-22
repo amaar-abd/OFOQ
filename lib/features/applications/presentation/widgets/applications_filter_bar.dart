@@ -1,8 +1,13 @@
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 
-enum ApplicationsFilter { all, inProgress, completed }
+enum ApplicationsFilter {
+  all,
+  inProgress,
+  completed,
+}
 
 class ApplicationsFilterBar extends StatelessWidget {
   final ApplicationsFilter selectedFilter;
@@ -29,7 +34,9 @@ class ApplicationsFilterBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(AppDimensions.radiusM),
-        border: Border.all(color: colors.primary.withValues(alpha: 0.18)),
+        border: Border.all(
+          color: colors.primary.withValues(alpha: 0.18),
+        ),
       ),
       child: Row(
         children: [
@@ -110,7 +117,9 @@ class _FilterItem extends StatelessWidget {
                     color: selected
                         ? colors.onPrimary.withValues(alpha: 0.15)
                         : colors.surfaceContainerHighest,
-                    borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.radiusM,
+                    ),
                   ),
                   child: Text(
                     count.toString(),

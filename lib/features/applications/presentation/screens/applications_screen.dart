@@ -1,4 +1,3 @@
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,8 +14,7 @@ class ApplicationsScreen extends ConsumerStatefulWidget {
   const ApplicationsScreen({super.key});
 
   @override
-  ConsumerState<ApplicationsScreen> createState() =>
-      _ApplicationsScreenState();
+  ConsumerState<ApplicationsScreen> createState() => _ApplicationsScreenState();
 }
 
 class _ApplicationsScreenState extends ConsumerState<ApplicationsScreen> {
@@ -29,7 +27,7 @@ class _ApplicationsScreenState extends ConsumerState<ApplicationsScreen> {
     final colors = theme.colorScheme;
 
     return Scaffold(
-      backgroundColor: colors.surface,
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text(
           'applications.title'.tr(),
@@ -72,10 +70,10 @@ class _ApplicationsScreenState extends ConsumerState<ApplicationsScreen> {
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               padding: EdgeInsets.fromLTRB(
-                AppDimensions.pageHorizontal,
-                AppDimensions.spaceM,
-                AppDimensions.pageHorizontal,
-                AppDimensions.pageBottom,
+                AppDimensions.contentHorizontal,
+                AppDimensions.spaceCardLarge,
+                AppDimensions.contentHorizontal,
+                AppDimensions.spaceS,
               ),
               children: [
                 Text(
@@ -108,9 +106,7 @@ class _ApplicationsScreenState extends ConsumerState<ApplicationsScreen> {
                 else
                   ...filteredApplications.map(
                     (application) => Padding(
-                      padding: EdgeInsets.only(
-                        bottom: AppDimensions.spaceM,
-                      ),
+                      padding: EdgeInsets.only(bottom: AppDimensions.spaceM),
                       child: ApplicationCard(
                         application: application,
                         onTap: () {

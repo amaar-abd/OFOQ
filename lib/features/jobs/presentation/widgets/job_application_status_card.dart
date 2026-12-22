@@ -19,7 +19,7 @@ class JobApplicationStatusCard extends ConsumerWidget {
     return applicationsAsync.when(
       data: (applications) {
         final application = applications
-            .where((item) => item.jobId == jobId)
+            .where((item) => item.jobId == jobId && item.status != 'withdrawn')
             .firstOrNull;
 
         if (application != null) {

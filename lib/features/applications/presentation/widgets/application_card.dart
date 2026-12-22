@@ -1,4 +1,3 @@
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
@@ -42,8 +41,10 @@ class ApplicationCard extends StatelessWidget {
       if (workplaceType != null) workplaceType,
     ];
 
-    final appliedDate = DateFormat.yMMMd(context.locale.languageCode)
-        .format(application.appliedAt.toLocal());
+    final appliedDate = DateFormat(
+      'd MMMM yyyy',
+      context.locale.languageCode,
+    ).format(application.appliedAt.toLocal());
 
     return Material(
       color: colors.surfaceContainerLow,
@@ -55,9 +56,7 @@ class ApplicationCard extends StatelessWidget {
           padding: EdgeInsets.all(AppDimensions.spaceM),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppDimensions.radiusM),
-            border: Border.all(
-              color: colors.primary.withValues(alpha: 0.18),
-            ),
+            border: Border.all(color: colors.primary.withValues(alpha: 0.18)),
             boxShadow: [
               BoxShadow(
                 color: colors.shadow.withValues(alpha: 0.035),
@@ -150,10 +149,7 @@ class ApplicationCard extends StatelessWidget {
 
               SizedBox(height: AppDimensions.spaceM),
 
-              Divider(
-                height: 1,
-                color: colors.primary.withValues(alpha: 0.16),
-              ),
+              Divider(height: 1, color: colors.primary.withValues(alpha: 0.16)),
 
               SizedBox(height: AppDimensions.spaceM),
 

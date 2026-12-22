@@ -5,6 +5,14 @@ import 'package:skeletonizer/skeletonizer.dart';
 class ApplicationsSkeleton extends StatelessWidget {
   const ApplicationsSkeleton({super.key});
 
+  ShimmerEffect _buildShimmerEffect({int duration = 1500}) {
+    return ShimmerEffect(
+      baseColor: const Color(0xFFF1F3F5),
+      highlightColor: const Color(0xFFFAFBFC),
+      duration: Duration(milliseconds: duration),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -17,77 +25,118 @@ class ApplicationsSkeleton extends StatelessWidget {
         AppDimensions.pageHorizontal,
         AppDimensions.pageBottom,
       ),
-      child: Skeletonizer(
-        enabled: true,
-        effect: ShimmerEffect(
-          baseColor: const Color(0xFFF1F3F5),
-          highlightColor: const Color(0xFFFAFBFC),
-          duration: const Duration(milliseconds: 1500),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Bone.text(words: 9),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Subtitle
+          Skeletonizer(
+            enabled: true,
+            effect: _buildShimmerEffect(),
+            child: const Bone.text(words: 8),
+          ),
 
-            SizedBox(height: AppDimensions.spaceL),
+          SizedBox(height: AppDimensions.spaceL),
 
-            _buildFiltersSkeleton(),
+          // Filters
+          Skeletonizer(
+            enabled: true,
+            effect: _buildShimmerEffect(),
+            child: const _FiltersSkeleton(),
+          ),
 
-            SizedBox(height: AppDimensions.spaceL),
+          SizedBox(height: AppDimensions.spaceL),
 
-            const _ApplicationCardSkeleton(),
-
-            SizedBox(height: AppDimensions.spaceM),
-
-            const _ApplicationCardSkeleton(),
-
-            SizedBox(height: AppDimensions.spaceM),
-
-            const _ApplicationCardSkeleton(),
-          ],
-        ),
+          // Separate application cards
+          ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: 4,
+            separatorBuilder: (_, _) => SizedBox(height: AppDimensions.spaceM),
+            itemBuilder: (context, index) {
+              return Skeletonizer(
+                enabled: true,
+                effect: _buildShimmerEffect(duration: 1300 + (index * 180)),
+                child: Card(
+                  elevation: 1,
+                  margin: EdgeInsets.zero,
+                  color: Theme.of(context).colorScheme.surface,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.radiusCardLarge,
+                    ),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.all(AppDimensions.cardPadding),
+                    child: const _ApplicationCardSkeleton(),
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
       ),
     );
   }
+}
 
-  Widget _buildFiltersSkeleton() {
+class _FiltersSkeleton extends StatelessWidget {
+  const _FiltersSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(AppDimensions.spaceXS),
+      padding: EdgeInsets.all(AppDimensions.spaceS),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+        color: Theme.of(context).colorScheme.surface,
+        borderRadius: BorderRadius.circular(AppDimensions.radiusCardLarge),
       ),
-      child: Row(
-        children: [
-          for (int index = 0; index < 3; index++) ...[
-            if (index > 0) SizedBox(width: AppDimensions.spaceXS),
-            Expanded(
-              child: Container(
-                padding: EdgeInsets.symmetric(
-                  vertical: AppDimensions.spaceM,
-                  horizontal: AppDimensions.spaceXS,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(AppDimensions.radiusM),
-                ),
+      child: Card(
+        elevation: 1,
+        margin: EdgeInsets.zero,
+        color: Theme.of(context).colorScheme.surface,
+        child: Padding(
+          padding: EdgeInsets.all(AppDimensions.spaceS),
+          child: Row(
+            children: [
+              Expanded(
                 child: Column(
                   children: [
-                    Bone.text(words: 2),
-                    SizedBox(height: AppDimensions.spaceXS),
-                    Bone(
-                      width: AppDimensions.iconLarge,
-                      height: AppDimensions.spaceL,
-                      borderRadius: BorderRadius.circular(
-                        AppDimensions.radiusM,
+                    Bone.square(
+                      size: AppDimensions.smallCompanyLogoSize,
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(AppDimensions.radiusCardCompact),
                       ),
                     ),
                   ],
                 ),
               ),
-            ),
-          ],
-        ],
+              Expanded(
+                child: Column(
+                  children: [
+                    Bone.square(
+                      size: AppDimensions.smallCompanyLogoSize,
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(AppDimensions.radiusCardCompact),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  children: [
+                    Bone.square(
+                      size: AppDimensions.smallCompanyLogoSize,
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(AppDimensions.radiusCardCompact),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -98,55 +147,58 @@ class _ApplicationCardSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(AppDimensions.spaceM),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(AppDimensions.radiusM),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Bone.square(
-                size: AppDimensions.iconLarge * 1.5,
-                borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Company and status
+        Row(
+          children: [
+            Bone.square(
+              size: AppDimensions.smallCompanyLogoSize,
+              borderRadius: BorderRadius.all(
+                Radius.circular(AppDimensions.radiusCardCompact),
               ),
-              SizedBox(width: AppDimensions.spaceM),
-              const Expanded(child: Bone.text(words: 2)),
-              SizedBox(width: AppDimensions.spaceS),
-              Bone(
-                width: AppDimensions.iconLarge * 2.5,
-                height: AppDimensions.spaceL,
-                borderRadius: BorderRadius.circular(AppDimensions.radiusM),
-              ),
-            ],
-          ),
+            ),
+            SizedBox(width: AppDimensions.spaceS),
+            const Expanded(child: Bone.text(words: 3)),
+            SizedBox(width: AppDimensions.spaceS),
+            const Bone.text(words: 1),
+          ],
+        ),
 
-          SizedBox(height: AppDimensions.spaceM),
+        SizedBox(height: AppDimensions.spaceL),
 
-          const Bone.text(words: 5),
+        // Job title
+        const Align(
+          alignment: AlignmentDirectional.topStart,
+          child: Bone.text(words: 3),
+        ),
 
-          SizedBox(height: AppDimensions.spaceS),
+        SizedBox(height: AppDimensions.spaceS),
 
-          const Bone.text(words: 4),
+        // Job metadata
+        const Align(
+          alignment: AlignmentDirectional.topStart,
+          child: Bone.text(words: 3),
+        ),
 
-          SizedBox(height: AppDimensions.spaceM),
+        SizedBox(height: AppDimensions.spaceM),
 
-          SizedBox(height: AppDimensions.spaceM),
+        const Bone(),
 
-          Row(
-            children: [
-              Bone.icon(),
-              SizedBox(width: AppDimensions.spaceS),
-              const Expanded(child: Bone.text(words: 3)),
-              Bone.icon(),
-            ],
-          ),
-        ],
-      ),
+        SizedBox(height: AppDimensions.spaceM),
+
+        // Application date and arrow
+        Row(
+          children: [
+            const Bone.circle(size: 20),
+            SizedBox(width: AppDimensions.spaceS),
+            const Expanded(child: Bone.text(words: 2)),
+            SizedBox(width: AppDimensions.spaceS),
+            const Bone.square(size: 20),
+          ],
+        ),
+      ],
     );
   }
 }
