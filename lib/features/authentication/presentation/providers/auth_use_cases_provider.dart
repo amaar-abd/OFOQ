@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ofoq/features/authentication/domain/usecases/delete_account_use_case.dart';
 import 'package:ofoq/features/authentication/domain/usecases/request_password_reset_use_case.dart';
 import 'package:ofoq/features/authentication/domain/usecases/resend_otp_use_case.dart';
 import 'package:ofoq/features/authentication/domain/usecases/sign_in_use_case.dart';
@@ -37,4 +38,8 @@ final signOutUseCaseProvider = Provider<SignOutUseCase>((ref) {
 final resendOTPUseCaseProvider = Provider<ResendOTPUseCase>((ref) {
   final repository = ref.watch(authRepositoryProvider);
   return ResendOTPUseCase(repository);
+});
+
+final deleteAccountUseCaseProvider = Provider<DeleteAccountUseCase>((ref) {
+  return DeleteAccountUseCase(ref.watch(authRepositoryProvider));
 });

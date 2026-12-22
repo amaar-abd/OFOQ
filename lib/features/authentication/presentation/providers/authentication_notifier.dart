@@ -121,6 +121,24 @@ class AuthenticationNotifier extends Notifier<AuthenticationState> {
     }
   }
 
+
+  Future<bool> deleteAccount() async {
+  state = state.copyWith(isLoading: true, clearError: true);
+
+  try {
+    await ref.read(deleteAccountUseCaseProvider).execute();
+
+    state = const AuthenticationState();
+    return true;
+  } on AppException catch (error) {
+    state = state.copyWith(
+      isLoading: false,
+      error: error,
+    );
+    return false;
+  }
+}
+
   void clearError() {
     state = state.copyWith(clearError: true);
   }
