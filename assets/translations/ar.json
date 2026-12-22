@@ -309,7 +309,14 @@
   "logout_confirm_title": "تسجيل الخروج",
   "logout_confirm_message": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
   "cancel": "إلغاء",
-  "link_open_error": "تعذّر فتح الرابط، حاول مرة أخرى لاحقاً."
+  "link_open_error": "تعذّر فتح الرابط، حاول مرة أخرى لاحقاً.",
+  "delete_account": "حذف الحساب",
+"delete_account_subtitle": "حذف حسابك وبياناتك نهائياً",
+"delete_account_confirmation": "هل أنت متأكد من حذف حسابك نهائياً؟ سيتم حذف بياناتك ولن تتمكن من استعادتها.",
+"delete_account_confirm": "حذف نهائياً",
+"delete_account_error": "تعذّر حذف الحساب. حاول مرة أخرى.",
+"account_deleted_successfully": "تم حذف حسابك ومعلوماتك بنجاح"
+
   },
 
    "personal_information": {
@@ -360,8 +367,8 @@
     "all": "الكل",
     "in_progress": "قيد المتابعة",
     "completed": "المنتهية",
-    "empty_title": "ما عندك طلبات توظيف بعد",
-    "empty_description": "لما تقدّم على وظيفة، رح يظهر طلبك هون.",
+ "empty_title": "لم تتقدّم إلى أي وظيفة حتى الآن",
+"empty_description": "ستظهر طلباتك الوظيفية هنا.",
     "retry": "إعادة المحاولة",
     "applied": "تم التقديم",
     "under_review": "قيد المراجعة",

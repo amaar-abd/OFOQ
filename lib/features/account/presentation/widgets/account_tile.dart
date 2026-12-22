@@ -7,6 +7,9 @@ class AccountTile extends StatelessWidget {
   final String? subtitle;
   final Widget? trailing;
   final VoidCallback? onTap;
+  final Color? accentColor;
+  final Color? iconBackgroundColor;
+  final Color? titleColor;
 
   const AccountTile({
     super.key,
@@ -15,12 +18,20 @@ class AccountTile extends StatelessWidget {
     this.subtitle,
     this.trailing,
     this.onTap,
+    this.accentColor,
+    this.iconBackgroundColor,
+    this.titleColor,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+
+    final effectiveAccentColor = accentColor ?? colors.secondary;
+    final effectiveIconBackground =
+        iconBackgroundColor ??
+        colors.secondary.withValues(alpha: 0.12);
 
     return Padding(
       padding: EdgeInsets.only(bottom: AppDimensions.spaceM),
@@ -43,7 +54,7 @@ class AccountTile extends StatelessWidget {
                   width: AppDimensions.sectionIconContainerSize,
                   height: AppDimensions.sectionIconContainerSize,
                   decoration: BoxDecoration(
-                    color: colors.secondary.withValues(alpha: 0.12),
+                    color: effectiveIconBackground,
                     borderRadius: BorderRadius.circular(
                       AppDimensions.radiusIcon,
                     ),
@@ -51,7 +62,7 @@ class AccountTile extends StatelessWidget {
                   child: Icon(
                     icon,
                     size: AppDimensions.iconLarge,
-                    color: colors.secondary,
+                    color: effectiveAccentColor,
                   ),
                 ),
                 SizedBox(width: AppDimensions.horizontalGapMedium),
@@ -63,7 +74,7 @@ class AccountTile extends StatelessWidget {
                         title,
                         style: theme.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w700,
-                          color: colors.onSurface,
+                          color: titleColor ?? colors.onSurface,
                         ),
                       ),
                       if (subtitle != null) ...[

@@ -8,6 +8,7 @@ import 'package:ofoq/core/providers/supabase_provider.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
 import 'package:ofoq/features/account/presentation/providers/profile_provider.dart';
 import 'package:ofoq/features/account/presentation/widgets/account_completion_card.dart';
+import 'package:ofoq/features/account/presentation/widgets/delete_account_confirmation_dialog.dart';
 import 'package:ofoq/features/jobs/presentation/providers/saved_jobs_provider.dart';
 
 import '../widgets/account_profile_header.dart';
@@ -152,6 +153,19 @@ class AccountScreen extends ConsumerWidget {
               onTap: () => context.push(RouterPath.termsConditionsScreen),
             ),
 
+            // Delete Account
+            AccountTile(
+  icon: Icons.person_remove_alt_1_rounded,
+  title: 'account.delete_account'.tr(),
+  subtitle: 'account.delete_account_subtitle'.tr(),
+  accentColor: colors.error,
+  iconBackgroundColor: colors.error.withValues(alpha: 0.10),
+  titleColor: colors.error,
+  onTap: () => DeleteAccountConfirmationDialog.show(
+    context: context,
+    ref: ref,
+  ),
+),
             // Personal Information
             SizedBox(height: AppDimensions.spaceL),
 

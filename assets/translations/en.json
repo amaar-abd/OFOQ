@@ -308,7 +308,13 @@
   "logout_confirm_title": "Log Out",
   "logout_confirm_message": "Are you sure you want to log out?",
   "cancel": "Cancel",
-  "link_open_error": "Failed to open the link. Please try again later."
+  "link_open_error": "Failed to open the link. Please try again later.",
+"delete_account": "Delete Account",
+"delete_account_subtitle": "Permanently delete your account and data",
+"delete_account_confirmation": "Are you sure you want to permanently delete your account? Your data will be deleted and cannot be recovered.",
+"delete_account_confirm": "Delete Permanently",
+"delete_account_error": "Could not delete your account. Please try again.",
+"account_deleted_successfully": "Your account and personal information have been deleted successfully."
 },
  "personal_information": {
     "title": "Personal Information",
