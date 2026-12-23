@@ -173,4 +173,6 @@ class AppDimensions {
   static double get jobHeaderSmallInset => 18.r;
   static double get jobHeaderAccentWidth => 44.w;
   static double get jobHeaderAccentHeight => 3.h;
+
+  static double get networkErrorImageWidth => 320.w;
 }

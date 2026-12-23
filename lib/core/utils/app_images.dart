@@ -38,6 +38,10 @@ class Assets {
   /// assets/icons/icon_plane.png
   static const String assetsIconsIconPlane = "assets/icons/icon_plane.png";
 
+  /// Assets for assetsIconsNoInternetIcon
+  /// assets/icons/No_Internet_Icon.png
+  static const String assetsIconsNoInternetIcon = "assets/icons/No_Internet_Icon.png";
+
   /// Assets for assetsIconsNoResults
   /// assets/icons/noResults.png
   static const String assetsIconsNoResults = "assets/icons/noResults.png";
