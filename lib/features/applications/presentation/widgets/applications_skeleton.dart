@@ -20,10 +20,10 @@ class ApplicationsSkeleton extends StatelessWidget {
         parent: AlwaysScrollableScrollPhysics(),
       ),
       padding: EdgeInsets.fromLTRB(
-        AppDimensions.pageHorizontal,
-        AppDimensions.spaceM,
-        AppDimensions.pageHorizontal,
-        AppDimensions.pageBottom,
+        AppDimensions.contentHorizontal,
+        AppDimensions.spaceCardLarge,
+        AppDimensions.contentHorizontal,
+        AppDimensions.spaceS,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

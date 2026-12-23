@@ -1,4 +1,3 @@
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
@@ -6,10 +5,7 @@ import 'package:ofoq/core/constants/app_dimensions.dart';
 class ApplicationsEmptyState extends StatelessWidget {
   final bool isAll;
 
-  const ApplicationsEmptyState({
-    super.key,
-    required this.isAll,
-  });
+  const ApplicationsEmptyState({super.key, required this.isAll});
 
   @override
   Widget build(BuildContext context) {

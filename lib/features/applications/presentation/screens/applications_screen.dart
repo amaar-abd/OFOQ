@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
+import 'package:ofoq/core/widgets/app_error_view.dart';
+import 'package:ofoq/core/widgets/jobs_error_view.dart';
 import 'package:ofoq/features/applications/presentation/providers/applications_providers.dart';
 import 'package:ofoq/features/applications/presentation/widgets/application_card.dart';
 import 'package:ofoq/features/applications/presentation/widgets/applications_empty_state.dart';
-import 'package:ofoq/features/applications/presentation/widgets/applications_error_view.dart';
 import 'package:ofoq/features/applications/presentation/widgets/applications_filter_bar.dart';
 import 'package:ofoq/features/applications/presentation/widgets/applications_skeleton.dart';
 
@@ -37,10 +38,12 @@ class _ApplicationsScreenState extends ConsumerState<ApplicationsScreen> {
           ),
         ),
         centerTitle: false,
+        backgroundColor: colors.surface,
       ),
       body: applicationsAsync.when(
         loading: () => const ApplicationsSkeleton(),
-        error: (error, stackTrace) => ApplicationsErrorView(
+        error: (error, stackTrace) => AppErrorView(
+          error: error,
           onRetry: () => ref.invalidate(myApplicationsProvider),
         ),
         data: (applications) {
