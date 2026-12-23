@@ -10,7 +10,7 @@ class HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
   const HomeAppBar({super.key});
 
   @override
-  Size get preferredSize => Size.fromHeight(AppDimensions.appBarHeight);
+  Size get preferredSize => Size.fromHeight(56.0);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,20 +46,20 @@ class HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
         child: Padding(
           padding: EdgeInsets.all(2.r),
           child: Container(
+            width: 45.w,
+            height: 45.h,
             decoration: BoxDecoration(
+              color: colors.primary.withValues(alpha: 0.08),
               shape: BoxShape.circle,
               border: Border.all(
                 color: colors.primary.withAlpha(200),
                 width: AppDimensions.borderWidthThin,
               ),
             ),
-            child: Padding(
-              padding: EdgeInsets.all(1.r),
-              child: ProfileAvatar(
-                imageUrl: avatarUrl,
-                size: AppDimensions.homeAvatarContentSize,
-                isLoading: isProfileLoading,
-              ),
+            child: ProfileAvatar(
+              imageUrl: avatarUrl,
+              size: AppDimensions.homeAvatarContentSize,
+              isLoading: isProfileLoading,
             ),
           ),
         ),
@@ -68,9 +68,10 @@ class HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
         Padding(
           padding: EdgeInsetsDirectional.only(end: AppDimensions.appBarInset),
           child: Container(
-            width: 40.w,
-            height: 40.h,
+            width: 45.w,
+            height: 45.h,
             decoration: BoxDecoration(
+              color: colors.primary.withValues(alpha: 0.08),
               shape: BoxShape.circle,
               border: Border.all(
                 color: colors.primary.withAlpha(200),

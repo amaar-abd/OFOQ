@@ -4,8 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
+import 'package:ofoq/core/widgets/app_error_view.dart';
 import 'package:ofoq/features/account/domain/entities/user_profile.dart';
 import 'package:ofoq/features/account/presentation/widgets/account_completion_card.dart';
+import 'package:ofoq/features/home/presentation/widgets/category_skeleton.dart';
 import 'package:ofoq/features/home/presentation/widgets/home_app_bar.dart';
 import 'package:ofoq/features/home/presentation/widgets/home_skeleton.dart';
 import 'package:ofoq/features/jobs/domain/entities/job_category.dart';
@@ -16,6 +18,7 @@ import 'package:ofoq/features/jobs/domain/entities/job.dart';
 import 'package:ofoq/features/jobs/presentation/providers/jobs_providers.dart';
 import 'package:ofoq/features/jobs/presentation/widgets/job_card.dart';
 import 'package:ofoq/features/jobs/presentation/widgets/job_card_skeleton.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -32,11 +35,14 @@ class HomeScreen extends ConsumerWidget {
       appBar: const HomeAppBar(),
       body: profileState.when(
         loading: () => const HomeSkeleton(),
-        error: (error, stackTrace) => _ErrorView(
-          onRetry: () {
-            ref.read(profileNotifierProvider.notifier).refreshProfile();
-          },
-        ),
+        error: (error, stackTrace) {
+          return AppErrorView(
+           error: error,
+  onRetry: 
+            () => ref.invalidate(profileNotifierProvider),
+          );
+        },
+
         data: (profile) {
           return _HomeContent(
             profile: profile,
@@ -161,7 +167,20 @@ class _HomeContentState extends ConsumerState<_HomeContent> {
 
           displayedJobsAsync.when(
             loading: () => const _JobsLoading(),
-            error: (_, _) => const _JobsError(),
+            error: (error, stackTrace) {
+              return AppErrorView(error: error,
+              onRetry:  () {
+                if (_selectedCategoryId == null) {
+                  ref.invalidate(publishedJobsProvider);
+                } else {
+                  ref.invalidate(
+                    filteredJobsProvider(
+                      JobFilters(categoryId: _selectedCategoryId, pageSize: 4),
+                    ),
+                  );
+                }
+              });
+            },
             data: (jobs) {
               if (jobs.isEmpty) {
                 return const _EmptyJobs();
@@ -385,11 +404,14 @@ class _CategoriesGrid extends ConsumerWidget {
     final categoriesAsync = ref.watch(mainCategoriesProvider);
 
     return categoriesAsync.when(
-      loading: () => Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: AppDimensions.spaceSectionLarge,
+      loading: () => Skeletonizer(
+        enabled: true,
+        effect: ShimmerEffect(
+          baseColor: const Color(0xFFF1F3F5),
+          highlightColor: const Color(0xFFFAFBFC),
+          duration: const Duration(milliseconds: 1500),
         ),
-        child: const Center(child: CircularProgressIndicator()),
+        child: const CategorySkeleton(),
       ),
       error: (_, _) => Center(
         child: TextButton(
@@ -634,18 +656,6 @@ class _JobsLoading extends StatelessWidget {
   }
 }
 
-class _JobsError extends StatelessWidget {
-  const _JobsError();
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      'home_screen.jobs_error'.tr(),
-      style: TextStyle(color: Theme.of(context).colorScheme.error),
-    );
-  }
-}
-
 class _EmptyJobs extends StatelessWidget {
   const _EmptyJobs();
 
@@ -677,39 +687,3 @@ class _EmptyJobs extends StatelessWidget {
   }
 }
 
-class _ErrorView extends StatelessWidget {
-  final VoidCallback onRetry;
-
-  const _ErrorView({required this.onRetry});
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.all(AppDimensions.radius(24)),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.cloud_off_rounded,
-              size: AppDimensions.errorCloudIconSize,
-              color: colors.error,
-            ),
-            SizedBox(height: AppDimensions.spaceCard),
-            Text(
-              'home_screen.profile_error'.tr(),
-              style: const TextStyle(fontWeight: FontWeight.w800),
-            ),
-            SizedBox(height: AppDimensions.spaceCard),
-            ElevatedButton(
-              onPressed: onRetry,
-              child: Text('home_screen.retry'.tr()),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
