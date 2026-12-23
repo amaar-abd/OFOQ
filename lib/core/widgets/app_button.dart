@@ -9,6 +9,8 @@ class AppButton extends StatelessWidget {
     this.icon,
     this.isLoading = false,
     this.isExpanded = true,
+    this.height,
+    this.horizontalPadding,
   });
 
   final String text;
@@ -16,6 +18,8 @@ class AppButton extends StatelessWidget {
   final Widget? icon;
   final bool isLoading;
   final bool isExpanded;
+  final double? height;
+  final double? horizontalPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +27,7 @@ class AppButton extends StatelessWidget {
     final colors = theme.colorScheme;
 
     return SizedBox(
-      height: AppDimensions.buttonHeight,
+      height: height ?? AppDimensions.buttonHeight,
       width: isExpanded ? double.infinity : null,
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
@@ -33,7 +37,8 @@ class AppButton extends StatelessWidget {
           disabledBackgroundColor: colors.primary.withValues(alpha: 0.10),
           elevation: 0,
           padding: EdgeInsets.symmetric(
-            horizontal: AppDimensions.buttonHorizontalPadding,
+            horizontal:
+                horizontalPadding ?? AppDimensions.buttonHorizontalPadding,
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppDimensions.radiusXL),

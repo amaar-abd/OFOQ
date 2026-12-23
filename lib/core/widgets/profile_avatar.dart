@@ -1,6 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class ProfileAvatar extends StatelessWidget {
@@ -38,7 +40,7 @@ class ProfileAvatar extends StatelessWidget {
         child: Icon(
           Icons.person_outline_rounded,
           color: colors.primary,
-          size: size * 0.5,
+          size: AppDimensions.homeAvatarContentSize,
         ),
       );
     }
@@ -72,9 +74,10 @@ class ProfileAvatar extends StatelessWidget {
     return Container(
       width: size,
       height: size,
+
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: colors.primary.withValues(alpha: 0.08),
+        // color: colors.primary.withValues(alpha: 0.08),
       ),
       clipBehavior: Clip.antiAlias,
       child: image,
