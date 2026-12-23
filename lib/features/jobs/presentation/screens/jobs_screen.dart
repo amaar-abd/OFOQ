@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ofoq/core/constants/app_dimensions.dart';
 import 'package:ofoq/core/routes/reouter_path.dart';
+import 'package:ofoq/core/widgets/app_error_view.dart';
 import 'package:ofoq/features/jobs/presentation/providers/jobs_providers.dart';
 import 'package:ofoq/features/jobs/presentation/widgets/job_card.dart';
 import 'package:ofoq/features/jobs/presentation/widgets/job_card_skeleton.dart';
@@ -44,8 +45,10 @@ class JobsScreen extends ConsumerWidget {
                 SizedBox(height: AppDimensions.spaceCard),
             itemBuilder: (_, _) => const JobCardSkeleton(),
           ),
-          error: (_, _) =>
-              _ErrorView(onRetry: () => ref.invalidate(publishedJobsProvider)),
+          error: (error, stackTrace) => AppErrorView(
+            error: error,
+            onRetry: () => ref.invalidate(publishedJobsProvider),
+          ),
           data: (jobs) {
             if (jobs.isEmpty) {
               return const _EmptyJobsView();
@@ -188,53 +191,6 @@ class _EmptyJobsView extends StatelessWidget {
             style: theme.textTheme.bodyMedium?.copyWith(
               color: colors.onSurfaceVariant,
             ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ErrorView extends StatelessWidget {
-  final VoidCallback onRetry;
-
-  const _ErrorView({required this.onRetry});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
-    return ListView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: EdgeInsets.all(AppDimensions.radius(24)),
-      children: [
-        SizedBox(height: AppDimensions.height(100)),
-        Icon(
-          Icons.error_outline_rounded,
-          size: AppDimensions.iconEmptyState,
-          color: colors.error,
-        ),
-        SizedBox(height: AppDimensions.spaceL),
-        Center(
-          child: Text(
-            'jobs_screen.error_title'.tr(),
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-        ),
-        SizedBox(height: AppDimensions.spaceS),
-        Text(
-          'jobs_screen.error_subtitle'.tr(),
-          textAlign: TextAlign.center,
-          style: theme.textTheme.bodySmall,
-        ),
-        SizedBox(height: AppDimensions.spaceSection),
-        Center(
-          child: FilledButton(
-            onPressed: onRetry,
-            child: Text('jobs_screen.retry'.tr()),
           ),
         ),
       ],
