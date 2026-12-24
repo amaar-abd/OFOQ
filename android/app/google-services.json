@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "750055279257",
+    "project_id": "ofoq-28ebf",
+    "storage_bucket": "ofoq-28ebf.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:750055279257:android:f2f9ce61b7e14320ce0608",
+        "android_client_info": {
+          "package_name": "com.example.ofoq"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASRnPjqSh9om_kve307TkSd8qcmn_iHmA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
